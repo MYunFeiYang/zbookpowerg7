@@ -1122,7 +1122,7 @@
 				<key>BundlePath</key>
 				<string>BTLEAdvFixup.kext</string>
 				<key>Comment</key>
-				<string>V0.9.6 Tahoe | -btleadv</string>
+				<string>V0.9.9 Tahoe | -btleadv</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -1140,7 +1140,7 @@
 				<key>BundlePath</key>
 				<string>ForbiddenItlwm.kext</string>
 				<key>Comment</key>
-				<string>V0.7.0-alpha.2 Tahoe | replaces AirportItlwm; AWDL test set now built-in => only -btleadv needed</string>
+				<string>V0.7.0-beta.1 Tahoe | replaces AirportItlwm; AWDL scheduler + multipeer now default => only -btleadv needed</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
