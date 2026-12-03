@@ -269,18 +269,18 @@ static int doFix(int round)
     saveState(ow, oh, ohz, origId);
 
     /* 2026-12-03 用户确认节奏：60-30-60-30-60（两次切到 30Hz，共 4 次切换）。
-     * 相邻切换点之间一律 700ms（与 watcher 的 SWITCH_HOLD_US 一致），间隔均匀。 */
+     * 4 次切换后各停 1.75s（= 整段流程 7s ÷ 4），相邻切换间隔处处相等。 */
     int e1 = 0, e2 = 0;
     for (int pass = 1; pass <= 2; pass++) {
         printf("      第 %d/2 轮重训\n", pass);
         fflush(stdout);
         e1 = switchTo(d, alt);
-        usleep(700000);
+        usleep(1750000);
         CGDisplayModeRef back = resolveMode(d, origId, ow, oh, ohz, cur);
         e2 = back ? switchTo(d, back) : -1;
         if (back) CFRelease(back);
         if (e1 != 0 || e2 != 0) break;
-        if (pass < 2) usleep(700000);   /* 轮间同样 700ms ⇒ 间隔均匀 */
+        usleep(1750000);   /* 4 段各 1.75s ⇒ 全程 7s */
     }
     CFRelease(alt);
 

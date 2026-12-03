@@ -52,7 +52,7 @@
 #define MIN_SETTLE_SEC 6.5        /* 距判定 hotplug 至少等这么久才动手 */
 #define QUIET_SEC      3          /* 显示配置连续无变化多少秒算稳定 */
 #define MAX_SETTLE_SEC 20
-#define SWITCH_HOLD_US 700000     /* 切到 30Hz 后的停留时间：1.5s→0.7s（README 原始设计值） */
+#define SWITCH_HOLD_US 1750000    /* 每次切换后的停留 = 整个修复流程 7s ÷ 4 次切换（2026-12-03 用户定，间隔均匀） */
 /* 修复后吸收自身尾随事件的窗口。实测（/tmp/iokidle + 一次 --deep）：
  * 一次自身修复会产生**两批**事件——切回完成瞬间一批(+~7s)，其后整 10 秒再来一批(+~17s)。
  * 窗口必须大于 10 秒，否则第二批会把刚修好的状态当成新 hotplug，陷入每 10 秒闪一次的循环。 */
@@ -336,7 +336,7 @@ static int doFix(CGDirectDisplayID d, const char *why)
     saveState(ow, oh, ohz, origId);
 
     /* 2026-12-03 用户确认节奏：60-30-60-30-60（两次切到 30Hz，共 4 次切换）。
-     * 相邻切换点之间一律 SWITCH_HOLD_US=700ms，间隔均匀。
+     * 相邻切换之间一律 SWITCH_HOLD_US=1.75s（= 整段流程 7s ÷ 4），间隔均匀。
      * 每轮都重新 resolve 原档（模式表可能重建），只在全部成功后 clearState。 */
     CGError e1 = kCGErrorSuccess, e2 = kCGErrorSuccess;
     for (int pass = 1; pass <= 2; pass++) {
@@ -347,7 +347,7 @@ static int doFix(CGDirectDisplayID d, const char *why)
         e2 = back ? CGDisplaySetDisplayMode(d, back, NULL) : -1;
         if (back) CFRelease(back);
         if (e1 != kCGErrorSuccess || e2 != kCGErrorSuccess) break;
-        if (pass < 2) usleep(SWITCH_HOLD_US);   /* 轮间同样 700ms ⇒ 间隔均匀 */
+        usleep(SWITCH_HOLD_US);   /* 4 次切换后各停 1.75s ⇒ 4 段间隔处处相等，全程 7s */
     }
 
     int ok = (e1 == kCGErrorSuccess && e2 == kCGErrorSuccess);
