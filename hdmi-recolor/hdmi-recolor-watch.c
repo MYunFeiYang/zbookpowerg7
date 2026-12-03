@@ -335,18 +335,19 @@ static int doFix(CGDirectDisplayID d, const char *why)
 
     saveState(ow, oh, ohz, origId);
 
-    /* 2026-12-03 用户要求：中间再多两次重训 ⇒ 连续三轮 60→30→60。
+    /* 2026-12-03 用户确认节奏：60-30-60-30-60（两次切到 30Hz，共 4 次切换）。
+     * 相邻切换点之间一律 SWITCH_HOLD_US=700ms，间隔均匀。
      * 每轮都重新 resolve 原档（模式表可能重建），只在全部成功后 clearState。 */
     CGError e1 = kCGErrorSuccess, e2 = kCGErrorSuccess;
-    for (int pass = 1; pass <= 3; pass++) {
-        logmsg("  第 %d/3 轮重训", pass);
+    for (int pass = 1; pass <= 2; pass++) {
+        logmsg("  第 %d/2 轮重训", pass);
         e1 = CGDisplaySetDisplayMode(d, alt, NULL);
         usleep(SWITCH_HOLD_US);
         CGDisplayModeRef back = resolveMode(d, origId, ow, oh, ohz, cur);
         e2 = back ? CGDisplaySetDisplayMode(d, back, NULL) : -1;
         if (back) CFRelease(back);
         if (e1 != kCGErrorSuccess || e2 != kCGErrorSuccess) break;
-        usleep(150000);   /* 轮间短歇，避免 modeset 叠在一起 */
+        if (pass < 2) usleep(SWITCH_HOLD_US);   /* 轮间同样 700ms ⇒ 间隔均匀 */
     }
 
     int ok = (e1 == kCGErrorSuccess && e2 == kCGErrorSuccess);
