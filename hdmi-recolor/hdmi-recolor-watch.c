@@ -45,12 +45,14 @@
 #define MAXDISP        16
 #define POLL_MS        1000
 #define EVENT_DEBOUNCE 1.2        /* 事件成批到达，等这批落定再判断 */
-/* 等待下限 6.5s：实测 ICC 重写最晚发生在 hotplug 后 3.5s，加 QUIET_SEC=3 ⇒ 6.5s
- * 是色彩配置真正稳定的最早时刻（32 次历史日志统计，最大 elapsed 3.5s）。
- * 旧值 8s 留了 1.5s 冗余但把总延迟拉到 22s；6.5s 只是下限，QUIET_SEC 仍会兜底：
- * 若某次 ICC 重写晚于 3.5s，elapsed-lastChange<3 会继续等，不会提前动手被覆盖。 */
-#define MIN_SETTLE_SEC 6.5        /* 距判定 hotplug 至少等这么久才动手 */
-#define QUIET_SEC      3          /* 显示配置连续无变化多少秒算稳定 */
+/* 等待下限 5s（2026-12-03 用户二次压缩，原 6.5s）：
+ * 实测 ICC 重写最晚发生在 hotplug 后 3.5s，QUIET_SEC=2（原 3）⇒ 3.5+2≈5.5s 才是
+ * 色彩配置真正稳定的最早时刻；MIN_SETTLE=5 只是下限，QUIET 仍会兜底：若某次
+ * ICC 重写晚于 3.5s，elapsed-lastChange<2 会继续等，不会提前动手被覆盖。
+ * QUIET 2s 仍大于实测相邻两次重写间隔 1.5s，_margin 收窄但未归零；若日后出现
+ * 修完又被覆盖的日志，第一动作是把 QUIET 恢复 3s。 */
+#define MIN_SETTLE_SEC 5          /* 距判定 hotplug 至少等这么久才动手 */
+#define QUIET_SEC      2          /* 显示配置连续无变化多少秒算稳定 */
 #define MAX_SETTLE_SEC 20
 #define SWITCH_HOLD_US 1750000    /* 每次切换后的停留 = 整个修复流程 7s ÷ 4 次切换（2026-12-03 用户定，间隔均匀） */
 /* 修复后吸收自身尾随事件的窗口。实测（/tmp/iokidle + 一次 --deep）：
