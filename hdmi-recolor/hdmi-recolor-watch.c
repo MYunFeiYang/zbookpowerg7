@@ -61,7 +61,7 @@
 /* 唤醒抑制窗口：只用来躲开唤醒瞬间的 PM/RTC 噪声。
  * ⚠ 这里**不是"不修"**：窗口内判定出的 hotplug 会记成待办，窗口一结束补修一次。
  * 旧版是 30 秒内直接丢弃事件，结果睡眠唤醒（LSPCON 掉电后重训错乱）永远不修 ⇒ 一直红。 */
-#define WAKE_SUPPRESS_SEC 10.0
+#define WAKE_SUPPRESS_SEC 5.0    /* 2026-12-03 用户定：唤醒后静默 5s（原 10s），只躲瞬态；与防循环 SUPPRESS_AFTER_FIX=15 独立 */
 
 /* IOGraphics 家族的显示模式变更通知（实测收到的值） */
 #define kIOFBNotifyDisplayModeChanged 0xe0016007
