@@ -337,20 +337,15 @@ static int doFix(CGDirectDisplayID d, const char *why)
 
     saveState(ow, oh, ohz, origId);
 
-    /* 2026-12-03 用户确认节奏：60-30-60-30-60（两次切到 30Hz，共 4 次切换）。
-     * 相邻切换之间一律 SWITCH_HOLD_US=1.75s（= 整段流程 7s ÷ 4），间隔均匀。
-     * 每轮都重新 resolve 原档（模式表可能重建），只在全部成功后 clearState。 */
-    CGError e1 = kCGErrorSuccess, e2 = kCGErrorSuccess;
-    for (int pass = 1; pass <= 2; pass++) {
-        logmsg("  第 %d/2 轮重训", pass);
-        e1 = CGDisplaySetDisplayMode(d, alt, NULL);
-        usleep(SWITCH_HOLD_US);
-        CGDisplayModeRef back = resolveMode(d, origId, ow, oh, ohz, cur);
-        e2 = back ? CGDisplaySetDisplayMode(d, back, NULL) : -1;
-        if (back) CFRelease(back);
-        if (e1 != kCGErrorSuccess || e2 != kCGErrorSuccess) break;
-        usleep(SWITCH_HOLD_US);   /* 4 次切换后各停 1.75s ⇒ 4 段间隔处处相等，全程 7s */
-    }
+    /* 2026-12-03 19:06 用户"间隔不要动，去掉最后两次试一下"：
+     * 60-30-60（原 60-30-60-30-60，砍掉后一轮来回），切到 30Hz 一次再切回。
+     * 间隔 SWITCH_HOLD_US=1.75s 不变；无后续切换，故切回后不再留尾部等待。 */
+    logmsg("  单次重训 60-30-60（间隔 1.75s）");
+    CGError e1 = CGDisplaySetDisplayMode(d, alt, NULL);
+    usleep(SWITCH_HOLD_US);
+    CGDisplayModeRef back = resolveMode(d, origId, ow, oh, ohz, cur);
+    CGError e2 = back ? CGDisplaySetDisplayMode(d, back, NULL) : -1;
+    if (back) CFRelease(back);
 
     int ok = (e1 == kCGErrorSuccess && e2 == kCGErrorSuccess);
     logmsg("fix 结束：err=%d/%d %s", (int)e1, (int)e2, ok ? "成功" : "失败（原模式已存档，下次启动自愈）");

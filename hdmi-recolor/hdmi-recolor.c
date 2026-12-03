@@ -268,20 +268,15 @@ static int doFix(int round)
 
     saveState(ow, oh, ohz, origId);
 
-    /* 2026-12-03 用户确认节奏：60-30-60-30-60（两次切到 30Hz，共 4 次切换）。
-     * 4 次切换后各停 1.75s（= 整段流程 7s ÷ 4），相邻切换间隔处处相等。 */
-    int e1 = 0, e2 = 0;
-    for (int pass = 1; pass <= 2; pass++) {
-        printf("      第 %d/2 轮重训\n", pass);
-        fflush(stdout);
-        e1 = switchTo(d, alt);
-        usleep(1750000);
-        CGDisplayModeRef back = resolveMode(d, origId, ow, oh, ohz, cur);
-        e2 = back ? switchTo(d, back) : -1;
-        if (back) CFRelease(back);
-        if (e1 != 0 || e2 != 0) break;
-        usleep(1750000);   /* 4 段各 1.75s ⇒ 全程 7s */
-    }
+    /* 2026-12-03 19:06 用户"间隔不要动，去掉最后两次试一下"：
+     * 60-30-60（原 60-30-60-30-60，砍掉后一轮来回），间隔 1.75s 不变。 */
+    printf("      单次重训 60-30-60（间隔 1.75s）\n");
+    fflush(stdout);
+    int e1 = switchTo(d, alt);
+    usleep(1750000);
+    CGDisplayModeRef back = resolveMode(d, origId, ow, oh, ohz, cur);
+    int e2 = back ? switchTo(d, back) : -1;
+    if (back) CFRelease(back);
     CFRelease(alt);
 
     if (e1 == 0 && e2 == 0) {
