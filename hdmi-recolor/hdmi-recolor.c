@@ -268,12 +268,20 @@ static int doFix(int round)
 
     saveState(ow, oh, ohz, origId);
 
-    int e1 = switchTo(d, alt);
-    usleep(700000);   /* 30Hz 停留时间，与 watcher 的 SWITCH_HOLD_US 一致 */
-
-    CGDisplayModeRef back = resolveMode(d, origId, ow, oh, ohz, cur);
-    int e2 = back ? switchTo(d, back) : -1;
-    if (back) CFRelease(back);
+    /* 2026-12-03 用户要求：中间再多两次重训 ⇒ 连续三轮 60→30→60。
+     * 每轮都重新 resolve 原档，只在全部成功后 clearState。 */
+    int e1 = 0, e2 = 0;
+    for (int pass = 1; pass <= 3; pass++) {
+        printf("      第 %d/3 轮重训\n", pass);
+        fflush(stdout);
+        e1 = switchTo(d, alt);
+        usleep(700000);   /* 与 watcher 的 SWITCH_HOLD_US 一致 */
+        CGDisplayModeRef back = resolveMode(d, origId, ow, oh, ohz, cur);
+        e2 = back ? switchTo(d, back) : -1;
+        if (back) CFRelease(back);
+        if (e1 != 0 || e2 != 0) break;
+        usleep(150000);
+    }
     CFRelease(alt);
 
     if (e1 == 0 && e2 == 0) {
