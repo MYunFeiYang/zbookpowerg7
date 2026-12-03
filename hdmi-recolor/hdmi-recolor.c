@@ -269,11 +269,11 @@ static int doFix(int round)
     saveState(ow, oh, ohz, origId);
 
     /* 2026-12-03 19:06 用户"间隔不要动，去掉最后两次试一下"：
-     * 60-30-60（原 60-30-60-30-60，砍掉后一轮来回），间隔 1.75s 不变。 */
-    printf("      单次重训 60-30-60（间隔 1.75s）\n");
+     * 60-30-60（原 60-30-60-30-60，砍掉后一轮来回），间隔 2s（2026-12-03 用户由 1.75s 上调）。 */
+    printf("      单次重训 60-30-60（间隔 2s）\n");
     fflush(stdout);
     int e1 = switchTo(d, alt);
-    usleep(1750000);
+    usleep(2000000);
     CGDisplayModeRef back = resolveMode(d, origId, ow, oh, ohz, cur);
     int e2 = back ? switchTo(d, back) : -1;
     if (back) CFRelease(back);
