@@ -984,6 +984,24 @@
 				<key>Arch</key>
 				<string>Any</string>
 				<key>BundlePath</key>
+				<string>S0ixSleep.kext</string>
+				<key>Comment</key>
+				<string>S0ixSleep 0.1.8 | S0ix wait for Deep Idle (diagnostic, enable=0)</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/S0ixSleep</string>
+				<key>MaxKernel</key>
+				<string></string>
+				<key>MinKernel</key>
+				<string></string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>Any</string>
+				<key>BundlePath</key>
 				<string>TGLDmic.kext</string>
 				<key>Comment</key>
 				<string>V0.6.4 | Digital Mic DMIC</string>
@@ -1148,7 +1166,7 @@
 				<key>BundlePath</key>
 				<string>SimpleHDA.kext</string>
 				<key>Comment</key>
-				<string>V1.0.0 | injects AppleHDA 600.2; after AppleALC; keepsyms.</string>
+				<string>V1.0.3 | injects AppleHDA 600.2 (embeds AppleALC+Voodoo payload); after AppleALC</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
