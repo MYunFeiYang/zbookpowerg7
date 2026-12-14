@@ -986,7 +986,7 @@
 				<key>BundlePath</key>
 				<string>S0ixSleep.kext</string>
 				<key>Comment</key>
-				<string>S0ixSleep 0.1.8 | S0ix wait for Deep Idle (diagnostic, enable=0)</string>
+				<string>V0.1.8 | S0ixSleep 0.1.8 | S0ix wait for Deep Idle (diagnostic, enable=0)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -1526,7 +1526,7 @@
 				<key>BundlePath</key>
 				<string>TBTSleep.kext</string>
 				<key>Comment</key>
-				<string>TB sleep GPIO cut (diag-only; disarmed by default)</string>
+				<string>V0.1.0 | TB sleep GPIO cut (diag-only; disarmed by default)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
