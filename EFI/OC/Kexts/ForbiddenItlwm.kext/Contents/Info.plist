@@ -7,7 +7,7 @@
 	<key>CFBundleExecutable</key>
 	<string>ForbiddenItlwm</string>
 	<key>CFBundleIdentifier</key>
-	<string>org.forbiddenitlwm.ForbiddenItlwm</string>
+	<string>com.retropineaple.ForbiddenItlwm</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
@@ -15,15 +15,15 @@
 	<key>CFBundlePackageType</key>
 	<string>KEXT</string>
 	<key>CFBundleShortVersionString</key>
-	<string>0.7.0</string>
+	<string>0.8.0</string>
 	<key>CFBundleVersion</key>
-	<string>0.7.0</string>
+	<string>0.8.0</string>
 	<key>IOKitPersonalities</key>
 	<dict>
 		<key>NetworkController</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.forbiddenitlwm.ForbiddenItlwm</string>
+			<string>com.retropineaple.ForbiddenItlwm</string>
 			<key>IOClass</key>
 			<string>AirportItlwm</string>
 			<key>IOMatchCategory</key>
@@ -40,7 +40,7 @@
 		<key>itlwm</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.forbiddenitlwm.ForbiddenItlwm</string>
+			<string>com.retropineaple.ForbiddenItlwm</string>
 			<key>IOClass</key>
 			<string>IOPCIEDeviceWrapper</string>
 			<key>IOPCIMatch</key>
