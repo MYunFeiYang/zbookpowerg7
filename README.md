@@ -1,137 +1,91 @@
 # zbookpowerg7
 
-面向 **HP ZBook Power G7**（Intel Comet Lake / 10 代移动平台）的 **OpenCore** Hackintosh EFI。仓库内为当前在用的 **`EFI/oc/`** 配置：含 **`config.plist`**、编译后的 **ACPI SSDT**（`.aml`）、**Kernel 扩展**及 **`EFI/scripts/`** 脚本；**`docs/SysReport/`** 为本机 ACPI 表导出。
+面向 **HP ZBook Power G7**（Intel Comet Lake、10 代移动平台）的 OpenCore Hackintosh 配置。
 
-*OpenCore EFI for HP ZBook Power G7, Comet Lake, SMBIOS MacBookPro16,4, macOS 26 (Darwin 25). iGPU + WhateverGreen (igfxonln=1); dGPU 由 SSDT-dGPU-PowerOff-Darwin 在 Darwin 下断电。音频 AppleALC 1.9.9 + SimpleHDA 1.0.0（不写系统卷，Sealed: Yes）；Wi‑Fi Intel AX201 走 AirportItlwm-Tahoe；Ethernet I219-LM + IntelMausi。Trackpad ELAN on I²C + VoodooI2C/VoodooI2CHID，走 GPIO 中断。Sleep via SSDT-DeepIdle + AOAC helpers；oc-setup.sh 管理 pmset / 耳麦 / 雷电档位 / 合盖关机。雷电 JHL7540 当前「放控制器 + 屏蔽 TB 驱动栈」档（USB-C 保留 USB3）。*
+最后更新：**2026-12-23**。当前实测系统为 **macOS 26.7.4（25G429）**。本文记录仓库内 `EFI/oc/` 的当前配置与已核实行为；**实际生效的配置以 `EFI/oc/config.plist` 为准**，系统升级或改配置后需重新核对。
 
-## 当前配置事实
+## 当前配置概览
 
-| 项目 | 本项目中的情况 |
-|------|----------------|
-| 机型 | HP ZBook Power G7（移动工作站） |
-| 平台 | Intel Comet Lake PCH |
-| SMBIOS | MacBookPro16,4 |
-| 核显 | Intel UHD，WhateverGreen + 定制 DeviceProperties；`igfxonln=1` 缓解睡眠/唤醒 IGPU panic |
-| 独显 | Quadro P620（Pascal）Darwin 下由 `SSDT-dGPU-PowerOff-Darwin` 执行 `_OFF` 断电；实测 `PEG0@1` 根端口在、二级总线为空、全树 NVIDIA `vendor-id` 命中 0（未枚举），仅用核显 |
-| 有线网 | Intel Ethernet I219-LM → `IntelMausi.kext` |
-| 无线网 | Intel Wi‑Fi 6 AX201（`8086:06F0`）→ `AirportItlwm-Tahoe` 2.4.0（`MinKernel` 25.0.0 / `MaxKernel` 25.99.99），实测可正常读出 SSID / BSSID |
-| 蓝牙 | `IntelBluetoothFirmware` + `BlueToolFixup_Mod`（`MinKernel 21.0.0`）+ `IntelBTPatcher`（`MinKernel 21.0.0`） |
-| 声卡 | Realtek ALC236（Codec 实测为 ALC236，非 ALC285）→ `AppleALC 1.9.9` + `SimpleHDA 1.0.0`；`PciRoot(0x0)/Pci(0x1F,0x3)` 注入 `layout-id=55` + `hda-gfx=onboard-1`。`layout 55` = ALC236 for HP-240G8 by 8DireZ3，外放/耳机实测正常 |
-| 内置麦克风 | 不支持：真麦挂 Intel SoundWire（`HDAS.SNDW`），macOS 无 Intel SST 驱动；`SSDT-SNDW-off.aml` 在 Darwin 下把 `SNDW._STA` 置 0，系统信息里那个「内置麦克风」是 layout 造的空壳。耳机孔麦可用（layout 55） |
-| 触控板 | ELAN073D（ACPI `TPD3`）+ `SSDT-TPD3-PIN2`（提供 `TPNM`，`gpioPin = 258`）+ `SSDT-I2C0-GNVS` + `VoodooI2C` / `VoodooI2CHID`，走 GPIO 中断 |
-| USB | `USBToolBox_Mod` + `UTBMap_tahoe`（`MinKernel 25.0.0`） |
-| 风扇转速 | 可读：`SMCSuperIO` EC 模式，`Pci(0x1F,0x0)` 注入 `ec-device=generic` + `fan0-addr=0x2E`，监控软件（如 Stats）可显示 RPM |
-| 雷电 | Intel JHL7540（Titan Ridge）@ `_SB.PCI0.RP01.PXSX`；当前档位 = 放控制器 + 屏蔽 TB 驱动栈（详见「已知限制 → 雷电」）；BIOS 安全级别 = SL1 |
-| 存储 | 西数 WD Blue SN570；换盘或升级系统后请自行回归测试 |
-| 安全启动 / SIP | `csr-active-config` = `0x0FFF`（SIP 全关） |
+| 项目 | 当前情况 |
+|------|----------|
+| 机型 / SMBIOS | HP ZBook Power G7；`MacBookPro16,4` |
+| 处理器 / 核显 | Intel Core i7-10750H（6 核 12 线程）；Intel UHD 630，仅使用核显。当前 `EFI/oc/Kexts` 与 `config.plist` 为这份 EFI 自带的版本，`config.plist` 中 `Kernel → Add` 启用 **32 项**（28 个独立 kext + 4 个子插件） |
+| 独显 | NVIDIA Quadro P620（Pascal）。现代 macOS 不支持该 GPU，配置不依赖它提供显示或计算；已核实现运行态 ioreg 不枚举 NVIDIA 设备。ACPI 中保留 `SSDT-dGPU-PowerOff-Darwin.aml` |
+| 引导器 | OpenCore **1.0.9(Mod)**，第三方构建；未使用 OCLP。`SecureBootModel=Disabled`、`Vault=Optional`、`AuthRestart=False`、`ScanPolicy=0`，`csr-active-config=ff0f0000`（即 `0x0FFF`，SIP 全关） |
+| 有线网络 | Intel I219-LM → `IntelMausi.kext 1.0.9` |
+| 无线网络 | Intel Wi‑Fi 6 AX201（`8086:06F0`）→ **ForbiddenItlwm 0.8.0**。2026-12-21 实机检查 `ItlwmAWDLBuildCheck=verified`、`awdl0` 处于 UP,RUNNING；该次检查环境未提供可连接的 AP，不能据此判断现场 Wi‑Fi 信号质量 |
+| 蓝牙 | `IntelBluetoothFirmware 2.5.3` + 同源修改命名/可执行名以通过版本检查的 `BlueToolFixup_Mod 2.7.2` + `BTLEAdvFixup 0.9.14`。**不含** `IntelBTPatcher` |
+| USB | `USBPorts.kext 1.0`（codeless，配置映射）；USB-C 主机控制器 `AppleUSBXHCITR` 保留 |
+| 声卡 / 输出 | Realtek ALC236，`AppleALC 1.9.9` + **`SimpleHDA 1.0.3`**；`PciRoot(0x0)/Pci(0x1F,0x3)` 注入 `layout-id=55`、`hda-gfx=onboard-1`、`pci-aspm-default=2`。layout 55 为 `ALC236 for HP-240G8 by 8DireZ3`；外放、3.5 mm 耳机输出已验证。SimpleHDA 不自带原版 AppleHDA 的整套系统替换，不写系统卷、不需要 root patch，系统卷封条为 `Sealed: Yes` |
+| 内置数字麦克风 | **可用**。由合入 SoundWire 初始化修补的 `TGLDmic.kext 0.6.4` 驱动，必须保留 `-tgldmiclilu`。macOS 默认输入可能是「内建线路输入」，需选 **「内建麦克风」**；详见 [麦克风说明](docs/macos-mic-troubleshooting.md) |
+| 耳机孔麦克风 | ALC236 模拟通路可用：插 TRRS 耳麦后在「声音 → 输入」选 **「线路输入」**；是否自动切换不应视为内置麦能否工作的判据 |
+| 触控板 | ELAN073D（I²C）+ `VoodooI2C 2.9.1` / `VoodooI2CHID 1.0` / `VoodooI2CServices 1.0`，另有 `VoodooGPIO 1.1`、`VoodooInput 1.1.7`。`SSDT-TPD3-PIN2.aml` 提供 GPIO 描述，`SSDT-I2C0-GNVS.aml` 一并启用；`-vi2c-force-polling` 与 GPIO 配置并存 |
+| 风扇 / EC | `SMCSuperIO 1.3.9` 按 `ec-device=generic` 读取 ELAN EC；`fan-count=1`、`fan0-addr=0x2E` 等已配置，监控软件可显示 RPM |
+| 雷电 | Intel JHL7540（Titan Ridge）。当前为**固定屏蔽方案**，只保留 USB-C 的 USB3 能力，不提供雷电隧道、扩展坞或 40Gbps 支持；详见下文 |
+| 存储 | 仓库历史记录为 WD Blue SN570；`NVMeFix 1.1.4` 保留。更换硬盘或升级系统后请重新回归测试 |
+| HDMI 外接输出 | 当前 `config.plist` 为 HDMI 直出（`framebuffer-con1-type=00080000`、`enable-hdmi20=01000000` 等），并非靠 `preferred-lspcon-mode=0` 键切换。`hdmi-recolor` 是可选的重训兜底工具，本机当前已安装并常驻；详见 [HDMI 说明](hdmi-recolor/README.md) |
+
+`EFI/oc/Kexts` 自带的其余关键组件：Lilu 1.7.3、VirtualSMC / SMCProcessor / SMCSuperIO / SMCBatteryManager 1.3.9、WhateverGreen 1.7.2、S0ixSleep 0.1.8、RTCMemoryFixup 1.0.8、ECEnabler 1.0.6、AMFIPass 1.4.1、CpuTscSync 1.1.3、RestrictEvents 1.1.7、PMCDump 1.6.3、TBTSleep 0.1.0、BrightnessKeys（`Info.plist` 未提供短版本号，不在此猜版本）。以上为从当前 EFI 核实的随附版本；部分 acidanthera 组件版本高于其公开 release 标签，属于后续开发/修改构建，不据此推断上游“最新版本”或升级收益。SimpleHDA 与 ForbiddenItlwm 的 `MaxKernel` 为 `25.99.99`，升级到下一代 Darwin 大版本前应等上游适配，而不是只改 `MaxKernel`。
 
 ## 引导参数（boot-args）
 
-当前实际值：`-igfxblr -igfxblt -igfxhdmidivs igfxonln=1 igfxrpsc=1 -amfipassbeta -lilubetaall revpatch=sbvmm rtcfx_exclude=0E-FF keepsyms=1 -vi2c-force-polling -btlfxallowanyaddr`
+`EFI/oc/config.plist` 的 `NVRAM → Add → 7C436110-AB2A-4BBB-A880-FE41995C9F82 → boot-args` 当前共 16 项，逐字为：
 
-- `igfxonln=1` / `igfxrpsc=1` —— 缓解 IGPU 睡眠/唤醒 panic（#967 freeze-panic）
-- `-igfxblr` —— WEG 的 KBL/CFL/ICL 背光寄存器修法。官方把下面的 `-igfxblt` 定义为它的**替代方案**（"An alternative to the Backlight Registers Fix"），语义上二选一。本机两项并存源于 10-31 的 S4 单变量实验（git `5dfca636` 加入 → `b407dc5` 删 → `b6e6ee7` 为「匹配唯一能进 S4 的配置」加回），**不是笔误**。另据 `acidanthera/bugtracker#2560`，macOS 26.7 起 CFL 上 `-igfxblt` 失效而 `-igfxblr` 有效；本机 26.7.3 同属该版本范围，但**未跑 DEBUG 日志验证是否命中，标未知(<80%)**。⇒ 两项均保留，不做单变量删除。
-- `igfxblt` —— KBL/CFL 上 macOS 13.4+ 的背光寄存器替代修法
-- `igfxhdmidivs` —— SKL/KBL/CFL 高像素时钟 HDMI 死循环规避
-- `-vi2c-force-polling` —— VoodooI2C 强制轮询；项目实测移除后触控板不跟手，保留
-- `-btlfxallowanyaddr` —— 配合 XHC `built-in` 注入，缓解 Tahoe 下 Intel 蓝牙 S0ix 唤醒后崩溃（commit `336542b` / `945966c`；**未根治**，见项目记忆 §3）。**官方语义（11-13 源码级补证，>95%）**：`acidanthera/BrcmPatchRAM` 的 `BlueToolFixup.cpp` 里，该参数只置 `shouldPatchAddress`，条件是 `Monterey ≥12.4 Beta3 (XNU 21.5)` 或更新内核（本机 26.7.3 满足），patch 的是 `_cs_validate_page` 路径上的「两个蓝牙设备地址相同即报错」检查；官方 README 原文即为此用途。本机 `BlueToolFixup_Mod.kext` **2.7.2 与官方最新 release 同版**，`edadb45`/`04012de` 两次提交说明写明只是**改名以跳过 OCAT 版本检查、内容未变** ⇒ 官方语义适用于本机（>90%）。**但官方语义与「缓解 S0ix 唤醒后崩溃」是否同一机制，属未知（<80%）**：`bt-full.log` 全量中 `same address` / 地址错误 / `allowanyaddr` 均 **0 命中**，而 patch 在 kernel 侧、userspace 日志本就不打印它，0 命中不能证伪。⇒ 保留原值，不作为升级/删改依据，详见 `docs/deepidle-power-audit-2026-11-12.md` §7.6。
-- `revpatch=sbvmm` —— 让不受支持机型也能收到 OTA 更新
-- `keepsyms=1` —— 保留内核符号名，便于定位音频栈问题
-- `rtcfx_exclude=0E-FF` —— 封 RTC `0E–FF` 全域。旧值 `0E-7F,AC-FF` 曾为 `80–AB`（`IOHibernateRTCVariables`）留口，但 S4 已放弃、`hibernatemode=0`，该保留区间不再需要
-- `-amfipassbeta` / `-lilubetaall` —— 测试版系统加载插件所需（当前保留项）
+```text
+-igfxblr -igfxblt -igfxhdmidivs igfxonlnfbs=0 igfxrpsc=1 -amfipassbeta -lilubetaall revpatch=sbvmm rtcfx_exclude=0E-FF keepsyms=1 -vi2c-force-polling -btlfxallowanyaddr -tgldmiclilu -btleadv -s0ixdebug cstates=0x1ff
+```
 
-## 睡眠与节能
+- **`igfxonlnfbs=0`**：只针对匹配的内建 framebuffer 生效，不吞掉外接屏的真实检测。当前配置**没有** `igfxonln=1`；不要把旧记录里的 `igfxonln=1` 加回来，它曾与外接输出冲突并诱发泛红。
+- **`-igfxblr` / `-igfxblt`**：从旧 S4 实验沿用保留，未做单变量删除测试；不是拼写错误。上游关于新系统下 `blt` 的报告与本机是否命中，未做 DEBUG 级核证；此处只记保留事实。
+- **`-igfxhdmidivs`**：高像素时钟下的规避项；**`igfxrpsc=1`**：RPS 控制；两项均为现用核显参数。
+- **`-amfipassbeta` / `-lilubetaall`**：让 AMFIPass 及测试版环境下的插件可加载；属于当前保留项。
+- **`revpatch=sbvmm`**：配合 RestrictEvents 获取 OTA 更新；**`keepsyms=1`**：保留内核符号，便于分析 panic。
+- **`rtcfx_exclude=0E-FF`**：RTC 排除范围为 `0x0E–0xFF`。已放弃 S4 且 `hibernatemode=0`，旧文档中的分段留空方案不再适用。
+- **`-vi2c-force-polling`**：触控板跟手性的已测保留项；移除后出现不跟手。它与 GPIO 中断描述并存，不能据此说触控板只走轮询、没有 GPIO 配置。
+- **`-btlfxallowanyaddr`**：对应 BlueToolFixup 的 `_cs_validate_page` 同地址检查放宽，保留给当前 `BlueToolFixup_Mod`。它是否缓解 Intel 蓝牙在 S0ix 唤醒时的崩溃尚无对照证据，不能把蓝牙稳定性全归功于它或声称根治。
+- **`-tgldmiclilu`**：不是遗留项；合并版 `TGLDmic` 注入数字麦所必需，删除会失去当前可用的内建麦。
+- **`-btleadv`**：`BTLEAdvFixup 0.9.14` 所需；与 Intel 蓝牙固件加载是不同组件。
+- **`-s0ixdebug`**：S0ixSleep 的诊断/旁路参数，与 PMCDump、TBTSleep 同属睡眠诊断/研究工具。只确认字面量保留；相关运行时调试设置重启即失效，不代表已写入持久寄存器或已实现包级省电。
+- **`cstates=0x1ff`**：核心空闲状态控制。改后实测核心进入 C7（CC7 100%、`core_mw=0`），整机实测收益见下；它不控制包级是否进入 PC10。
 
-统一入口：**`sh EFI/scripts/oc-setup.sh`**（`install-all` / `status` / `pmset` / `mic` / `lid` / `tb`）。
+## 睡眠、功耗与使用策略
 
-- Deep Idle 路径：`SSDT-DeepIdle` + `SSDT-PCI0.LPCB-Wake-AOAC`；无传统 S3，睡眠期实测约 **5.5–5.6 %/h ≈ 3.7–3.8 W**（未用墙插功率计校准，±30%）。
-- 休眠/睡眠策略由 `oc-setup.sh pmset`（→ `pmset-hibernate.sh`）直接写 `pmset` 参数实现。推荐一次执行 `oc-setup.sh install-all`（含 pmset 收紧、耳麦自动切换）；系统更新后 `oc-setup.sh pmset` 可重跑。
-- 查睡眠记录用 `powerlog` 的 `PLSleepWakeAgent_EventForward_PowerState`（`pmset -g log` 只保留当前 boot）。测掉电必须**拔电**睡（AC 睡眠的掉电率无物理意义）。
+- 本机只走 **Deep Idle**：S4 休眠与 HBFX 已放弃，S3 被禁用，`hibernatemode=0`。请保持 `SSDT-DeepIdle.aml`、`SSDT-PCI0.LPCB-Wake-AOAC.aml` 等 AOAC/Wake 相关项启用；去掉 Deep Idle 相关配置后合盖只会关屏，没有可用的系统睡眠路径。
+- **建议策略：接电过夜合盖睡眠；拔电过夜直接关机。** 短时间离开仍可合盖睡眠，但电池睡眠确实持续掉电，不是关机。`pmset-reduce-wake.sh` 设置 `womp=0 powernap=0 tcpkeepalive=0 proximitywake=0 standby=0 autopoweroff=0 hibernatemode=0 disksleep=0 disablesleep=0 networkoversleep=0`，电池模式 `lowpowermode=1 powernap=0`。旧功耗数字不再适用。
+- **整机同口径实测**（拔电合盖，整机电池容量法，功率为夜均）：2026-12-10→11 为 **2.483 W / 12.6 小时**；2026-12-21→22 开启 `cstates=0x1ff` 后为 **2.244 W / 11.37 小时**。单段单样本，不能当长期平均值或保证值。按电压统一／库仑效率／各自端点折算，改善约 **0.14–0.24 W（约 6–10%）**；电压归一为 2.482→2.340 W（−0.142 W），库仑效率为 215.8→203.4 mAh/h（−5.8%）。这些是整机实际改善范围。
+- **收益来自核心 C6→C7**：CPU 包 RAPL 由约 1.82 W 降至 0.87 W（powerlog；kext 读数约 0.836–0.94 W），`core_mw=0`；12-10 夜没有同口径包级遥测，因此不能把包级降幅直接当作整机收益，也不能把整机改善全部归因于 `cstates` 而略过同夜其他变量。
+- **未解决的包级限制**：12-21 夜间采样中封装仍为 PC3，未观察到 PC6–PC10，SLP_S0 断言计数为 0。Deep Idle 的可用不等于包级进入 PC10，也不要把理论值当作已获得收益。
+- 以上整机功率是拔电过夜对照，不是墙插待机功耗，也不是“每小时掉电百分之几”。如需重新计量，分别记录拔电睡眠前后的电池容量与时长，同口径对比，避免与 AC 睡眠或 CPU 包功率混算。
 
-### 雷电（固定屏蔽，无档位切换）
-两条机制叠加：
-- **`ACPI/Add` → `SSDT-thunderbolt-nhi-disable.aml`**：只在 `Darwin` 下隐藏 NHI（`_SB.PCI0.RP01.PXSX`），
-  保留 `TXHC` / `AppleUSBXHCITR`（走 MSI）⇒ USB-C 仍以 USB3 工作；
-- **`Kernel/Block`** → `com.apple.iokit.IOThunderboltFamily` + `com.apple.driver.AppleThunderboltNHI`（`Strategy=Disable`）。
+## 雷电与脚本状态
 
-判据：`ioreg -c IOThunderboltController | grep -c IOThunderboltController` = **0**；
-`kextstat | grep -ci AppleThunderboltNHI` = **0**；`ioreg -c AppleUSBXHCITR` ≥ **1**。
+`SSDT-thunderbolt-nhi-disable.aml` 仅在 Darwin 下把 `_SB.PCI0.RP01.PXSX` 的 NHI `_STA` 置 0；同时 `Kernel → Block` 的两项 `com.apple.iokit.IOThunderboltFamily`、`com.apple.driver.AppleThunderboltNHI` 均为 `Enabled=true`、`Strategy=Disable`。这里的 Enabled 是启用屏蔽规则，并非启用雷电隧道。当前没有旧版的多档位切换，也不保证任何雷电扩展坞/外置显卡；USB-C 只按 USB3 方式使用。
 
-限制：雷电 PCIe 隧道不可用（扩展坞 / eGPU / 40Gbps 雷电盘）；C 口仅 USB 模式（≤10Gbps）。
+`EFI/scripts/oc-setup.sh` 是脚本入口，但并非所有子命令都与当前配置同步：其中 `tb` 及 `tb-thunderbolt-profile.sh` 仍按旧的 `EFI/OC` 大写路径/旧 SSDT 与补丁档位工作，**不能作为当前雷电切换或修复方案**。`mic install`（MicFix + MicInputSwitch）也保留着旧的 `alcverbs=1` 前提，且自动切输入不是内建数字麦工作的条件；日常请手动选「内建麦克风」或用 `rec-mic-test` 复测。`pmset` 对应现用的 `pmset-reduce-wake.sh`。
 
-合盖即关机（可选）：`oc-setup.sh lid install`。
-
-## 目录与安装
+## 目录
 
 | 路径 | 说明 |
 |------|------|
-| `docs/macos-mic-troubleshooting.md` | 内置麦结论（硬件拓扑、macOS 验证） |
-| `docs/simplehda-migration-2026-10-23.md` | 音频迁移记录 |
-| `EFI/oc/` | `OpenCore.efi`、`Drivers`（9 个：`AudioDxe` / `OpenCanopy` / `OpenRuntime` / `HfsPlus` / `OpenLinuxBoot` / `ext4_x64` / `ResetNvramEntry` / `ToggleSipEntry` / `FirmwareSettingsEntry`）、`Kexts`（25 个 bundle）、`config.plist`、`ACPI/`（`.aml`）、`Tools`（`OpenShell.efi`） |
-| `EFI/boot/` | 引导相关文件 |
-| `docs/SysReport/` | 本机 ACPI 表导出 |
-| `EFI/scripts/` | `oc-setup.sh` 统一入口（pmset、耳麦切换、雷电档位、合盖关机、ESP 挂载等） |
+| `EFI/oc/config.plist` | 引导、kext、ACPI、DeviceProperties、NVRAM 等的当前配置 |
+| `EFI/oc/Kexts/` | 当前随附 kext；含 `TGLDmic.kext`、合并版 SimpleHDA 等 |
+| `EFI/oc/ACPI/` | 编译后的 `.aml` 与对应 `.dsl` 源码。`ACPI → Add` 启用 16 项；`ACPI/disabled/` 中的文件未被引用 |
+| `EFI/oc/Drivers/` | 9 个 `.efi`；配置启用 `OpenRuntime`、`OpenCanopy`、`HfsPlus`、`ToggleSipEntry`、`FirmwareSettingsEntry`、`ResetNvramEntry`，禁用 `OpenLinuxBoot`、`ext4_x64`，`AudioDxe` 未被引用。UEFI 音频未启用，因此不会开机 Chime |
+| `EFI/oc/Tools/` | `OpenShell.efi` 启用为辅助工具；其历史注释不表示仍在使用 S4 |
+| `docs/SysReport/` | 本机 ACPI 等原始导出（历史快照，不随配置更新自动重写） |
+| [docs/macos-mic-troubleshooting.md](docs/macos-mic-troubleshooting.md) | 内建数字麦当前可用结论、驱动版本、复测方法与历史纠错 |
+| [hdmi-recolor/](hdmi-recolor/) | HDMI 泛红用户态重训工具源码、安装脚本与 [使用说明](hdmi-recolor/README.md) |
+| `EFI/scripts/` | 辅助脚本；使用前先核对是否已适配当前 EFI（见上） |
 
-将整个 **`EFI`** 复制到 ESP 分区根目录（与 `EFI/oc` 同级），按 OpenCore 常规流程使用。
+将整个 `EFI/` 按 OpenCore 常规方式放到 ESP 根目录使用，**替换前先备份可启动的 EFI**。`EFI/oc/` 已被 git 跟踪，不要用 `git checkout -- EFI/` 恢复个别文件，那会把引导器与其他组件静默换回旧版。备份与临时实验文件放在 `EFI/` 之外，避免被镜像进 ESP。
 
-⚠️ 注意事项：
-- `EFI/oc/` 下不要放非必需 plist（如 `oldConfig.plist`），同步任务会一并镜像进 ESP。备份请放到 `EFI/` 之外。
-- ESP 上可能出现 `.dsl`（同步不区分扩展名）；与 `.aml` 不构成 8.3 冲突，不影响启动，不必清理。
-- `EFI/oc/` 已纳入版本控制，不要用 `git checkout -- EFI/` 还原，会静默把 OC 核心换回旧版。
+## 已知限制与升级提醒
 
-## 引导器与 kext 版本
-
-运行中的引导器版本以 NVRAM 为权威读数：
-
-```bash
-nvram 4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102:opencore-version
-# → REL-109-2026-10-11 | MOD
-```
-
-| 组件 | 运行版本 | 官方最新正式版 |
-|------|----------|----------------|
-| OpenCore 核心 | `REL-109-2026-10-11 \| MOD` | 1.0.8（1.0.9 尚未发布） |
-| RTCMemoryFixup | 1.0.8 | 1.0.7 |
-
-- OC 1.0.8 changelog 的 hibernation 条目针对真 Mac，与本机 S4 无关。
-- 涉及「某问题是否已在某版本修掉」的判断，落到具体 commit / changelog 条目比对，不拿版本号当正式版比对。
-
-## 已知限制
-
-- **内置麦克风**：不支持（Intel SoundWire，macOS 无 SST 驱动）。耳机孔麦可用（layout 55）；或 3.5mm TRRS 耳麦 / USB 麦 / 蓝牙麦。**Windows 侧驱动齐全，麦是好的。**
-- **独显**：不支持。Quadro P620 是 Pascal，NVIDIA 驱动止步于 macOS 10.13.6（Web Driver）；现由 `SSDT-dGPU-PowerOff-Darwin` 在 Darwin 下 `_OFF` 断电，仅用核显。
-- **雷电**（Intel JHL7540 @ `_SB.PCI0.RP01.PXSX`）：三档由 `oc-setup.sh tb off|on|lite` 切换。当前档位见上文「睡眠与节能 → 雷电档位」。判据（精确匹配）：
-  ```
-  ioreg -lw0 | grep -oE '<class (IOThunderboltController|AppleThunderboltNHIType3|AppleThunderboltHAL),' | sort | uniq -c   # 期望 0
-  ioreg -lw0 | grep -c '<class AppleUSBXHCITR,'   # 期望 1
-  ```
-  系统信息 →「雷雳/USB4」显示 `No drivers are loaded.`。「关闭卡」不要点（会 panic）。无 TB 设备长期使用时建议 `tb off`。
-- **睡眠/唤醒**：IGPU 曾触发 SafeForceWake panic，已加 `igfxonln=1`，另用 `igfxrpsc=1` 缓解 IGPU #967 freeze-panic。当前基线：常态 **DarkWake = 0**、**WakeTime ≈ 2.4 s**、无 panic、约 **5.5–5.6 %/h ≈ 3.7–3.8 W**。夜间是 Software Sleep 不是关机；唤醒后负载尖峰多因 DarkWake = 0 让维护唤醒积压一次性释放，非异常。
-
-## 常见问题
-
-**安装时要拷什么？**  
-复制整个 **`EFI`** 到 ESP 根目录；有效配置在 **`EFI/oc/`**。
-
-**无线用哪个驱动？**  
-本机 AX201（`8086:06F0`，CNVi 走 **iwx** 分支）：macOS 26 下用 **`AirportItlwm-Tahoe` 2.4.0**（单 kext）。具体以 `config.plist` 里各 kext 的 `Enabled` 与内核范围为准。
-
-**触控板为什么能工作？**  
-**I²C ELAN073D**（ACPI `TPD3`）+ **VoodooI2C** / **VoodooI2CHID**，配合 **`SSDT-TPD3-PIN2`** + **`SSDT-I2C0-GNVS`**，走 **GPIO 中断**（实际 `gpioPin = 258`）——不是 polling。排障只看 `gpioPin`：**258 = 正常**，**0 = 中断引脚表没加载**（触控板整条失效）。
-
-**雷电扩展坞能用吗？**  
-取决于 **`tb`** 档位：**`off`** 时 macOS 不加载 TB；**`lite` / `on`** 时控制器与 NHI 可挂载。建议：**`tb on`** 或 **lite** → 开机前插好 → 再试热插拔与睡眠唤醒；不稳则 **`tb off`**。
-
-**睡眠唤醒卡死 / 重启？**  
-先查 **`/Library/Logs/DiagnosticReports/Kernel-*.panic`**。本机曾见：**IGPU SafeForceWake**（已加 **`igfxonln=1`**）与 **`IOThunderboltFamily`**（与雷电 **`on`** 档相关）。雷电实验请优先观察 **lite** 是否稳定，不行用 **`tb off`**。
-
-**内置麦克风为什么不能用？**  
-内置麦是 **Intel SoundWire 数字麦**（`HDAS.SNDW`），macOS 没有 Intel SST 驱动 ⇒ 无解。替代方案：**3.5mm TRRS 耳麦**（选「线路输入」，layout 55 有电平）/ USB 麦 / 蓝牙麦。**Windows 侧驱动齐全，麦是好的。**
-
-**系统升级注意什么？**  
-升级前先核 **`config.plist` → `Kernel` → `Add`** 里每个 kext 的 `MinKernel` / `MaxKernel`：  
-① **`AirportItlwm-Tahoe`** `MaxKernel = 25.99.99` ⇒ 升 **macOS 27** 前必须先拿到支持 Darwin 26 的版本并改内核范围，否则升级后无 Wi‑Fi；  
-② **`SimpleHDA`** 把 **AppleHDA 600.2 整套静态编进 kext**（运行时解压注册、不写系统卷）⇒ 大版本若 AppleHDA 主版本跨代，需等 SimpleHDA 跟进。SimpleHDA 不依赖 root patch，升级不会把系统卷 seal 弄坏。
+- Deep Idle 是当前唯一可用睡眠路径，但包级仍停留在低功耗浅层状态；整机功耗只能按上述实测范围预期，不能承诺某个固定瓦数。
+- 独显 P620 在 macOS 下不工作；雷电功能被固定屏蔽。需要扩展坞、雷电存储或 eGPU 时，本配置不能提供支持。
+- 内建麦正常工作的前提是合并版 `TGLDmic 0.6.4`、Lilu 与 `-tgldmiclilu`，并在输入设备中选中「内建麦克风」。`SSDT-SNDW-off.aml` 仍启用但旧注释已过期；不要把它当作内建麦已可用的原因，也不要据此声称关闭它效果如何。
+- 当前只在 macOS **26.7.4（25G429）**核实。若升级到更新的 26.x 构建（例如 26.7.5/25G450），ForbiddenItlwm 的 AWDL 构建白名单、SimpleHDA 与 TGLDmic 均可能需上游对应更新；驱动参数不是通用的版本绕过承诺，不推荐使用未经核实的白名单参数。先在可回退的前提下备份 EFI 与数据，升级后优先验证 Wi‑Fi/AWDL、内建数字麦、外接 HDMI 与睡眠唤醒。
+- HDMI 泛红是否出现只能靠人眼判断，`hdmi-recolor` 是事后重训兜底，不检测红色，也不能修复“外接屏根本没有枚举”的情况；详见该目录文档。
 
 ---
 

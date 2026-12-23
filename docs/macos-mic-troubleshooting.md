@@ -1,150 +1,87 @@
-# 内置麦克风结论（HP ZBook Power G7）
+# 内置麦克风说明（HP ZBook Power G7）
 
-本机 **Windows 实查硬件** + **macOS 实测** 后的最终结论。后续**不必**再为内置麦更换 `layout-id` 或追加 ACPI 补丁。
+最后更新：**2026-12-23**。适用当前 `EFI/oc/` 配置与 macOS 26.7.4 实机。
 
-最后更新：2026-06-12
+## 当前结论
 
----
+**内建数字麦克风已经可以正常使用。** 这不是靠换 `layout-id` 修好的：内建麦挂 Intel SoundWire，不走 Realtek ALC236 模拟通路；现在由合并修补版 **TGLDmic 0.6.4** 直接驱动，并有持续音频流、重启后及睡眠唤醒后的真实录音证据。
 
-## 定论（可直接引用）
+如果打开「声音 → 输入」看到默认选中 **「内建线路输入」**、对它说话没有电平，**不代表内建麦坏了**。当前音频栈默认输入可能是 `Built-in Line Input`（device `0x72`），真实的内建数字麦是 **「内建麦克风」/ `Built-in Microphone`（device `0x62`）**。把它选为输入即可；这是设备选择问题，不是配置缺失。
 
-| 项目 | 结论 |
-|------|------|
-| **内置麦克风** | **不支持**（Hackintosh / macOS 下无法使用） |
-| **原因** | 内置麦为 **Intel SST / SoundWire 数字麦克风**，不经 Realtek ALC236 模拟通路；macOS **无** Intel SST 驱动 |
-| **macOS 实测** | 系统设置 → 声音 → 输入 有「内置麦克风」，**输入电平始终无信号**（未插耳机、音量正常，对着麦说话电平不跳） |
-| **AppleALC / layout** | 仅服务 **扬声器、3.5mm 耳机/线路**；**不能**修复内置数字麦 |
-| **`SSDT-SNDW-off`** | 已验证**不能**使内置麦可用；保留与否只影响 SNDW 设备暴露，**以播放是否正常为准** |
-| **可行输入** | **USB 麦**、**蓝牙麦**；**3.5mm 耳麦**走 ALC236 模拟通路，需正确 `layout-id`（见下文） |
-| **耳机孔麦** | **`layout 55` 可用**：插 TRRS 耳麦、手动选 **「线路输入」** 有电平；**不会自动切换**输入设备 |
+| 项目 | 当前事实 |
+|------|----------|
+| 内建麦硬件通路 | Intel SST/SoundWire 数字麦（ACPI `HDAS.SNDW` 链路），非 ALC236 模拟输入 |
+| 当前驱动 | `EFI/oc/Kexts/TGLDmic.kext`，版本 **0.6.4**，`com.labrouss.TGLDmic`；是 fork 修补合并构建，不是上游归档原版 |
+| 必需 boot-arg | **`-tgldmiclilu`**（使 TGLDmic 在 Lilu 下注入）；当前 boot-args 是精确配置，不要删除该项 |
+| 系统默认输入 | 可能为「内建线路输入」`0x72`；请手动选 **「内建麦克风」`0x62`** |
+| 快速复测 | 本机 `rec-mic-test` 可自动选中内建麦 `0x62` 录音，结束后恢复原有 `0x72`；也可在系统设置手动选后看输入电平或用语音备忘录录音 |
+| 模拟耳机麦 | 插 TRRS 耳麦后选「线路输入」可走 ALC236；它与内建数字麦是两条独立通路 |
+| USB / 蓝牙麦 | 仍可作为可选输入，不需要为内建麦禁用它们 |
 
-**停止排查内置麦**：勿再为**内置数字麦**轮换 layout 或追加 ACPI。耳机孔麦可单独调 layout。
+## 音频组件与当前 EFI
 
----
+| 项目 | 当前值 | 说明 |
+|------|--------|------|
+| Codec | Realtek ALC236（`10EC:0236`） | 旧硬件实查；系统信息里看到 ALC236 只说明模拟 codec，不涵盖数字麦 |
+| `AppleALC.kext` | 1.9.9 | 当前启用 |
+| `SimpleHDA.kext` | **1.0.3** | 当前启用；旧文档中的 1.0.0 已过期。SimpleHDA 将所需 AppleHDA 逻辑静态编入并在运行时注册，不写系统卷、无需 root patch，系统卷封条保持 `Sealed: Yes` |
+| 音频 DeviceProperties | `PciRoot(0x0)/Pci(0x1F,0x3)`：`layout-id=55`、`hda-gfx=onboard-1`、`pci-aspm-default=2` | layout 55 上游标识为 `ALC236 for HP-240G8 by 8DireZ3`；供扬声器、耳机与模拟线路输入使用，不负责数字麦 |
+| 数字麦驱动 | `TGLDmic.kext 0.6.4` + Lilu 1.7.3 | 合并了 SoundWire DMA 缓冲预分配/重试修复，必须配合 `-tgldmiclilu` |
+| `SSDT-SNDW-off.aml` | 仍启用 | `ACPI → Add` 的旧注释理由是“mic unsupported”，该理由已过期。保留它是现状，不把它当成内建麦可用的原因；本轮没有关闭它做对照，不推断关闭后的行为 |
+| 旧 `alctcsel=1` / `alcverbs=1` | 不在当前 boot-args | 无关当前内建数字麦，不要为它加回旧参数或重复轮换 layout |
+| 旧 `layout 19`、`68` | 非当前 | 历史上用于模拟音频实验，未解决当时的内建麦问题；当前保持 55 |
 
-## 1. 本机硬件（Windows 实查）
+外放与耳机输出已验证正常。耳机孔麦克风是 ALC236 的模拟输入，layout 55 下插 TRRS 耳麦、在输入列表中手动选「线路输入」可工作；不要将它的自动切换情况与内建数字麦是否正常混为一谈。
 
-| 项目 | 值 |
-|------|-----|
-| 机型 | HP ZBook Power G7 Mobile Workstation |
-| 主板 ACPI | `87EC` |
-| CPU | Intel Core **i7-10750H**（6C/12T） |
-| 内存 | **16 GB** |
-| 核显 | Intel UHD Graphics |
-| 独显 | NVIDIA **Quadro P620**（Hackintosh 下禁用：`-wegnoegpu`） |
-| 有线 | Intel **I219-LM** |
-| 无线/蓝牙 | Intel **AX201** + Intel BT（`8087:0026`） |
-| 声卡 Codec | **Realtek ALC236**（`10EC:0236`，子系统 `103C880C`） |
-| 触控板 | **ELAN073D**（I²C） |
-| 存储 | **2× WD Blue SN570 1TB** |
-| 雷电 | Intel **JHL7540**（`DEV_15E8`） |
-| 内屏 | 1920×1080（WMI：`CMN1512`；外接可见 `PHL0929`） |
+`EFI/scripts/install-mic-auto-switch.sh` 里的 MicFix + MicInputSwitch 是外部/耳机输入自动选择辅助，安装脚本仍检查旧前提 `alcverbs=1`，其规则也不是内建数字麦工作的条件。不需要为了内建麦重新安装 MicFix、`oc-setup.sh mic install` 或更改 layout。
 
----
+## 修复来源与版本辨识
 
-## 2. 音频拓扑（为何内置麦修不好）
+- 上游 TGLDmic 曾在 macOS 下出现数字麦无法启动、SoundWire DMA 分配失败等问题；旧上游仓库后来归档。当前本机所装 **不是** 上游未修补的原始 0.6.4，也不是上游后续 0.6.5。
+- fork（`Bintangarya1212/TGLDmicEx`）在提交 `fa01b22` 中通过提前预分配/失败时重试 DMA 缓冲区等方式处理 SoundWire 初始化失败，是本机合并修补版的功能来源。本机版本还回退了 fork 中 `findImicTag` 相关路径，保留 `num-internal-mics>=1` 探测；两者配套，单独拿一个普通官方构建替换不能假定仍有同样结果。
+- 因此文档或排障时应使用 **“合并修补版 TGLDmic 0.6.4 + `-tgldmiclilu`”** 这一完整表述，并核实实际加载的是本仓库随附的 `TGLDmic.kext`。不要用仅看版本号是否大于 0.6.4、或从上游 release 名称推断修复状态。
 
-### Windows 上的路径
+## 实机证据（可复核）
+
+| 时间 | 证据 | 结论 |
+|------|------|------|
+| 2026-11-25 16:12 换入合并修补版重启后，16:20 检测 | `BootResult=SUCCESS FW_READY`、`InjectState=2`、`Streaming=Yes`；`HookFills` 从 0 持续增长到 249；日志出现 `DMA buffers pre-allocated early (557824 bytes)`，无 `FAIL DMA alloc` | 初始化完成，数字麦进入持续流式工作；不是仅有设备节点 |
+| 2026-11-25 后续长时间运行，随后从 Deep Idle 睡眠唤醒再测 | 仍成功，HookFills/实际录音可用 | 不是只在刚启动偶然成功；Deep Idle 唤醒后仍可用 |
+| 2026-11-26 09:03 过夜睡眠唤醒后 | 内建麦克风仍正常 | 跨夜睡眠不是当前阻塞条件 |
+| 2026-12-11 系统升级/重启后，SimpleHDA 1.0.3 下用 `rec-mic-test` | `MIC_DEV=0x62`；录到 132300 帧，其中非零 226179 样本计数（含双声道计数），峰值 0.0645；结束后还原输入为 `0x72` | 无需二次重启；有真实非零音频，非仅驱动自报成功 |
+
+采样注意：`HookFills` 有回写延迟（约 5 秒级），刚读取或刚结束探针立刻读可能拿到旧值，应以日志中周期性统计或等其稳定后读取为准。集成 DSP 的峰值不是唯一可靠判据，短录音的增益/环境也会影响；确认是否恢复应组合看 `BootResult=SUCCESS FW_READY`、`Streaming=Yes`、`HookFills` 是否随时间增加，以及 `rec-mic-test` 实际录得非零样本。单次看到旧值或默认线路输入无电平，不足以判定驱动失败。
+
+## 历史故障复盘（已被推翻，仅作档案）
+
+**2026-06-11（历史）**：当时配置尚未加载可用的 TGLDmic，内建数字麦确实没有信号；音频输出和耳机孔正常，手动选择「内建麦克风」时输入电平不跳、录音无有效输入。当时文档据此写的“macOS 无法驱动内建数字麦 / 不必再修 / 只能用 USB、蓝牙或耳机孔麦”等**现时结论现已全部作废**。当时对“Hackintosh 不可能驱动数字麦”的推断也已被 2026-11-25 的修复实机推翻。
+
+历史记录中 macOS 能列出「内置麦克风」而无声，说明不能只看列表名称判断输入端；但**今天**列表里的「内建麦克风」已对应可用的真实数字麦流。历史轮换 layout（55、19、68 等）、Wind 调查与早期探针，只说明模拟 layout 不解决数字麦驱动问题，并不证明所有 macOS 数字麦路径无解。本文件此前出现的 `alctcsel=1`/`alcverbs=1`、`layout 19/68`、早期配置路径与“内置麦不可修复”等说法均只属于上述历史阶段。
+
+### 为什么换 layout 不适用
 
 ```
 Intel SST 控制器 (8086:06C8)
-├── LINKTYPE_02 → Realtek ALC236 (10EC:0236)   ← 播放 / 3.5mm 孔（AppleALC 可驱动）
-└── LINKTYPE_03 → Intel AE30 (SoundWire)       ← 内置麦克风阵列（数字麦）
+├── LINKTYPE_02 → Realtek ALC236 (10EC:0236)   ← 外放 / 3.5 mm 孔，AppleALC 驱动
+└── LINKTYPE_03 → SoundWire 数字麦阵列          ← 早期缺驱动；现由修补版 TGLDmic 驱动
 ```
 
-本机 ACPI：**`HDAS.SNDW`**（4 条 MIPI-SDW 链路，`nhlt-version 1.8-0`），与上表一致。
+layout 只描述 AppleHDA/AppleALC 的模拟 codec 节点与路由，不能为 SoundWire 数字麦提供数据通路。所以旧 `layout 19/68` 实验无效，不是当前修复手段；当前数字麦正常也不依赖更换 layout。
 
-### Hackintosh 能力边界
+## 常见误判与操作
 
-| 能力 | 状态 |
-|------|------|
-| 扬声器 / 3.5mm 耳机输出 | **可用**（ALC236 + AppleALC，`layout-id` **55**） |
-| 内置麦克风 | **不支持** |
-| 3.5mm 耳麦（线路输入） | **`layout 55` 已验证有电平**（需手动选「线路输入」）；输出可自动切耳机 |
-| USB / 蓝牙麦克风 | **推荐**日常使用方案 |
+1. **看起来没有电平**：先确认输入选的是「内建麦克风」而不是默认「内建线路输入」。默认线路输入对着内建麦无声是正常的。
+2. **复核方法**：运行 `rec-mic-test`，确认其临时选择 `0x62`、录音峰值/非零样本及结束后恢复的输入设备；或 `系统设置 → 声音 → 输入 → 内建麦克风` 后说话观察电平、录音回放。
+3. **不要为“修麦”删 `-tgldmiclilu`**，也不要盲目加旧 `alctcsel`/`alcverbs`、换 layout 或安装旧 MicFix。若需要检查加载态，应看 TGLDmic 是否实际加载及上述状态字段/日志，而非仅看系统信息中是否有设备名称。
+4. **睡眠后短暂不可录**：现有核验显示 Deep Idle 唤醒后可恢复；若单次异常，先确认输入设备是否被切换成线路输入，再按证据表采集，不直接回滚到旧“不支持”结论。
+5. **外放/耳机与内建麦可同时存在**：输出由 SimpleHDA/AppleALC 提供，数字麦由 TGLDmic 驱动，互不等同。升级系统后若较新构建行为异常，先核对 TGLDmic 修补版版本、`-tgldmiclilu` 和实际录音，不把问题归为 layout。
 
----
+## 相关文件
 
-## 3. macOS 验证记录
+- `EFI/oc/config.plist`：当前 boot-args、`layout-id`、ACPI/Kext 启用状态。
+- `EFI/oc/Kexts/TGLDmic.kext`、`SimpleHDA.kext`、`AppleALC.kext`：当前驱动（随附版本以本仓库为准）。
+- `EFI/oc/ACPI/`：对应 `.aml` 与 `.dsl` 源码；`SSDT-SNDW-off.aml` 仍启用但旧用途注释过期。
+- `docs/SysReport/ACPI/DSDT.dsl`：本机原始 ACPI 导出（历史快照）。
+- [根 README](../README.md)：整机、boot-args 与功耗背景。
 
-**日期**：2026-06-11（当前 EFI：`layout-id` 55 + `SSDT-SNDW-off.aml` 已加载，重启后）
-
-| 检查项 | 结果 |
-|--------|------|
-| 系统设置 → 声音 → 输入 | 出现「内置麦克风」「线路输入」 |
-| 选中内置麦克风，未插耳机 | 输入音量约 75%～80% |
-| 对着内置麦说话 | **输入电平条无跳动** |
-| 语音备忘录 / 录音 | **无有效输入**（与电平一致） |
-
-**解读**：macOS 会列出「内置麦克风」（AppleHDA 按 layout 创建的输入端），但**数字麦硬件无驱动 → 无真实音频流**。这与 Windows 上「麦走 SoundWire」一致，**不是配置遗漏**。
-
----
-
-## 4. 当前 EFI 策略
-
-| 项 | 值 | 说明 |
-|----|-----|------|
-| `layout-id` | **`55`** | AppleALC：`ALC236 for HP-240G8`；播放 + **耳麦（线路输入）** 已验证 |
-| `boot-args` | **`alctcsel=1`** **`alcverbs=1`** | 插孔检测；供 **MicFix** 等 combo jack 助手发 verb |
-| `SSDT-SNDW-off.aml` | 已启用 | Darwin 下隐藏 `\_SB.PCI0.HDAS.SNDW`；**不解决**内置麦 |
-| AppleALC | 已启用 | `EFI/oc/Kexts/AppleALC.kext` |
-| 注入路径 | `PciRoot(0x0)/Pci(0x1F,0x3)` | HD Audio / ALC236 |
-
-### 耳机孔麦 vs 内置麦
-
-| 问题 | 通路 | 能否用 layout 修 |
-|------|------|------------------|
-| 内置麦克风无信号 | Intel SST / SoundWire | **不能** |
-| 插耳麦有耳机声、线路输入无电平 | ALC236 combo jack 模拟麦 | **可以**（换 layout / `alctcsel`） |
-
-### 自动切换输入设备
-
-macOS 在真机上插耳麦会同时切 **输出 → 耳机**、**输入 → 外接麦**。Hackintosh 上 AppleALC 通常只做好 **输出自动切换**；**输入仍停在「内置麦克风」** 是常见现象，不是麦坏了。
-
-| 方案 | 说明 |
-|------|------|
-| **一键自动切换**（推荐） | `sh EFI/scripts/oc-setup.sh mic install` — **MicFix** + **MicInputSwitch**（优先级：**蓝牙 > 有线 > 内置麦**） |
-| **手动** | 插耳麦后：**系统设置 → 声音 → 输入 → 线路输入** |
-| **[MicFix](https://github.com/WingLim/MicFix)** 单独使用 | 只发 verb，**不会**自动切系统输入设备；需配合 MicInputSwitch 或手动选输入。`brew install micfix` 当前可能失败，请用安装脚本 |
-| **[ComboJack](https://github.com/macos86/ComboJack)** | 面向 **ALC236 layout 68**；本机 layout 68 无线路输入电平，**不建议** |
-
-### layout-id 变更史（归档）
-
-| layout-id | 结果 |
-|-----------|------|
-| **`55`** | **当前**：播放 + 耳麦（手动线路输入）✅ |
-| `19`、`68` | 本机线路输入无电平 |
-| `11`、`13` 等 | 内置数字麦仍无效 |
-
-修改 `SSDT-SNDW-off.dsl` 后编译：
-
-```bash
-cd EFI/oc/ACPI && ./compile-ssdt.sh
-```
-
----
-
-## 5. 如何自行确认麦克风类型（他机参考）
-
-1. **Windows 设备管理器**：内置麦是否在 **Intel Smart Sound / 数字麦克风** 下（而非仅 Realtek）。
-2. **录制设备 → 属性 → 硬件 Id**：`INTELAUDIO\…` / `VEN_8086` → 数字通路；`VEN_10EC` → Realtek 模拟。
-3. **Linux `codec#0` dump**：ALC236 上若无有效 **Internal Mic / IN pin**，但系统仍有麦 → 多为数字麦。
-4. **本机 DSDT**：存在 **`HDAS.SNDW`** → 存在 SoundWire，与数字麦一致。
-
----
-
-## 6. 相关文件
-
-| 路径 | 用途 |
-|------|------|
-| `EFI/oc/config.plist` | `layout-id`、`ACPI → Add` |
-| `EFI/oc/ACPI/SSDT-SNDW-off.dsl` | SNDW 补丁源码 |
-| `EFI/oc/ACPI/compile-ssdt.sh` | 编译 SSDT（需 `iasl`） |
-| `EFI/SysReport/ACPI/DSDT.dsl` | 本机 ACPI（`HDAS` / `SNDW`） |
-| `README.md` | 机型总览与已知限制 |
-
----
-
-## 7. 一句话
-
-**内置麦 = Intel 数字麦 → 不支持。耳机孔麦 = `layout 55` + `oc-setup.sh mic install` → 自动切输入；或手动选输入。**
+**一句话：内建数字麦现在能用；选对 `0x62`「内建麦克风」，保留修补版 TGLDmic 0.6.4 和 `-tgldmiclilu`，不要再用旧“不支持”结论。**
