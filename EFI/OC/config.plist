@@ -556,10 +556,6 @@
 				<string>Host bridge</string>
 				<key>model</key>
 				<string>10th Gen Core Processor Host Bridge/DRAM Registers</string>
-				<key>pci-aspm-default</key>
-				<data>
-				AgAAAA==
-				</data>
 			</dict>
 			<key>PciRoot(0x0)/Pci(0x1,0x0)</key>
 			<dict>
@@ -582,10 +578,6 @@
 				<string>Signal processing controller</string>
 				<key>model</key>
 				<string>Comet Lake PCH Thermal Controller</string>
-				<key>pci-aspm-default</key>
-				<data>
-				AgAAAA==
-				</data>
 			</dict>
 			<key>PciRoot(0x0)/Pci(0x14,0x0)</key>
 			<dict>
@@ -595,10 +587,6 @@
 				</data>
 				<key>enable-l1-aspm</key>
 				<integer>1</integer>
-				<key>pci-aspm-default</key>
-				<data>
-				AgAAAA==
-				</data>
 			</dict>
 			<key>PciRoot(0x0)/Pci(0x14,0x2)</key>
 			<dict>
@@ -608,17 +596,9 @@
 				<string>RAM memory</string>
 				<key>model</key>
 				<string>Comet Lake PCH Shared SRAM</string>
-				<key>pci-aspm-default</key>
-				<data>
-				AgAAAA==
-				</data>
 			</dict>
 			<key>PciRoot(0x0)/Pci(0x14,0x3)</key>
 			<dict>
-				<key>pci-aspm-default</key>
-				<data>
-				AgAAAA==
-				</data>
 				<key>pci-max-latency</key>
 				<data>
 				CBAIEA==
@@ -630,10 +610,6 @@
 				<string>VoodooI2C,PCI</string>
 				<key>device-type</key>
 				<string>Trackpad</string>
-				<key>pci-aspm-default</key>
-				<data>
-				AgAAAA==
-				</data>
 			</dict>
 			<key>PciRoot(0x0)/Pci(0x15,0x1)</key>
 			<dict>
@@ -641,8 +617,6 @@
 				<string>Internal@0,21,1</string>
 				<key>model</key>
 				<string>Comet Lake PCH Serial IO I2C Controller #1</string>
-				<key>pci-aspm-default</key>
-				<string>02000000</string>
 			</dict>
 			<key>PciRoot(0x0)/Pci(0x16,0x0)</key>
 			<dict>
@@ -652,10 +626,6 @@
 				<string>Communication controller</string>
 				<key>model</key>
 				<string>Comet Lake HECI Controller</string>
-				<key>pci-aspm-default</key>
-				<data>
-				AgAAAA==
-				</data>
 			</dict>
 			<key>PciRoot(0x0)/Pci(0x1B,0x0)</key>
 			<dict>
@@ -784,10 +754,6 @@
 			</dict>
 			<key>PciRoot(0x0)/Pci(0x1D,0x0)/Pci(0x0,0x0)</key>
 			<dict>
-				<key>pci-aspm-default</key>
-				<data>
-				AgAAAA==
-				</data>
 				<key>ps-max-latency-us</key>
 				<data>
 				oIYBAAAAAAA=
@@ -809,10 +775,6 @@
 				<integer>190</integer>
 				<key>fan0-size</key>
 				<integer>1</integer>
-				<key>pci-aspm-default</key>
-				<data>
-				AgAAAA==
-				</data>
 			</dict>
 			<key>PciRoot(0x0)/Pci(0x1F,0x3)</key>
 			<dict>
@@ -820,10 +782,6 @@
 				<string>onboard-1</string>
 				<key>layout-id</key>
 				<integer>55</integer>
-				<key>pci-aspm-default</key>
-				<data>
-				AgAAAA==
-				</data>
 			</dict>
 			<key>PciRoot(0x0)/Pci(0x1F,0x4)</key>
 			<dict>
@@ -833,10 +791,6 @@
 				<string>SMBus</string>
 				<key>model</key>
 				<string>Comet Lake PCH SMBus Controller</string>
-				<key>pci-aspm-default</key>
-				<data>
-				AgAAAA==
-				</data>
 			</dict>
 			<key>PciRoot(0x0)/Pci(0x1F,0x5)</key>
 			<dict>
@@ -844,10 +798,6 @@
 				<string>Internal@0,31,5</string>
 				<key>model</key>
 				<string>Comet Lake PCH SPI Controller</string>
-				<key>pci-aspm-default</key>
-				<data>
-				AgAAAA==
-				</data>
 			</dict>
 			<key>PciRoot(0x0)/Pci(0x1F,0x6)</key>
 			<dict>
@@ -857,10 +807,6 @@
 				<string>Ethernet controller</string>
 				<key>model</key>
 				<string>Ethernet Connection (10) I219-LM</string>
-				<key>pci-aspm-default</key>
-				<data>
-				AgAAAA==
-				</data>
 			</dict>
 			<key>PciRoot(0x0)/Pci(0x2,0x0)</key>
 			<dict>
@@ -936,10 +882,6 @@
 				</data>
 				<key>hda-gfx</key>
 				<string>onboard-1</string>
-				<key>pci-aspm-default</key>
-				<data>
-				AgAAAA==
-				</data>
 			</dict>
 			<key>PciRoot(0x0)/Pci(0x4,0x0)</key>
 			<dict>
@@ -949,10 +891,6 @@
 				<string>Signal processing controller</string>
 				<key>model</key>
 				<string>Xeon E3-1200 v5/E3-1500 v5/6th Gen Core Processor Thermal Subsystem</string>
-				<key>pci-aspm-default</key>
-				<data>
-				AgAAAA==
-				</data>
 			</dict>
 		</dict>
 		<key>Delete</key>
