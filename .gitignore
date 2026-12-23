@@ -1,5 +1,11 @@
 .workbuddy/
 
+# 本地会话记忆数据库：自动生成，含本机会话路径，仅留本机
+.memsearch/
+
+# 一次性睡眠遥测探针（S0ixSleep 上游 pmtel 的本地修改版）：源码与 x86_64 二进制均为本地诊断工具，不入库
+/sleep-probe/
+
 # OCAT（OCAuxiliaryTools）每次保存 config 都会在 EFI/OC/ 下留一份 oldConfig.plist 快照。
 # 内容等价于上一次提交的 config，git 历史已覆盖 ⇒ 不入库，也不再往 ESP 留垃圾。
 EFI/OC/oldConfig.plist
