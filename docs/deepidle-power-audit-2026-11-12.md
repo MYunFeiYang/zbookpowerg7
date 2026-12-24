@@ -1676,7 +1676,7 @@ standby 从未生效已定位为过夜 3.6W 的直接、可解释原因（>90%�
 ## §67 LTR_IGNORE PMC 级直写判决（2026-11-19 11:2x）：LTR 假说在聚合层封死
 - 实验：`sudo sysctl debug.pmcdump.ltr_ignore=8280`（bit3 GBE+bit4 XHCI+bit6 ME+bit13 SP_E，即睡眠期全部四个 REQ 持有者的严值 189/164/131/70µs）。寄存器回读 0x00002058 四位 IGNORED 全亮（睡眠前后两次采样一致，写入睡眠期全程保持）。
 - 判决样本（11:17:55–11:20:51 AC 176s，窗口 2:52 自洽）：`C3:97% C2:2% C6-C10 全零 CC7:0%` 原样；SLP_S0 residency=0。
-- **判决（≥90%）**：聚合端已无视全部严值 LTR 持有者，包级仍卡 C3 ⇒ **LTR 是 PC3→PC6 门"假说封死"**。与 §49.7 ADL 作者 LTR_IGNORE=0x7FFFFF 全放通 PC6/PC8 无变化互相印证。CNV 3.18ms 宽松值不构成限制（LTR 语义=容忍度，宽松允许深态）。设备侧注入（§64/§66）+ PMC 聚合直写（§67）三条 LTR 路径全阴性。
+- **判决（2026-12-23 修订，见 [S0ix 实验方法论](s0ix-experiment-methodology.md)）**：聚合端已无视全部严值 LTR 持有者、包级仍卡 C3，只能证伪「**只要放开 LTR 聚合就够**」这一充分性主张；当时 PC6 恒 0、上游（CPU C10 / BCLK+VR）未通，测点饱和，因此不能推出「LTR 非必要」，原「假说封死（≥90%）」表述过度，降级为「单独不充分 / 必要性不可判」。§49.7 ADL 作者的同类阴性同样只对其平台该基线成立。CNV 3.18ms 宽松值不构成限制（LTR 语义=容忍度，宽松允许深态）。设备侧注入（§64/§66）+ PMC 聚合直写（§67）三条 LTR 路径均仅在饱和基线上得阴性，需在成功基线上用减法重判。
 - ★§2.5 遗留未知被切开：CC7=0% 不依赖 platform LTR（LTR 全 ignore 下 CC7 依旧 0）——核心 C7 与包 C3 的钳制另有来源。剩余嫌疑：POWER_CTL bits、ME/CSME 侧（LTR 之外的钳制通道）、VR ready（IMVP 降压前置）、PEP 缺失（结构层，Windows 有 PEP 编排而 macOS 无）。
 - 对照锚点不变：健康 Intel Mac（§2.5 fixture）CC7:99% + C10:99% 同时达成。
 - 下一步：查 PMCDump power_ctl（MSR 0x1FC bits 19/20）语义与 ADL 作者对该两位的实验记录，评估是否值得一试；同时重读 issue#34 作者对"真正卡 PC8 的门"的最终结论。

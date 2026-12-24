@@ -55,6 +55,7 @@
 - **整机同口径实测**（拔电合盖，整机电池容量法，功率为夜均）：2026-12-10→11 为 **2.483 W / 12.6 小时**；2026-12-21→22 开启 `cstates=0x1ff` 后为 **2.244 W / 11.37 小时**。单段单样本，不能当长期平均值或保证值。按电压统一／库仑效率／各自端点折算，改善约 **0.14–0.24 W（约 6–10%）**；电压归一为 2.482→2.340 W（−0.142 W），库仑效率为 215.8→203.4 mAh/h（−5.8%）。这些是整机实际改善范围。
 - **收益来自核心 C6→C7**：CPU 包 RAPL 由约 1.82 W 降至 0.87 W（powerlog；kext 读数约 0.836–0.94 W），`core_mw=0`；12-10 夜没有同口径包级遥测，因此不能把包级降幅直接当作整机收益，也不能把整机改善全部归因于 `cstates` 而略过同夜其他变量。
 - **未解决的包级限制**：12-21 夜间采样中封装仍为 PC3，未观察到 PC6–PC10，SLP_S0 断言计数为 0。Deep Idle 的可用不等于包级进入 PC10，也不要把理论值当作已获得收益。
+- **平台能力已由 Windows 实测证实（2026-12-24，优先级高于上面旧结论）**：同机同 BIOS 在 Windows 下合盖睡眠 20 分 26 秒，HW DRIPS **98.47%**、平均 **0.646 W**、仅开盖唤醒（[结果](docs/windows-sleep-test-result-2026-12-24.md)）。⇒ 平台/BIOS/EC **支持深 S0ix，不是硬件问题**；包级停在 PC3 是 macOS 侧（驱动/IP 没让 PCH 的 IOSF fabric 完成 block）。注意该次 Windows 是 ACS 默认的「待机网络静默」模式（Wi-Fi 开着，睡着时系统静默网络，唤醒立即可用）。
 - 以上整机功率是拔电过夜对照，不是墙插待机功耗，也不是“每小时掉电百分之几”。如需重新计量，分别记录拔电睡眠前后的电池容量与时长，同口径对比，避免与 AC 睡眠或 CPU 包功率混算。
 
 ## 雷电与脚本状态
@@ -73,6 +74,10 @@
 | `EFI/oc/Drivers/` | 9 个 `.efi`；配置启用 `OpenRuntime`、`OpenCanopy`、`HfsPlus`、`ToggleSipEntry`、`FirmwareSettingsEntry`、`ResetNvramEntry`，禁用 `OpenLinuxBoot`、`ext4_x64`，`AudioDxe` 未被引用。UEFI 音频未启用，因此不会开机 Chime |
 | `EFI/oc/Tools/` | `OpenShell.efi` 启用为辅助工具；其历史注释不表示仍在使用 S4 |
 | `docs/SysReport/` | 本机 ACPI 等原始导出（历史快照，不随配置更新自动重写） |
+| [docs/s0ix-experiment-methodology.md](docs/s0ix-experiment-methodology.md) | S0ix 实验方法论：为何单因素阴性只能证伪充分性、先联合充分再逐项减法、历史「排除」结论降级清单 |
+| [docs/s0ix-problem-solving-methodology-v2-2026-12-24.md](docs/s0ix-problem-solving-methodology-v2-2026-12-24.md) | S0ix 解题方法论 v2：因果模型、测点判据、假设登记表 H1–H6（H1–H3 已作废）、决策树、已封死/不可判清单 |
+| [docs/s0ix-maximal-joint-test-2026-12-23.md](docs/s0ix-maximal-joint-test-2026-12-23.md) | 2026-12-23 最全运行时联合实验：全开仍 PC3 100% / PC6–PC10 全 0，判读与下一步 |
+| [docs/windows-sleep-test-result-2026-12-24.md](docs/windows-sleep-test-result-2026-12-24.md) | 2026-12-24 Windows 同机实测：深 S0ix 98.47%、0.646 W，H6「Windows 也进不了深 S0ix」证伪；平台支持，问题在 macOS 侧 |
 | [docs/macos-mic-troubleshooting.md](docs/macos-mic-troubleshooting.md) | 内建数字麦当前可用结论、驱动版本、复测方法与历史纠错 |
 | [hdmi-recolor/](hdmi-recolor/) | HDMI 泛红用户态重训工具源码、安装脚本与 [使用说明](hdmi-recolor/README.md) |
 | `EFI/scripts/` | 辅助脚本；使用前先核对是否已适配当前 EFI（见上） |

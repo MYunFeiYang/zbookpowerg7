@@ -356,7 +356,7 @@ PCI 0d4e (I219-LM) PMCSR = 0x200b → PME_En(bit8)=0, PME_Status(bit15)=0   ⇒ 
 | 其余 4 个 DEMOTE 原因 | 全 0 | — |
 | `slps0-res`（SLP_S0_RES_COUNTER） | **0** | PCH 仍未进 SLP_S0 |
 
-**⇒ GbE 有链路不是本机 S0ix 不成立的原因**（~90%）。虽然 Linux 上 Dell I219 / HP ZBook I219 确有同类案例，但那些机器 CPU 已达 C10、仅卡在 GbE power gate；本机连 PC6 都不进，阻碍在更前面。
+**⇒ 修订（2026-12-23，见 [S0ix 实验方法论](s0ix-experiment-methodology.md)）：此实验只证伪「只要断 GbE 链路就够」这一充分性主张，不能排除 GbE 是多个必要条件之一。** 当时 CPU 侧未进 C10、PC6 恒 0，测点已被上游饱和，单因素阴性对 GbE 的必要性无判读力；原「排除 ~90%」表述过度，降级为「单独不充分 / 必要性不可判」。Linux 上 Dell I219 / HP ZBook I219 的案例恰是 CPU 已到 C10、仅卡 GbE power gate，与本机不是同一层。
 
 ### 15.3 SLP_S0_DBG 表的"入口快照"性质再次确认
 
