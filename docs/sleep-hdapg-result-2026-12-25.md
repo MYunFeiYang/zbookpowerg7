@@ -35,3 +35,23 @@
 - 本次只证明"门控在 halt 时真的生效"，**没有测整机功耗**。需要一次拔电过夜：`tools/sleep-power-measure.sh start`（拔电后）→ 合盖 → 次日醒后 `stop --save`。
 - 基线：12-21 21:36 → 12-22 08:58（S0ixSleep 时代 + cstates=0x1ff）Δ2313 mAh / 11.37 h = **2.244 W**（`docs/backups/sleep-power-samples/points.jsonl`）。今晚的结果与之比较。
 - 口径提醒：电池电量计在 S0ix 期间停走、唤醒后补偿，**短睡（<30 min）的整机数字不可信**；以 ioreg mAh + 电压为准，不要用 pmset %。
+
+## PGCTL 位定义（Intel 400 系列 PCH 数据手册，17:37 补）
+
+来源：Intel 400 Series Chipset Family PCH Datasheet Vol 2（doc 620855-002，<https://cdrdv2-public.intel.com/620855/620855-002.pdf>），§6.1.23 Power Gating Control (PGCTL)—Offset 44h（p.258），Default 0h：
+
+| bit | 字段 | 含义 |
+|---|---|---|
+| 4 | LSRMD | LP SRAM Retention Module Disable |
+| 3 | HSRMD | HP SRAM Retention Module Disable |
+| 2 | — | Reserved（400 系列；Linux SOF 的 ADSPPGD=bit2 是 TGL+ 的定义） |
+| 1 | CTLPGD | D3 Power Gating Disable —— 1 = 关闭 D3 下的 power gating |
+| 0 | LPAPGD | Low Power Audio Power Gating Disable —— 1 = 关闭 Primary well (gated-controller) 域的 power gating |
+
+原文："D3PGD are meant for the Intel HD Audio driver software to control whether the Intel HD Audio subsystem should be power gated or not in D3."
+
+- AppleHDAController 在本机留下的 `0x1b` = bits 4,3,1,0：**CTLPGD=1、LPAPGD=1，两个 power gating disable 位都被置位** → gating 被禁止。
+- `s0ixhdapg=0` 把 PGCTL 清成 0（手册默认值）→ disable 位清零 → gating 允许。与 12-25 实测一致（0x1b：HDA_PGD0/PGD3 在列表；0x00：消失）。
+- CML-U 先例（#22）：`s0ixhdapg=0` 得 0x00（disable 位同为 0）却没 gate；去掉后得 0x10（只置 LSRMD）gate 了——差别只在 LSRMD。手册没说 LSRMD 会阻止 gating，本机 0x00（LSRMD=0）也 gate 了。两台 CML 的差别仍待维护者解释；但 0x1b 的两个 disable 位足以解释本机。
+
+（已下载 /tmp/intel400.pdf；/tmp/intel100.pdf 是 100/C230 系列同类定义，字段一致。）
