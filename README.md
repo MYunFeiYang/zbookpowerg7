@@ -25,14 +25,14 @@
 | 存储 | 仓库历史记录为 WD Blue SN570；`NVMeFix 1.1.4` 保留。更换硬盘或升级系统后请重新回归测试 |
 | HDMI 外接输出 | 当前 `config.plist` 为 HDMI 直出（`framebuffer-con1-type=00080000`、`enable-hdmi20=01000000` 等），并非靠 `preferred-lspcon-mode=0` 键切换。`hdmi-recolor` 是可选的重训兜底工具，本机当前已安装并常驻；详见 [HDMI 说明](hdmi-recolor/README.md) |
 
-`EFI/oc/Kexts` 自带的其余关键组件：Lilu 1.7.3、VirtualSMC / SMCProcessor / SMCSuperIO / SMCBatteryManager 1.3.9、WhateverGreen 1.7.2、S0ixSleep 0.1.8、RTCMemoryFixup 1.0.8、ECEnabler 1.0.6、AMFIPass 1.4.1、CpuTscSync 1.1.3、RestrictEvents 1.1.7、PMCDump 1.6.3、TBTSleep 0.1.0、BrightnessKeys（`Info.plist` 未提供短版本号，不在此猜版本）。以上为从当前 EFI 核实的随附版本；部分 acidanthera 组件版本高于其公开 release 标签，属于后续开发/修改构建，不据此推断上游“最新版本”或升级收益。SimpleHDA 与 ForbiddenItlwm 的 `MaxKernel` 为 `25.99.99`，升级到下一代 Darwin 大版本前应等上游适配，而不是只改 `MaxKernel`。
+`EFI/oc/Kexts` 自带的其余关键组件：Lilu 1.7.3、VirtualSMC / SMCProcessor / SMCSuperIO / SMCBatteryManager 1.3.9、WhateverGreen 1.7.2、S0ixStandby 0.10.23（2026-12-24 起启用，S0ixSleep 0.1.8 保留但已禁用）、RTCMemoryFixup 1.0.8、ECEnabler 1.0.6、AMFIPass 1.4.1、CpuTscSync 1.1.3、RestrictEvents 1.1.7、PMCDump 1.6.3、TBTSleep 0.1.0、BrightnessKeys（`Info.plist` 未提供短版本号，不在此猜版本）。以上为从当前 EFI 核实的随附版本；部分 acidanthera 组件版本高于其公开 release 标签，属于后续开发/修改构建，不据此推断上游“最新版本”或升级收益。SimpleHDA 与 ForbiddenItlwm 的 `MaxKernel` 为 `25.99.99`，升级到下一代 Darwin 大版本前应等上游适配，而不是只改 `MaxKernel`。
 
 ## 引导参数（boot-args）
 
-`EFI/oc/config.plist` 的 `NVRAM → Add → 7C436110-AB2A-4BBB-A880-FE41995C9F82 → boot-args` 当前共 16 项，逐字为：
+`EFI/oc/config.plist` 的 `NVRAM → Add → 7C436110-AB2A-4BBB-A880-FE41995C9F82 → boot-args` 当前共 26 项（2026-12-25），逐字为：
 
 ```text
--igfxblr -igfxblt -igfxhdmidivs igfxonlnfbs=0 igfxrpsc=1 -amfipassbeta -lilubetaall revpatch=sbvmm rtcfx_exclude=0E-FF keepsyms=1 -vi2c-force-polling -btlfxallowanyaddr -tgldmiclilu -btleadv -s0ixdebug cstates=0x1ff
+-igfxblr -igfxblt -igfxhdmidivs igfxonlnfbs=0 igfxrpsc=1 -amfipassbeta -lilubetaall revpatch=sbvmm rtcfx_exclude=0E-FF keepsyms=1 -vi2c-force-polling -btlfxallowanyaddr -tgldmiclilu -btleadv -s0ixdebug cstates=0x1ff -s0ixlanpm -s0ixlans0ix -s0ixlanphyreach -s0ixhdapm s0ixhdapg=0 -s0ixwifipm -s0ixd3 -s0ixlpssd3 -s0ixl12 -s0ixclkpm
 ```
 
 - **`igfxonlnfbs=0`**：只针对匹配的内建 framebuffer 生效，不吞掉外接屏的真实检测。当前配置**没有** `igfxonln=1`；不要把旧记录里的 `igfxonln=1` 加回来，它曾与外接输出冲突并诱发泛红。
@@ -46,6 +46,7 @@
 - **`-tgldmiclilu`**：不是遗留项；合并版 `TGLDmic` 注入数字麦所必需，删除会失去当前可用的内建麦。
 - **`-btleadv`**：`BTLEAdvFixup 0.9.14` 所需；与 Intel 蓝牙固件加载是不同组件。
 - **`-s0ixdebug`**：S0ixSleep 的诊断/旁路参数，与 PMCDump、TBTSleep 同属睡眠诊断/研究工具。只确认字面量保留；相关运行时调试设置重启即失效，不代表已写入持久寄存器或已实现包级省电。
+- **`-s0ixlanpm -s0ixlans0ix -s0ixlanphyreach -s0ixhdapm s0ixhdapg=0 -s0ixwifipm -s0ixd3 -s0ixlpssd3 -s0ixl12 -s0ixclkpm`**：S0ixStandby 0.10.23 的睡眠门控组（2026-12-25 定稿）。`s0ixhdapg=0` 让 HDA 在 Deep Idle halt 时 PGCTL 0x1b→0（醒后恢复 0x1b），halt blocker 少 `HDA_PGD0/HDA_PGD3`，见 [HDA 门控实测](docs/sleep-hdapg-result-2026-12-25.md)。`-s0ixlanulp`（仅 ADP+ I219 gen2）、`-s0ixishpm`（本机无 ISH）、SATA 三参数（本机无 SATA）与 `-s0ixtpmidle`（本机 dTPM）不适用，未开。
 - **`cstates=0x1ff`**：核心空闲状态控制。改后实测核心进入 C7（CC7 100%、`core_mw=0`），整机实测收益见下；它不控制包级是否进入 PC10。
 
 ## 睡眠、功耗与使用策略
