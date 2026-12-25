@@ -442,3 +442,25 @@ sqlite3 "$DB" "select ID,timestamp,system from PLStorageOperator_EventForward_Ti
 
 实战结果见 `deepidle-power-audit-2026-11-12.md` §12（结构结论）与 **§13（时间轴勘误，以此为准）**：10 个睡眠窗口 `real wakes` 全 0、6 条计划唤醒注册（3 个不同目标时刻）落在睡眠窗口内未触发唤醒；事后复算出当前最终配置下的 1.06 h 拔电短睡 **3.772 W / 5.568 %/h**。
 
+---
+
+## ★★ 重启命令与宿主 working-directory 冲突（2026-12-24 连踩三次，用户明确点名）
+
+**症状**：同一轮工具调用里直接发 `osascript -e 'do shell script "/sbin/shutdown -r now" with administrator privileges'`，机器重启时 `/Volumes/Common/workplace/zbookpowerg7` 卸载，宿主报：
+
+```
+本轮运行失败 working-directory: directory does not exist: "/Volumes/Common/workplace/zbookpowerg7";
+the current working directory "/Volumes/Common/workplace/zbookpowerg7" is also unavailable
+```
+
+连踩三次（用户 m03421：「这个坑已经连踩三次了」）。**根因不是权限/音量，而是重启与工具调用同轮**：工具进程还没返回，cwd 卷就消失了。
+
+**唯一正确做法**：重启必须**延迟后台执行**，让重启动作立刻返回，命令正常结束后机器才重启：
+
+```bash
+osascript -e 'do shell script "(sleep 3; /sbin/shutdown -r now) >/dev/null 2>&1 &" with administrator privileges'
+```
+
+- 重启后**新一轮第一步**先 `uptime` 确认卷已挂载（`/Volumes/Common/workplace/zbookpowerg7` 存在），再发后续工具调用。
+- 若用 `bash` 的 `workdir` 参数指向外置卷，重启当轮永远有这个风险；所有重启一律走上面的延迟形式。
+
