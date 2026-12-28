@@ -7,7 +7,7 @@
 | 升级前 | `com.labrouss.S0ixStandby` 0.10.23，二进制 sha256 `8cb5da7137e7e42c851508733202d87d0d611b0e21dd4c4d76ea75207f4675d9`（adhoc 签名） |
 | 升级后 | `com.labrouss.S0ixStandby` 0.12.0，二进制 sha256 `e98630a59bc0dc82b0cb60108cac55dbc64649cd54dfcb11614f1f144dcf57f6`（release 包未签名，与本机其余 OC kext 一致） |
 | 来源 | GitHub release `v0.12.0` → `S0ixStandby-0.12.0-Release.zip`（sha256 `565870fdb45d7924ab3ff81e910d0d876374a619d2d2a1f51a66892c9b3b6ada`，74 140 B，只含 `S0ixStandby.kext/Contents/{Info.plist,MacOS/S0ixStandby}`） |
-| 备份（回退） | 仓库与 ESP 各留 `EFI/OC/Kexts/S0ixStandby.kext.bak-20261228-1537`（0.10.23 原件） |
+| 回退 | 不留 `.bak` 副本：kext 纳入 git（`EFI/OC/Kexts/S0ixStandby.kext` 已提交，此前 0.10.23 未入库）；要 0.10.23 可从上游 release `v0.10.23` 重新下载 |
 | 安装位置 | 仓库 `EFI/OC/Kexts/S0ixStandby.kext` 与 ESP `/Volumes/ESP/EFI/OC/Kexts/S0ixStandby.kext` 已同步，两边二进制 sha256 相同 |
 | config.plist | 只改 `Kernel/Add` 里 S0ixStandby 条目的 `Comment`：`S0ixStandby 0.10.23 | …` → `S0ixStandby 0.12.0 | …`；`BundlePath`/`ExecutablePath`/`Enabled=true` 不变。仓库与 ESP 的 config.plist 仍逐字节相同（md5 `02e84af2143c29fc5b78de60638589e6`，`plutil -lint` OK） |
 | boot-args | 未动（仍 27 项）。11 个 s0ix 参数在 0.12.0 源码里全部仍识别 |
