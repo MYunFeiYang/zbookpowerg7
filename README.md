@@ -2,7 +2,7 @@
 
 面向 **HP ZBook Power G7**（Intel Comet Lake、10 代移动平台）的 OpenCore Hackintosh 配置。
 
-最后更新：**2026-12-23**。当前实测系统为 **macOS 26.7.4（25G429）**。本文记录仓库内 `EFI/oc/` 的当前配置与已核实行为；**实际生效的配置以 `EFI/oc/config.plist` 为准**，系统升级或改配置后需重新核对。
+最后更新：**2026-12-28**。当前实测系统为 **macOS 26.7.5（25G450）**。本文记录仓库内 `EFI/oc/` 的当前配置与已核实行为；**实际生效的配置以 `EFI/oc/config.plist` 为准**，系统升级或改配置后需重新核对。
 
 ## 当前配置概览
 
@@ -13,8 +13,8 @@
 | 独显 | NVIDIA Quadro P620（Pascal）。现代 macOS 不支持该 GPU，配置不依赖它提供显示或计算；已核实现运行态 ioreg 不枚举 NVIDIA 设备。ACPI 中保留 `SSDT-dGPU-PowerOff-Darwin.aml` |
 | 引导器 | OpenCore **1.0.9(Mod)**，第三方构建；未使用 OCLP。`SecureBootModel=Disabled`、`Vault=Optional`、`AuthRestart=False`、`ScanPolicy=0`，`csr-active-config=ff0f0000`（即 `0x0FFF`，SIP 全关） |
 | 有线网络 | Intel I219-LM → `IntelMausi.kext 1.0.9` |
-| 无线网络 | Intel Wi‑Fi 6 AX201（`8086:06F0`）→ **ForbiddenItlwm 0.8.0**。2026-12-21 实机检查 `ItlwmAWDLBuildCheck=verified`、`awdl0` 处于 UP,RUNNING；该次检查环境未提供可连接的 AP，不能据此判断现场 Wi‑Fi 信号质量 |
-| 蓝牙 | `IntelBluetoothFirmware 2.5.3` + 同源修改命名/可执行名以通过版本检查的 `BlueToolFixup_Mod 2.7.2` + `BTLEAdvFixup 0.9.14`。**不含** `IntelBTPatcher` |
+| 无线网络 | Intel Wi‑Fi 6 AX201（`8086:06F0`）→ **ForbiddenItlwm 0.8.0（上游 v0.8.0-alpha.2 发布版，2026-12-28 升级）**。2026-12-28 在 26.7.5（25G450）实机检查 `ItlwmAWDLBuildCheck=verified`、`ItlwmAWDLInterfaceBuild=forbidden-0.8.0-alpha.2`、`awdl0` 与 `llw0` 均已创建且 `awdl0` 为 UP,RUNNING；检查环境未提供可连接的 AP，不能据此判断现场 Wi‑Fi 信号质量 |
+| 蓝牙 | `IntelBluetoothFirmware 2.5.3` + 同源修改命名/可执行名以通过版本检查的 `BlueToolFixup_Mod 2.7.2` + **`BTLEAdvFixup 0.9.15`**（随 v0.8.0-alpha.2 配套升级）。**不含** `IntelBTPatcher` |
 | USB | `USBPorts.kext 1.0`（codeless，配置映射）；USB-C 主机控制器 `AppleUSBXHCITR` 保留 |
 | 声卡 / 输出 | Realtek ALC236，`AppleALC 1.9.9` + **`SimpleHDA 1.0.3`**；`PciRoot(0x0)/Pci(0x1F,0x3)` 注入 `layout-id=55`、`hda-gfx=onboard-1`、`pci-aspm-default=2`。layout 55 为 `ALC236 for HP-240G8 by 8DireZ3`；外放、3.5 mm 耳机输出已验证。SimpleHDA 不自带原版 AppleHDA 的整套系统替换，不写系统卷、不需要 root patch，系统卷封条为 `Sealed: Yes` |
 | 内置数字麦克风 | **可用**。由合入 SoundWire 初始化修补的 `TGLDmic.kext 0.6.4` 驱动，必须保留 `-tgldmiclilu`。macOS 默认输入可能是「内建线路输入」，需选 **「内建麦克风」**；详见 [麦克风说明](docs/macos-mic-troubleshooting.md) |
@@ -44,7 +44,7 @@
 - **`-vi2c-force-polling`**：触控板跟手性的已测保留项；移除后出现不跟手。它与 GPIO 中断描述并存，不能据此说触控板只走轮询、没有 GPIO 配置。
 - **`-btlfxallowanyaddr`**：对应 BlueToolFixup 的 `_cs_validate_page` 同地址检查放宽，保留给当前 `BlueToolFixup_Mod`。它是否缓解 Intel 蓝牙在 S0ix 唤醒时的崩溃尚无对照证据，不能把蓝牙稳定性全归功于它或声称根治。
 - **`-tgldmiclilu`**：不是遗留项；合并版 `TGLDmic` 注入数字麦所必需，删除会失去当前可用的内建麦。
-- **`-btleadv`**：`BTLEAdvFixup 0.9.14` 所需；与 Intel 蓝牙固件加载是不同组件。
+- **`-btleadv`**：`BTLEAdvFixup 0.9.15` 所需；与 Intel 蓝牙固件加载是不同组件。
 - **`-s0ixdebug`**：S0ixSleep 的诊断/旁路参数，与 PMCDump、TBTSleep 同属睡眠诊断/研究工具。只确认字面量保留；相关运行时调试设置重启即失效，不代表已写入持久寄存器或已实现包级省电。
 - **`-s0ixlanpm -s0ixlans0ix -s0ixlanphyreach -s0ixhdapm s0ixhdapg=0 -s0ixwifipm -s0ixd3 -s0ixlpssd3 -s0ixl12 -s0ixclkpm`**：S0ixStandby 的睡眠门控组（0.10.23 上定稿 2026-12-25，0.12.0 沿用）。`s0ixhdapg=0` 让 HDA 在 Deep Idle halt 时 PGCTL 0x1b→0（醒后恢复 0x1b），halt blocker 少 `HDA_PGD0/HDA_PGD3`，见 [HDA 门控实测](docs/sleep-hdapg-result-2026-12-25.md)。`-s0ixlanulp`（仅 ADP+ I219 gen2）、`-s0ixishpm`（本机无 ISH）、SATA 三参数（本机无 SATA）与 `-s0ixtpmidle`（本机 dTPM）不适用，未开。
 - **`cstates=0x1ff`**：核心空闲状态控制。改后实测核心进入 C7（CC7 100%、`core_mw=0`），整机实测收益见下；它不控制包级是否进入 PC10。
@@ -90,7 +90,7 @@
 - Deep Idle 是当前唯一可用睡眠路径，但包级仍停留在低功耗浅层状态；整机功耗只能按上述实测范围预期，不能承诺某个固定瓦数。
 - 独显 P620 在 macOS 下不工作；雷电功能被固定屏蔽。需要扩展坞、雷电存储或 eGPU 时，本配置不能提供支持。
 - 内建麦正常工作的前提是合并版 `TGLDmic 0.6.4`、Lilu 与 `-tgldmiclilu`，并在输入设备中选中「内建麦克风」。`SSDT-SNDW-off.aml` 仍启用但旧注释已过期；不要把它当作内建麦已可用的原因，也不要据此声称关闭它效果如何。
-- 当前只在 macOS **26.7.4（25G429）**核实。若升级到更新的 26.x 构建（例如 26.7.5/25G450），ForbiddenItlwm 的 AWDL 构建白名单、SimpleHDA 与 TGLDmic 均可能需上游对应更新；驱动参数不是通用的版本绕过承诺，不推荐使用未经核实的白名单参数。先在可回退的前提下备份 EFI 与数据，升级后优先验证 Wi‑Fi/AWDL、内建数字麦、外接 HDMI 与睡眠唤醒。
+- 当前在 macOS **26.7.5（25G450）**核实：ForbiddenItlwm v0.8.0-alpha.2 + BTLEAdvFixup 0.9.15 的 AWDL/蓝牙广播已加载，SimpleHDA 1.0.3 与 TGLDmic 0.6.4 均加载、内建麦克风与音频输出可见；该构建的睡眠唤醒与外接 HDMI 尚未重新回归（此前在 26.7.4 已验证）。后续再升级 26.x 时，若 ForbiddenItlwm 白名单不含新构建，隔空投送会退化为纯 Wi‑Fi；驱动参数不是通用的版本绕过承诺，不推荐使用未经核实的 `-itlawdlanybuild`。先在可回退的前提下备份 EFI 与数据，升级后优先验证 Wi‑Fi/AWDL、内建数字麦、外接 HDMI 与睡眠唤醒。
 - HDMI 泛红是否出现只能靠人眼判断，`hdmi-recolor` 是事后重训兜底，不检测红色，也不能修复“外接屏根本没有枚举”的情况；详见该目录文档。
 
 ---
