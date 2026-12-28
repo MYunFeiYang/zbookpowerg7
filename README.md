@@ -32,7 +32,7 @@
 `EFI/oc/config.plist` 的 `NVRAM → Add → 7C436110-AB2A-4BBB-A880-FE41995C9F82 → boot-args` 当前共 26 项（2026-12-25），逐字为：
 
 ```text
--igfxblr -igfxblt -igfxhdmidivs igfxonlnfbs=0 igfxrpsc=1 -amfipassbeta -lilubetaall revpatch=sbvmm rtcfx_exclude=0E-FF keepsyms=1 -vi2c-force-polling -btlfxallowanyaddr -tgldmiclilu -btleadv -s0ixdebug cstates=0x1ff -s0ixlanpm -s0ixlans0ix -s0ixlanphyreach -s0ixhdapm s0ixhdapg=0 -s0ixwifipm -s0ixd3 -s0ixlpssd3 -s0ixl12 -s0ixclkpm
+-igfxblr -igfxblt -igfxhdmidivs igfxonlnfbs=0 igfxrpsc=1 -amfipassbeta -lilubetaall revpatch=sbvmm rtcfx_exclude=0E-FF keepsyms=1 -vi2c-force-polling -btlfxallowanyaddr -tgldmiclilu -btleadv -s0ixdebug cstates=0x1ff -s0ixlanpm -s0ixlans0ix -s0ixlanphyreach -s0ixhdapm s0ixhdapg=0 -s0ixwifipm -s0ixd3 -s0ixlpssd3 -s0ixl12 -s0ixclkpm -s0ixpcidump
 ```
 
 - **`igfxonlnfbs=0`**：只针对匹配的内建 framebuffer 生效，不吞掉外接屏的真实检测。当前配置**没有** `igfxonln=1`；不要把旧记录里的 `igfxonln=1` 加回来，它曾与外接输出冲突并诱发泛红。
