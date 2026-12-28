@@ -3,6 +3,12 @@
 > 出处：从 `.workbuddy/memory/MEMORY.md` **外置**（该文件每轮被整篇注入、有长度上限）。
 > 用途：**动手跑命令前先扫一眼**，避免重复踩坑。每条都是"现象 → 正确做法"。
 
+## ★ EFI → ESP：自动同步，别手动碰 ESP（2026-12-28 用户纠正）
+
+- **只改仓库** `EFI/OC/...`；`/Volumes/ESP/EFI/oc/...` 由常驻 **RealTimeSync + FreeFileSync**（`/Volumes/Common/FreeFileSync/BatchRun.ffs_batch`，左→右镜像，Delay 3 s）自动同步。改完等几秒，用 sha256 只读比对确认即可。
+- **不要**手工 `cp`/`rm` 到 ESP，也不要在 ESP 留 `.bak`；**仓库里也不要留 `.bak`/备份副本 —— git 就是备份**（用户 2026-12-28 两次明确）。新 kext 要 `git add` 入库，别让它停在未跟踪状态。
+- 只有 `pgrep -fl RealTimeSync` 无进程（自动同步不在）时才退回手工同步（见 `fan-ec-control-audit.md` §6.16）。
+
 ## 日志 / 进程 / 内核
 | 坑 | 正确做法 |
 |---|---|
