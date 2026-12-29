@@ -166,14 +166,18 @@ macOS 的根端口一直是 D0，所以 SPA/SPE 清不掉。
 - **结论**：根端口 00:1b.0 在整个 halt 期间处于 D3hot、L1.2 使能位仍 armed，SPE 门控位依然没有置位（gating word 不变）⇒ 「根端口留在 D0 是 SPE 不退出的原因」不成立；SPE 的门控条件在这两点之外（或 SPE 的门控不只看根端口状态）。`-s0ixrpd3` 对 SPA 的 `00:1c.0` 从未生效（2/6 下游在 D3hot，被跳过）。
 - 构建 md5 `7dc3760f4b9516cce6f0f1e96123b516`（UUID `268D75AB-F310-37CE-8D7A-5B2D15CD9961`）。
 
-## 12. 缺口核查：gating word 不是 PPFEAR0/1，且 CSME 未进 D0i3 的硬证据（2026-12-29 13:10）
+## 12. 缺口核查：gating word 就是 PPFEAR0/1，CSME 未进 D0i3 的硬证据（2026-12-29 13:10）
 
-- **纠正此前的寄存器映射**：`S0ixPlatforms.cpu-a5` 的 `"Gating offset from SLP_S0 counter" = 1108 (0x454)`，counterAddr 为 `0xfe00193c`（`SLP_S0_RES` 0x193C，boot 日志），故 gating word 实际读自 **`0x193C + 0x454 = 0x1E90`**（`IOTRP3_1`/`IOTRP3_2`… 区域），**不是** PPFEAR0/1（0x1D90/0x1D94）。因此不能直接把 `Last gating status at halt = 6cff97060000701c` 当 PPFEAR 位图解读；IOReport 的 64 位 IP 名表是上游按 Linux `intel_pmc_core` 的 `pch_ip_power_gating_status` 位序配的，与 datasheet 的 AGT/PPFEAR 位序并非同一寄存器。
+- **寄存器映射确认**：`S0ixPlatforms.cpu-a5` 的 `"Gating offset from SLP_S0 counter" = 1108 (0x454)`，counterAddr 为 `0xfe00193c`（`SLP_S0_RES` 0x193C，boot 日志），故 gating word 读自 **`0x193C + 0x454 = 0x1D90 = PPFEAR0`**，8 字节覆盖 PPFEAR0（0x1D90）+ PPFEAR1（0x1D94）。IOReport 的 64 位 IP 名表正是 Linux `intel_pmc_core` 的 `pch_ip_power_gating_status` 位序，与 datasheet 的 AGT/PPFEAR 位一一对应。
+- **字节序解码**：`Last gating status at halt = 6cff97060000701c` 按小端读为 `PPFEAR0 = 0x0697ff6c`、`PPFEAR1 = 0x1c700000`：
+  - PPFEAR0 未门控（bit=0）：bit4 SPA(PCIe A)、bit7 GBE、bit19 Trace Hub、bit21 SPE(PCIe E)、bit24 ME dom1、bit27 ME dom2、bit28 ME dom3、bit29 ME dom4、bit30 ME dom5、bit31 ME dom6；
+  - PPFEAR1 未门控：bit0 ME dom7、bit1 ME dom8、bit2 ME dom9、bit4 ME dom11、bit5 ME dom12、bit6 ME dom13、bit7 ME dom14、bit19 CNVi_Wifi。
+  - 对照 datasheet 的 CSME 门控判据 `PPFEAR0[31:24]=0xF9 且 PPFEAR1[7:0]=0xFF`：本机为 `0x06` / `0x00`，**14 个 CSME 域全部未门控**；SPA、SPE、GBE、CNVi_Wifi、Trace Hub 也未门控。其余 bit（xHCI/SATA/HDA/ADSP/SPI/serial I/O/LPC/SMB/ISH/SD/PCIe B/C/F 等）均为 1。
 - **可直接读到的硬事实**（`Last gating status at halt = 6cff97060000701c`，按 IOReport 位序展开）：
   - `bit4 SPA`、`bit7 GBE`、`bit21 SPE`、`bit27 CSE`、`bit51 CNVI` = 0（未门控）——与 `Last SLP_S0 blockers at halt = (SPA, GBE, SPE, CSE, CNVI)` 逐项吻合；
   - 另有一批 `CSME_*`（bit24,28–39,46）、`SBR*`（40–45,55–56）、`PSF*`（47–50,61–63）也为 0，但在 `isInfrastructureIP()` 里被过滤（前缀 `PMC/OPI/SBR/PSF/CSME/NPK_AON/RES_`）；
   - `bit19 NPK_VNN`、`bit22 Fuse` 在 `Non-blocking IPs` 中过滤。
-  - 结论：真正未门控的 5 个功能域之外，CSME 全组（CSE + CSME_FSC/KVM/PMT/CLINK/PTIO/USBR/SUSRAM/SMT1/SMT4/SMS2/SMS1/RTC/PSF/PECI）均未门控；`PPFEAR` 层面无从直接读，但 gating word 已给出同向结论。
+  - 结论：与 PPFEAR 位图完全一致——真正的功能性 blocker 是 SPA / GBE / SPE / CNVI + 14 个 CSME 域（gating word 中 `CSE` + `CSME_*` 全部为 0；`SBR*`/`PSF*` 被 `isInfrastructureIP()` 过滤，不参与 S0ix 判定）。
 - **对照 CNP400 vol2 datasheet 5.3.123/5.3.124**：`PPFEAR0[31:24]=0xF9 且 PPFEAR1[7:0]=0xFF` 时 Intel ME 才算 power gated；这是 CSME 固件与 HECI/D0i3 握手的结果，不是 PCIe 根端口 D3hot 能改变的。已实现并验证的 `-s0ixrpd3`、`-s0ixd3`、`-s0ixhdapm`/`s0ixhdapg=0`、`-s0ixlanpm`/`-s0ixlans0ix`、`-s0ixl12`/`-s0ixclkpm`、`-s0ixlpssd3`、`-s0ixwifipm` 已把各自可控的外设推到 D3hot/L1.2，仍未触发 CSME 门控。
 - **Intel 官方《Linux S0ix Troubleshooting》（01.org 归档）对照**：
   - `SPA`/`SPE` 未门控时，官方建议逐个禁用/排查其下的 PCIe 根端口；本机 `00:1b.0` 已实测整晚 D3hot + L1.2 armed，SPE 仍不门控，`00:1c.0` 下有已知会冻结唤醒的雷电 NHI（`07:00.0`），不能盲写 D3hot；
