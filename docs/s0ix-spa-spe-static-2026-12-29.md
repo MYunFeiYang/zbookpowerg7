@@ -146,3 +146,10 @@ macOS 的根端口一直是 D0，所以 SPA/SPE 清不掉。
 - 去掉唤醒时 `r.applied = false;`（不再误报 `not applied`）。
 - 新属性格式：`00:1b.0 8086:06c0: before sleep 0x0000, after 0x0003, at wake before restore 0x...., after restore 0x...., 1/1 behind in D3hot, ctl1 after 0x........`（`ctl1 after` 为 0 表示该根端口没有 L1SS 能力）。
 - 构建 md5 `7dc3760f4b9516cce6f0f1e96123b516`（`nm -u` 与上一版相同）；已替换仓库与 ESP 的 kext（上一版备份 `*.bak-20261229-1242`）。下次重启加载。
+
+### 10.1 写后审计：`rpD3Sleep()` 之后没有别的代码碰 `00:1b.0`
+
+- `onSleep()` 里 `rpD3Sleep()` 之后只依次调用：`pciSleep()`（仅 `pciDump && (pciDumpMask & 1)`，即 `-s0ixpcidump` 且掩码含 bit0；现已去掉该参数）、`sataSlumberSleep()`、`sataSleep()`（同样需 `-s0ixpcidump`）、`pmeSleep()`、`tbtSleep()`、`sataD3Sleep()`、HPET 清理、`dsmEntry()`、`ecArm`。
+- `tbtSleep()` 只写 `tbtNhi[]`（`s0ixIsTbtNhi(did)` 的雷电 NHI）的 VSEC `kVsCap22/kVsCap19`，不写 `8086:06c0` 根端口的 PMCSR。`pmeSleep`/`sata*`/`dsmEntry` 的对象也不是 00:1b.0。
+- 全树 PMCSR 写入点逐条核对：`S0ixLpss.cpp:91/103`（lpssSleep）、`S0ixStandby.cpp:1862/1888/1898/1915/1942/1950`（sol/lan 等）、`S0ixStandby.cpp:1148`（d3Enter）——这些都在 `rpD3Sleep()` **之前**；`S0ixStandby.cpp:2145/2161` 是我们的写/还原。没有其它写 00:1b.0 PMCSR 的路径。
+- 因此「写进去之后被自家代码改回去」可排除。剩下要等硬件读数验证的只有两件：D3hot 是否保持到 halt（`pmWakeBefore`）与 L1.2 使能是否被 D3hot 清掉（`ctl1After`）。
