@@ -92,7 +92,7 @@
 - Deep Idle 是当前唯一可用睡眠路径，但包级仍停留在低功耗浅层状态；整机功耗只能按上述实测范围预期，不能承诺某个固定瓦数。
 - 独显 P620 在 macOS 下不工作；雷电功能被固定屏蔽。需要扩展坞、雷电存储或 eGPU 时，本配置不能提供支持。
 - 内建麦正常工作的前提是合并版 `TGLDmic 0.6.4`、Lilu 与 `-tgldmiclilu`，并在输入设备中选中「内建麦克风」。`SSDT-SNDW-off.aml` 仍启用但旧注释已过期；不要把它当作内建麦已可用的原因，也不要据此声称关闭它效果如何。
-- 当前在 macOS **26.7.5（25G450）**核实：ForbiddenItlwm v0.8.0-alpha.2 + BTLEAdvFixup 0.9.15 的 AWDL/蓝牙广播已加载，SimpleHDA 1.0.3 与 TGLDmic 0.6.4 均加载、内建麦克风与音频输出可见；2026-12-29 08:59:24→09:03:30 软件睡眠 246 s、Deep Idle、PWRB/User 正常唤醒（WakeTime 2.540 s，无 panic），`S0ixStandby` 记录 `Last sleep type 7`、`Last SLP_S0 blockers at halt = (SPA, GBE, SPE, CSE, CNVI)`，与 26.7.4 同档；外接 HDMI 尚未在 26.7.5 重新回归。后续再升级 26.x 时，若 ForbiddenItlwm 白名单不含新构建，隔空投送会退化为纯 Wi‑Fi；驱动参数不是通用的版本绕过承诺，不推荐使用未经核实的 `-itlawdlanybuild`。先在可回退的前提下备份 EFI 与数据，升级后优先验证 Wi‑Fi/AWDL、内建数字麦、外接 HDMI 与睡眠唤醒。
+- 当前在 macOS **26.7.5（25G450）**核实：ForbiddenItlwm v0.8.0-alpha.2 + BTLEAdvFixup 0.9.15 的 AWDL/蓝牙广播已加载，SimpleHDA 1.0.3 与 TGLDmic 0.6.4 均加载、内建麦克风与音频输出可见；2026-12-29 08:59:24→09:03:30 软件睡眠 246 s、Deep Idle、PWRB/User 正常唤醒（WakeTime 2.540 s，无 panic），`S0ixStandby` 记录 `Last sleep type 7`、`Last SLP_S0 blockers at halt = (SPA, GBE, SPE, CSE, CNVI)`，与 26.7.4 同档；外接 HDMI 已在 26.7.5 复核正常（无泛红）。后续再升级 26.x 时，若 ForbiddenItlwm 白名单不含新构建，隔空投送会退化为纯 Wi‑Fi；驱动参数不是通用的版本绕过承诺，不推荐使用未经核实的 `-itlawdlanybuild`。先在可回退的前提下备份 EFI 与数据，升级后优先验证 Wi‑Fi/AWDL、内建数字麦、外接 HDMI 与睡眠唤醒。
 - HDMI 泛红是否出现只能靠人眼判断，`hdmi-recolor` 是事后重训兜底，不检测红色，也不能修复“外接屏根本没有枚举”的情况；详见该目录文档。
 
 ---
