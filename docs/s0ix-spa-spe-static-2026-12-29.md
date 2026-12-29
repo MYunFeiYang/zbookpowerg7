@@ -120,3 +120,10 @@ macOS 的根端口一直是 D0，所以 SPA/SPE 清不掉。
 - 构建：`make SDK=/Users/thinkway/automation-workspace/s0ixsleep/MacKernelSDK` → `build/Release/S0ixStandby.kext`，md5 `2e0d4535714e83c73b373462da15eda0`；`nm -u` 与原版相比无新增未定义符号；`Info.plist` 版本仍 0.12.0（v0.12.0-dirty）。
 - 暂存：仓库 `EFI/OC/Kexts/S0ixStandby.kext` 与 `/Volumes/ESP/EFI/OC/Kexts/S0ixStandby.kext`（原版备份 `*.bak-20261229-1145`）；两个 `config.plist` 的 boot-args 末尾追加 `-s0ixrpd3`（现 27 项，md5 `4f7308a8888812d7a08645c2b12ad2ef`，备份 `config.plist.bak-20261229-1145`）；NVRAM `boot-args` 同步追加（管理员）。
 - **尚未重启、尚未睡眠**。下次重启后：ioreg 应出现 `Root port D3hot = "00:1b.0 8086:06c0: on (-s0ixrpd3), PMCSR 0x...., 1 function(s) behind: 01:00.0 PM"`；睡一次后看 `Root port D3hot last sleep` 与 `Last SLP_S0 blockers at halt` 中 SPE 是否消失、PC3 是否松动。若异常，回滚：恢复 `*.bak-20261229-1145` 的 kext 与 config、NVRAM 删 `-s0ixrpd3`。
+
+## 8. 重启后核实（2026-12-29 12:00）
+
+- `sysctl -n kern.bootargs` 末尾为 `-s0ixclkpm -s0ixrpd3`（27 项，生效）。
+- `kmutil showloaded`：`com.labrouss.S0ixStandby (0.12.0)` 已加载（本地构建，md5 `2e0d4535714e83c73b373462da15eda0`）。
+- ioreg `S0ixStandby`：`Root port D3hot = "00:1b.0 8086:06c0: on (-s0ixrpd3), PMCSR 0x0000, 1 function(s) behind: 01:00.0 PM; 00:1c.0 8086:06b8: on (-s0ixrpd3), PMCSR 0x0000, 6 function(s) behind: 03:00.0 PM 04:00.0 PM 04:01.0 PM 04:02.0 PM 05:00.0 PM 07:00.0 PM"`；`Sleep count = 0`（尚未睡眠）。
+- 选中的两个根端口：`00:1b.0`（SPE → NVMe `01:00.0`）与 `00:1c.0`（SPA → 雷电链 `03:00.0`、`04:00.0`、`04:01.0`、`04:02.0`、`05:00.0`、`07:00.0`）。是否真的写 D3hot 由睡眠时的「下游全部 D3hot」判定：预计只有 `00:1b.0` 会被写，`00:1c.0` 下游 awake 在 D0 会被跳过；结果看 `Root port D3hot last sleep`。
