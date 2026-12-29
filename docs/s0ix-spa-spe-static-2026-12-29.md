@@ -127,3 +127,22 @@ macOS 的根端口一直是 D0，所以 SPA/SPE 清不掉。
 - `kmutil showloaded`：`com.labrouss.S0ixStandby (0.12.0)` 已加载（本地构建，md5 `2e0d4535714e83c73b373462da15eda0`）。
 - ioreg `S0ixStandby`：`Root port D3hot = "00:1b.0 8086:06c0: on (-s0ixrpd3), PMCSR 0x0000, 1 function(s) behind: 01:00.0 PM; 00:1c.0 8086:06b8: on (-s0ixrpd3), PMCSR 0x0000, 6 function(s) behind: 03:00.0 PM 04:00.0 PM 04:01.0 PM 04:02.0 PM 05:00.0 PM 07:00.0 PM"`；`Sleep count = 0`（尚未睡眠）。
 - 选中的两个根端口：`00:1b.0`（SPE → NVMe `01:00.0`）与 `00:1c.0`（SPA → 雷电链 `03:00.0`、`04:00.0`、`04:01.0`、`04:02.0`、`05:00.0`、`07:00.0`）。是否真的写 D3hot 由睡眠时的「下游全部 D3hot」判定：预计只有 `00:1b.0` 会被写，`00:1c.0` 下游 awake 在 D0 会被跳过；结果看 `Root port D3hot last sleep`。
+
+## 9. 第一次 `-s0ixrpd3` 睡眠（2026-12-29 12:04:47 → 12:33:10，1703 s）
+
+- pmset：12:04:47 Software Sleep（pid 219）→ 12:33:10 唤醒（Deep Idle，PWRB/User）。`Sleep count = 1`、`Last sleep type = 7`、`Last wake source = PWRBTN, GPE 0x24`。
+- `Root port D3hot last sleep = "00:1b.0 8086:06c0: D0 (0x0000) before sleep, D3 (0x0003) after, D0 (0x0000) at wake, 1/1 behind in D3hot, not applied; 00:1c.0 8086:06b8: D0 (0x0000) before sleep, D3 (0xffff) after, D0 (0x0000) at wake, 2/6 behind in D3hot, not applied"`。
+  - `00:1b.0`（SPE → NVMe 01:00.0）：PMCSR `0x0000 → 0x0003 → 0x0000`，D3hot 写入确实发生，唤醒后未报 `header restored`。
+  - `00:1c.0`（SPA → 雷电链）：下游只有 2/6 在 D3hot，被跳过（`0xffff` 是未写过的初值占位）。
+  - 字符串里的 `not applied` 是报告 bug：`rpD3Wake()` 里 `r.applied = false;` 在 publish 之前执行，标志被唤醒时清掉；不是没写。
+- `Last SLP_S0 blockers at halt = (SPA, GBE, SPE, CSE, CNVI)`（与 10:15 不带 rpd3 的那次相同）；`Last gating status at halt = 6cff97060000701c`（逐位相同）；PC3 100 / CC7 100 / PC10 0。
+- `PCI-PM L1.2 (sleep)`：`00:1b.0 -> 01:00.0 15b7:501a: armed with CLKREQ# (-s0ixclkpm) (ctl1 port 0x40582801, device 0x40580001, ctl2 0xb0, threshold 90000 ns); 00:1c.0 -> 03:00.0: no L1 PM Substates`；`PCI-PM L1.2 last sleep = 1 link set, 0 skipped`。
+- **结论**：根端口 00:1b.0 进 D3hot 一整晚，SPE 门控位仍未置位、gating word 不变 ⇒ 假设 H（根端口留在 D0 是 SPE 不退出的原因）对 SPE 不成立，或至少不充分（还需要别的条件，例如 L1.2 在 D3hot 后仍保持 armed、或下游/上游其它约束）。
+
+## 10. 诊断补丁（2026-12-29 12:40，已构建并暂存，待下次重启）
+
+- `pmWakeBefore`：`rpD3Wake()` 在写回 D0 **之前**读 PMCSR —— 判断 D3hot 是否撑过了整个 halt（若为 `0x0003` 则端口整晚都在 D3hot）。
+- `ctl1After`：`rpD3Sleep()` 写 D3hot 后立即读 L1SS ctl1（`l1ssCap + 8`）—— 判断进 D3hot 是否把 L1.2 使能清掉；`setupRootPortD3()` 用 `extendedFindPCICapability(kIOPCIExpressL1PMSubstatesCapability)` 记录根端口的 L1SS 偏移。
+- 去掉唤醒时 `r.applied = false;`（不再误报 `not applied`）。
+- 新属性格式：`00:1b.0 8086:06c0: before sleep 0x0000, after 0x0003, at wake before restore 0x...., after restore 0x...., 1/1 behind in D3hot, ctl1 after 0x........`（`ctl1 after` 为 0 表示该根端口没有 L1SS 能力）。
+- 构建 md5 `7dc3760f4b9516cce6f0f1e96123b516`（`nm -u` 与上一版相同）；已替换仓库与 ESP 的 kext（上一版备份 `*.bak-20261229-1242`）。下次重启加载。
