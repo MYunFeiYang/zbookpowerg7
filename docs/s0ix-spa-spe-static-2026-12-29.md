@@ -184,3 +184,9 @@ macOS 的根端口一直是 D0，所以 SPA/SPE 清不掉。
   - `GBE` 官方注明「On is expected when reading from OS」——`LAN PCI power state` 已证实 `00:1f.6` 在睡眠动作与 halt 全程 D3，GBE 位可能是读取伪影；
   - `CSME_GATED` 若 No，官方要求更新 CSME 固件并报 bug；`SLP_S0_DBG`/`MPHY_CORE_GATED` 只在 PC10 时可采，本机 PC3 100% 无法读取。
 - **自做项结论**：静态与受控实验能做的已做完（26 项 boot-args、`-s0ixrpd3` 两次睡眠 + 诊断位、datasheet 位级核对、上游对照）。剩余 `SPA/GBE/SPE/CSE/CNVI` 中 3 个（CSE/CNVI/PC3 下的 MPHY）属于 CSME/固件侧，2 个（SPA/SPE）有已验证的硬件约束；没有低风险、可自行完成且能清零 halt blockers 的开关。不要再加 boot-arg 或改 kext。
+
+## 13. 最后两项自做核查：MEI 客户端会话 & CSME 固件版本（2026-12-29 13:27）
+
+- **MEI 客户端清单（只读）**：`AppleIntelMEIDriver`（00:16.0 Comet Lake HECI Controller，`IOPowerManagement CurrentPowerState=1`）下无打开的 `AppleIntelMEUserClient`（`AppleIntelMEUserClient=0`）；`AppleIntelMEClientController`（IMEI 1，iGPU 侧）同样无活跃 user client（`AppleIntelMEUserClient=0`）。⇒ macOS 侧没有滞留的 HECI/MEI 客户端会话在拦 CSME D0i3；不存在可自行关停的客户端。
+- **CSME 固件版本核销（纠正旧台账误读）**：`docs/firmware-facts-ledger.md:304` 的 `ME Firmware 14.1.79.2540` 是 2026-09-20 的**旧基线**，不是当前值。2026-09-30 Windows Update 已刷入 HP T75 BIOS `01.25.00`（`firmware-revision = <00001901>` → `0x01190000`，`docs/bios-update-forensics-2026-10-09.md` §1-3），同批 `MePending.bin` 更新。离线扫描 `/Volumes/TZBOOK/Windows/System32/config/system`：UTF-16LE `14.1.80.2616` 出现 1 次、`14.1.79.2540` 0 次、`01.25.00` 8 次、`01.24.02` 0 次；HP 官方最新 SoftPaq [sp173876](https://ftp.hp.com/pub/softpaq/sp173501-174000/sp173876.html)（BIOS 01.25.00，2026-07-31，MD5 `2fde5cc33b52b7c0d1d7bf33f46ec5f0`）所含 ME 恰为 `14.1.80.2616`。⇒ **CSME 固件已是官方最新版**，Intel  troubleshooting guide 的「更新 CSME 固件」建议已满足；无需再刷 BIOS/ME。
+- **自做项最终结论**：全部可自行完成且低风险的核查/改动已做完（26+1 项 boot-args、`-s0ixrpd3`、PPFEAR 逐位解码、MEI 客户端、CSME 固件版本、Intel 官方指南逐条对照）。剩余 `SPA/GBE/SPE/CSE/CNVI` 中 CSME 14 域的 D0i3 握手属闭源 ME 固件/Apple 平台插件边界，macOS 侧没有可调开关；`SPA/SPE` 已受 `00:1c.0` 雷电链与 D3hot 实验约束。后续只等上游或新固件/新 macOS 版本带来的新机制，不再盲加参数或刷固件。
