@@ -40,3 +40,4 @@ gating word 按字节小端解位（bit i ↔ `IP names[i]`）：
 ## 上游
 
 - 已回复 issue #22：<https://github.com/labrouss/S0ixStandby/issues/22#issuecomment-8171915750>（2026-12-29 10:36:47 北京时间）。
+- 2026-12-29 13:37 以 append-only 形式补充在同一条评论末尾（含 4 项新硬证据：PPFEAR0/1 逐位解码、`-s0ixrpd3` 证伪根端口假设、MEI 客户端为空、CSME 固件 14.1.80.2616 已最新），**未新增评论**；issue 仍为 open、29 条评论。
