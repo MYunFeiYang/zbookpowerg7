@@ -8,6 +8,7 @@
 
 - 当前 EFI 已是 HDMI 直出配置（`framebuffer-con1-type=00080000`、`has-lspcon`、`enable-hdmi20` 等保留；配置里没有 `preferred-lspcon-mode=0` 键）。11-27 停掉服务的实机记录中，采用该配置后热插拔/睡眠唤醒未再泛红；这是当前主行为，工具不是使用 HDMI 的必要条件。
 - `hdmi-recolor` 是可选的**事后重训兜底**：一旦泛红再次出现，用一次刷新率往返让链路重新训练。它不是“只要装了就不会再泛红”的保证；历史记录显示泛红可反复出现，因此保留该工具作为兜底。
+- 2026-12-29 起常驻服务带 `HDMI_RECOLOR_SELFTEST=1` 启动（见下节），**每次开机/登录启动后自动补修一次外接屏**，覆盖「刚重启就泛红」而 watcher 原本「基线已存在、启动不动作」的缺口。
 - **本机当前确实已安装并在常驻运行**。11-27 曾移除，11-30 重新安装，12-03 由当时源码重编译并启动，12-23 再核 `launchctl print gui/$(id -u)/com.thinkway.hdmi-recolor` 为 `state = running`。服务标签是 `com.thinkway.hdmi-recolor`，plist 位于 `~/Library/LaunchAgents/`，程序位于 `~/automation-workspace/`，不在仓库内。其他机器或抹盘后应以该命令和日志为准，不要引用旧文档的“已删除”。
 
 ## 已确认的现象与边界
@@ -28,6 +29,7 @@
 | 实际重训 | **单轮 `60 → 30 → 回 60`**：切到 1080p30 后保持 **2 s**，再切回原模式；不做第二轮、切回后不额外睡眠、不循环。修复动作本身受 `CGDisplaySetDisplayMode` API 开销影响，2 s 是数据保持间隔，不等于整次调用耗时 |
 | 修复后防循环 | 成功修复后进入 **15 s** 抑制窗口；自身动作会尾随两批 framebuffer 事件（曾观测约 +7 s、+17 s），窗口用于吸收它们。窗口若短于 10 s 会形成每 10 s 重训一次的循环，曾实测复现；15 s 是已验证下限之上的保留值 |
 | 睡眠唤醒 | 检测到唤醒后先静默 **5 s** 躲开瞬态；窗口期内到达的相关事件记为待办而不是丢弃，结束后若仍有外接屏，则无条件补修一次（不依赖唤醒一定产生通知），再按默认流程等待稳定与重训。另见下表说明 |
+| 开机/服务启动 | watcher 默认建基线后「启动不动作」，因此刚重启即泛红不会被修。当前 LaunchAgent 设 `EnvironmentVariables.HDMI_RECOLOR_SELFTEST=1`，启动时把基线置空并立即走完整流程（自检模式），等显示配置稳定后做一次 `60-30-60`；修完照常进 15 s 抑制窗口吸收尾随事件。若 `KeepAlive` 导致服务异常重启，也会再自检一次 |
 
 当前`doFix` 的日志标记是「单次重训 60-30-60（间隔 2s）」，成功后 `err=0/0` 并清理存档。2026-12-23 08:55 的真实日志：08:55:13 检测到睡眠/唤醒时间跳跃约 52536 s，08:55:21 检测到 hotplug，08:55:26 开始修复，08:55:31 `err=0/0 成功`，随后尾随事件被抑制，没有进入循环。这证明当前实现是**单次往返**；旧文档中的其他轮数、更短停留或更长等待均是历史版本，不再适用。
 
@@ -72,6 +74,8 @@ tail -n 30 ~/automation-workspace/hdmi-recolor.log
 ```
 
 `launchctl print` 应显示 `state = running`；日志应有当前 boot 的启动轮转后的新记录。若只是手动停止服务，`launchctl bootout "gui/$(id -u)/com.thinkway.hdmi-recolor"`；恢复用 `bash hdmi-recolor/bootstrap.sh`。测试时不要让手动实例与常驻 watcher 同时操作同一块屏，否则可能互相抢事件。
+
+关闭开机自动补修：从 `~/Library/LaunchAgents/com.thinkway.hdmi-recolor.plist` 删除 `EnvironmentVariables`（改前备份为 `com.thinkway.hdmi-recolor.plist.bak-20261229-1508`），再 `launchctl bootout` + `launchctl bootstrap gui/$(id -u)` 重载；注意重跑 `bootstrap.sh` 会覆盖该环境变量并恢复开机自检。
 
 ## 源码文件
 
