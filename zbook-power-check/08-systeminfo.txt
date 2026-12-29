@@ -1,0 +1,76 @@
+=== 08 System info === 
+
+主机名:             TZBOOK
+OS 名称:            Microsoft Windows 11 专业版
+OS 版本:            10.0.26300 暂缺 Build 26300
+OS 制造商:          Microsoft Corporation
+OS 配置:            独立工作站
+OS 构建类型:        Multiprocessor Free
+注册的所有人:       2728363142@qq.com
+注册的组织:         暂缺
+产品 ID:            00330-80000-00000-AA576
+初始安装日期:       2026/11/12, 12:48:48
+系统启动时间:       2026/12/24, 12:38:41
+系统制造商:         HP
+系统型号:           HP ZBook Power G7 Mobile Workstation
+系统类型:           x64-based PC
+处理器:             安装了 1 个处理器。
+                    [01]: Intel64 Family 6 Model 165 Stepping 2 GenuineIntel ~2592 Mhz
+BIOS 版本:          HP T75 Ver. 01.25.00, 2026/6/8
+Windows 目录:       C:\Windows
+系统目录:           C:\Windows\system32
+启动设备:           \Device\HarddiskVolume1
+系统区域设置:       zh-cn;中文(中国)
+输入法区域设置:     zh-cn;中文(中国)
+时区:               (UTC+08:00) 北京，重庆，香港特别行政区，乌鲁木齐
+物理内存总量:       15,708 MB
+可用的物理内存:     10,042 MB
+虚拟内存: 最大值:   31,580 MB
+虚拟内存: 可用:     25,979 MB
+虚拟内存: 使用中:   5,601 MB
+页面文件位置:       C:\pagefile.sys
+域:                 WORKGROUP
+登录服务器:         \\TZBOOK
+修补程序:           安装了 6 个修补程序。
+                    [01]: KB5127694
+                    [02]: KB5121794
+                    [03]: KB5128942
+                    [04]: KB5132061
+                    [05]: KB5124007
+                    [06]: KB5132688
+网卡:               安装了 4 个 NIC。
+                    [01]: Intel(R) Ethernet Connection (10) I219-LM
+                        连接名:      以太网
+                        状态:        媒体连接已中断
+                    [02]: Intel(R) Wi-Fi 6 AX201 160MHz
+                        连接名:      WLAN
+                        启用 DHCP:   是
+                        DHCP 服务器: 172.16.224.3
+                        IP 地址
+                          [01]: 172.16.224.62
+                          [02]: fe80::2258:c544:3464:f2c5
+                    [03]: Bluetooth Device (Personal Area Network)
+                        连接名:      蓝牙网络连接
+                        状态:        媒体连接已中断
+                    [04]: Sangfor aTrust VNIC
+                        连接名:      本地连接
+                        状态:        没有硬件
+基于虚拟化的安全性: 状态： 正在运行
+                    所需的安全属性:
+                          基本的虚拟化支持
+                    可用的安全属性:
+                          基本的虚拟化支持
+                          DMA 保护
+                          安全内存覆盖
+                          UEFI 代码只读
+                          SMM Security Mitigations 1.0
+                          基于模式的执行控制
+                          APIC 虚拟化
+                    Services Configured:
+                          虚拟机监控程序强制执行的代码完整性
+                    Services Running:
+                          虚拟机监控程序强制执行的代码完整性
+                    App Control for Business policy: 强制
+                    App Control for Business user mode policy: 强制
+                    已启用安全功能:
+Hyper-V 要求:       已检测到虚拟机监控程序。将不显示 Hyper-V 所需的功能。

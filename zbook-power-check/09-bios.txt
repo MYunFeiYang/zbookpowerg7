@@ -1,0 +1,23 @@
+=== 09 BIOS / model / CPU === 
+
+
+Manufacturer      : HP
+SMBIOSBIOSVersion : T75 Ver. 01.25.00
+ReleaseDate       : 2026/6/8 8:00:00
+
+
+
+
+
+Manufacturer : HP
+Model        : HP ZBook Power G7 Mobile Workstation
+SystemFamily : 103C_5336AN HP ZBook
+
+
+
+
+
+Name : Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+
+
+

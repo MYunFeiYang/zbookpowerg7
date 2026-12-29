@@ -1,0 +1,19 @@
+=== 04 Power requests === 
+DISPLAY:
+无。
+
+SYSTEM:
+无。
+
+AWAYMODE:
+无。
+
+执行:
+无。
+
+PERFBOOST:
+无。
+
+ACTIVELOCKSCREEN:
+无。
+

@@ -1,0 +1,794 @@
+14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58283,dst=<IPv4-redacted>.441,proto=0x06 mask=0x0000003f,hash=0xa2d5a3b6 tp_proto=0x06"
+[  657.226824]: tcp connect outgoing: [<IPv4-redacted>:58283<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84084 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 1 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x8edfa8c5tcp connect outgoing: [<IPv4-redacted>:58284<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84081 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 13 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xa828288ecfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdc0f87233 flags 0x800840 0x20000080 361140427139269 age 0> lport 58283 fport 441 laddr 200.200.15.52 faddr 10.6.84.73
+[  657.227216]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdb9d466d3 flags 0x800840 0x20000080 361127966419086 age 0> lport 58284 fport 6441 laddr 200.200.15.52 faddr 43.254.158.83
+[  657.227223]: SK[4]: flow_entry_alloc               fe "0 proc kernel_task(0)saio_xtunnel nx_port 1 flow_uuid 5BEB2F9C-7AD7-43FC-9F44-B73E1FBFA3C5 flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58287,dst=<IPv4-redacted>.30001,proto=0x06 mask=0x0000003f,hash=0x66c7c631 tp_proto=0x06"
+[  657.227263]: tcp connect outgoing: [<IPv4-redacted>:58287<-><IPv4-redacted>:30001] interface: en0 (skipped: 485)
+so_gencnt: 84085 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 6 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xada75e51SK[1]: flow_entry_alloc               fe "0 proc kernel_task(0)saio_xtunnel nx_port 1 flow_uuid 24C7C14B-739B-4D5B-A2FE-B112046B3C2B flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58288,dst=<IPv4-redacted>.441,proto=0x06 mask=0x0000003f,hash=0x0148cfab tp_proto=0x06"
+[  657.227841]: tcp connect outgoing: [<IPv4-redacted>:58288<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84087 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 13 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xbb324423cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdc0f890b3 flags 0x800840 0x20000080 361131637753250 age 0> lport 58285 fport 6441 laddr 200.200.15.52 faddr 103.49.135.233
+[  657.227875]: SK[5]: flow_entry_alloc               fe "0 proc kernel_task(0)saio_xtunnel nx_port 1 flow_uuid 78D046E5-BECE-4A95-8817-B9A69467AF20 flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58289,dst=<IPv4-redacted>.441,proto=0x06 mask=0x0000003f,hash=0x94872035 tp_proto=0x06"
+[  657.227919]: tcp connect outgoing: [<IPv4-redacted>:58289<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84086 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 10 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x834a9419tcp connected: [<IPv4-redacted>:58286<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84083 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 1 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x95f3aee6cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdc0f86e63 flags 0x800840 0x20000080 361136250924774 age 0> lport 58286 fport 441 laddr 200.200.15.52 faddr 10.6.84.95
+[  657.228462]: tcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58286<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84083 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.002 sec Conn_Time: 0.001 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 1.000 ms rttvar: 0.500 ms base rtt: 1 ms so_error: 0 svc/tc: 0 flow: 0x95f3aee6tcp_connection_summary [<IPv4-redacted>:58286<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84083 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  657.228587]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdc0f8a3c3 flags 0x800840 0x20000080 361145238511185 age 0> lport 58287 fport 30001 laddr 200.200.15.52 faddr 14.29.38.51
+[  657.228672]: tcp connected: [<IPv4-redacted>:58283<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84084 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 1 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x8edfa8c5tcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58283<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84084 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.003 sec Conn_Time: 0.003 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 2.000 ms rttvar: 1.000 ms base rtt: 1 ms so_error: 0 svc/tc: 0 flow: 0x8edfa8c5tcp_connection_summary [<IPv4-redacted>:58283<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84084 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  657.229001]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdb6149aa3 flags 0x800840 0x20000080 361154055652387 age 0> lport 58288 fport 441 laddr 200.200.15.52 faddr 157.148.89.52
+[  657.229267]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdb6152173 flags 0x800840 0x20000080 361148822754329 age 0> lport 58289 fport 441 laddr 200.200.15.52 faddr 121.12.76.27
+[  657.235063]: tcp connected: [<IPv4-redacted>:58287<-><IPv4-redacted>:30001] interface: en0 (skipped: 485)
+so_gencnt: 84085 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 6 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xada75e51tcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58287<-><IPv4-redacted>:30001] interface: en0 (skipped: 485)
+so_gencnt: 84085 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.008 sec Conn_Time: 0.008 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 8.000 ms rttvar: 4.000 ms base rtt: 6 ms so_error: 0 svc/tc: 0 flow: 0xada75e51tcp_connection_summary [<IPv4-redacted>:58287<-><IPv4-redacted>:30001] interface: en0 (skipped: 485)
+so_gencnt: 84085 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  657.238209]: tcp connected: [<IPv4-redacted>:58289<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84086 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 10 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x834a9419tcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58289<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84086 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.011 sec Conn_Time: 0.010 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 10.000 ms rttvar: 5.000 ms base rtt: 10 ms so_error: 0 svc/tc: 0 flow: 0x834a9419tcp_connection_summary [<IPv4-redacted>:58289<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84086 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  657.244085]: tcp connected: [<IPv4-redacted>:58288<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84087 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 13 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xbb324423tcp connected: [<IPv4-redacted>:58284<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84081 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 13 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xa828288etcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58288<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84087 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.018 sec Conn_Time: 0.016 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 16.000 ms rttvar: 8.000 ms base rtt: 13 ms so_error: 0 svc/tc: 0 flow: 0xbb324423tcp_connection_summary [<IPv4-redacted>:58288<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84087 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  657.245872]: tcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58284<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84081 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.020 sec Conn_Time: 0.019 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 18.000 ms rttvar: 9.000 ms base rtt: 13 ms so_error: 0 svc/tc: 0 flow: 0xa828288etcp_connection_summary [<IPv4-redacted>:58284<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84081 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  657.248033]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [859 DSH NEXT] <TCP out so 2c6af6bdb614a613 flags 0x800840 0x20000081 361157785497288 age 0> lport 58290 fport 50123 laddr 127.0.0.1 faddr 127.0.0.1
+[  657.249923]: tcp connected: [<IPv4-redacted>:58285<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84082 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 23 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x82fc45a2tcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58285<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84082 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.024 sec Conn_Time: 0.023 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 23.000 ms rttvar: 11.500 ms base rtt: 23 ms so_error: 0 svc/tc: 0 flow: 0x82fc45a2tcp_connection_summary [<IPv4-redacted>:58285<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84082 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  657.276763]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [2200 DSH NEXT] <TCP out so 2c6af6bdc1111173 flags 0x800840 0x20000081 361166196220995 age 0> lport 58291 fport 18787 laddr 127.0.0.1 faddr 127.0.0.1
+[  657.340372]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash_monitorPacket is null can't send to BPF
+[  657.476591]: _monitorPacket is null can't send to BPF
+[  657.481909]: SK[9]: flow_entry_alloc               fe "0 proc kernel_task(0)saio_xtunnel nx_port 1 flow_uuid 3BF8A8D9-D550-4528-A17B-7C71612A9DE3 flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58292,dst=<IPv4-redacted>.441,proto=0x06 mask=0x0000003f,hash=0x9e3f9b00 tp_proto=0x06"
+[  657.481979]: tcp connect outgoing: [<IPv4-redacted>:58292<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84118 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 55 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xa57d5b15cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdc1111543 flags 0x800840 0x20000080 361286835460885 age 0> lport 58292 fport 441 laddr 200.200.15.52 faddr 10.25.0.49
+[  657.482241]: SK[9]: flow_entry_alloc               fe "0 proc kernel_task(0)saio_xtunnel nx_port 1 flow_uuid DC586930-4D04-44A2-861D-0BD447652F28 flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58293,dst=<IPv4-redacted>.441,proto=0x06 mask=0x0000003f,hash=0x4d43b55d tp_proto=0x06"
+[  657.482276]: tcp connect outgoing: [<IPv4-redacted>:58293<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84119 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 55 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x8c9659bccfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdc1112ff3 flags 0x800840 0x20000080 361290712635836 age 0> lport 58293 fport 441 laddr 200.200.15.52 faddr 118.107.210.165
+[  657.517121]: com.apple.p2p.en1: IO80211PeerManager::reportDataPathEvents APPLE80211_M_RSSI_CHANGED RSSI -42 noise 0 snr 0. Core0Rssi:0 Core1Rssi:0
+[  657.534400]: udp connect: [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 84120 so_state: 0x0100 process: Microsoft Edge H:1098 bytes in/out: 0/0 pkts in/out: 0/0 error: 65 so_error: 0 svc/tc: 0 flow: 0x0udp_connection_summary [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 84120 so_state: 0x0100 process: Microsoft Edge H:1098 Duration: 0.000 sec Conn_Time: 0.000 sec bytes in/out: 0/0 pkts in/out: 0/0 rxnospace pkts/bytes: 0/0 so_error: 0 svc/tc: 0 flow: 0x0 flowctl: 0us (0x) cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [1098 Microsoft Edge Helper (Aperitif)] <TCP out so 2c6af6bdbfb6aaa3 flags 0x800840 0x20000080 361299672560111 age 0> lport 58294 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  657.540613]: tcp connected: [<IPv4-redacted>:58292<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84118 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 55 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xa57d5b15tcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58292<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84118 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.062 sec Conn_Time: 0.059 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 59.000 ms rttvar: 29.500 ms base rtt: 55 ms so_error: 0 svc/tc: 0 flow: 0xa57d5b15tcp_connection_summary [<IPv4-redacted>:58292<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84118 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  657.544878]: tcp connected: [<IPv4-redacted>:58293<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84119 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 55 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x8c9659bccfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [573 CSAgent] <TCP out so 2c6af6bdb9d64e73 flags 0x800840 0x20000080 361312945886247 age 0> lport 58296 fport 58295 laddr 127.0.0.1 faddr 127.0.0.1
+[  657.546651]: tcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58293<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84119 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.065 sec Conn_Time: 0.063 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 63.000 ms rttvar: 31.500 ms base rtt: 55 ms so_error: 0 svc/tc: 0 flow: 0x8c9659bctcp_connection_summary [<IPv4-redacted>:58293<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84119 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  657.549467]: SK[7]: flow_entry_alloc               fe "0 proc kernel_task(0)saio_xtunnel nx_port 1 flow_uuid A7FA07E4-41F9-4C21-86B8-CFC23BDF756F flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58299,dst=<IPv4-redacted>.5442,proto=0x06 mask=0x0000003f,hash=0x295efb25 tp_proto=0x06"
+[  657.549633]: SK[5]: flow_entry_alloc               fe "0 proc kernel_task(0)saio_xtunnel nx_port 1 flow_uuid 89F1E776-D66F-49BC-9BED-37912E75EBC3 flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58297,dst=<IPv4-redacted>.5442,proto=0x06 mask=0x0000003f,hash=0x057a5013 tp_proto=0x06"
+[  657.549766]: SK[9]: flow_entry_alloc               fe "0 proc kernel_task(0)saio_xtunnel nx_port 1 flow_uuid F4B38708-208C-49A2-9F34-9F7AA7FA34E6 flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58298,dst=<IPv4-redacted>.441,proto=0x06 mask=0x0000003f,hash=0x3efb7103 tp_proto=0x06"
+[  657.549770]: tcp connect outgoing: [<IPv4-redacted>:58299<-><IPv4-redacted>:5442] interface: en0 (skipped: 485)
+so_gencnt: 84129 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 43 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xb1006437tcp connect outgoing: [<IPv4-redacted>:58297<-><IPv4-redacted>:5442] interface: en0 (skipped: 485)
+so_gencnt: 84128 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 52 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xbba4ff87tcp connect outgoing: [<IPv4-redacted>:58298<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84130 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 42 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x8d9a22c7cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdc132b0b3 flags 0x800840 0x20000080 361330156830599 age 0> lport 58297 fport 5442 laddr 200.200.15.52 faddr 117.133.61.242
+[  657.550495]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdb6126613 flags 0x800840 0x20000080 361337974301383 age 0> lport 58298 fport 441 laddr 200.200.15.52 faddr 10.128.255.52
+[  657.550844]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdc132b853 flags 0x800840 0x20000080 361334273238071 age 0> lport 58299 fport 5442 laddr 200.200.15.52 faddr 36.112.91.226
+[  657.580870]: _monitorPacket is null can't send to BPF
+[  657.593254]: tcp connected: [<IPv4-redacted>:58298<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84130 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 42 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x8d9a22c7tcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58298<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84130 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.045 sec Conn_Time: 0.044 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 44.000 ms rttvar: 22.000 ms base rtt: 42 ms so_error: 0 svc/tc: 0 flow: 0x8d9a22c7tcp_connection_summary [<IPv4-redacted>:58298<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84130 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  657.596471]: tcp connected: [<IPv4-redacted>:58299<-><IPv4-redacted>:5442] interface: en0 (skipped: 485)
+so_gencnt: 84129 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 43 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xb1006437tcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58299<-><IPv4-redacted>:5442] interface: en0 (skipped: 485)
+so_gencnt: 84129 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.049 sec Conn_Time: 0.048 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 48.000 ms rttvar: 24.000 ms base rtt: 43 ms so_error: 0 svc/tc: 0 flow: 0xb1006437tcp_connection_summary [<IPv4-redacted>:58299<-><IPv4-redacted>:5442] interface: en0 (skipped: 485)
+so_gencnt: 84129 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  657.598472]: tcp connected: [<IPv4-redacted>:58297<-><IPv4-redacted>:5442] interface: en0 (skipped: 485)
+so_gencnt: 84128 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 52 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xbba4ff87tcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58297<-><IPv4-redacted>:5442] interface: en0 (skipped: 485)
+so_gencnt: 84128 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.051 sec Conn_Time: 0.049 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 49.000 ms rttvar: 24.500 ms base rtt: 49 ms so_error: 0 svc/tc: 0 flow: 0xbba4ff87tcp_connection_summary [<IPv4-redacted>:58297<-><IPv4-redacted>:5442] interface: en0 (skipped: 485)
+so_gencnt: 84128 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  657.599931]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [301 CSMonitor] <TCP out so 2c6af6bdc0f83483 flags 0x800840 0x20000081 361346768447459 age 0> lport 58301 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  657.622074]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [573 CSAgent] <TCP out so 2c6af6bdc1122233 flags 0x800840 0x20000080 361372593057986 age 0> lport 58304 fport 58303 laddr 127.0.0.1 faddr 127.0.0.1
+[  657.623657]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [301 CSMonitor] <TCP out so 2c6af6bdc0f83483 flags 0x800840 0x20000081 361346768447459 age 0> lport 58301 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  657.665998]: _monitorPacket is null can't send to BPF
+[  657.666040]: _monitorPacket is null can't send to BPF
+[  657.673219]: _monitorPacket is null can't send to BPF
+[  657.786604]: _monitorPacket is null can't send to BPF
+[  657.787372]: _monitorPacket is null can't send to BPF
+[  657.809455]: ES_AUTH_RESULT_DENY: event 7
+
+[  657.814655]: ES_AUTH_RESULT_DENY: event 7
+
+[  657.867040]: _monitorPacket is null can't send to BPF
+[  657.899230]: _monitorPacket is null can't send to BPF
+[  657.900941]: _monitorPacket is null can't send to BPF
+[  658.016165]: _monitorPacket is null can't send to BPF
+[  658.064016]: com.apple.p2p.awdl0: isInfraRealtimePacketThresholdAllowed allowed:1 option:32 threshold:50 noRegistrations:1 cachedPeerCount:0 fastDiscoveryInactive:1 fastDiscoveryOnSince:583460
+[  658.064100]: com.apple.p2p.awdl0: currentInfraTrafficType:9277 checking if realtime upgrade required with inputPackets:0 outputPackets:0 packetThreshold:50
+[  658.091237]: _monitorPacket is null can't send to BPF
+[  658.122850]: _monitorPacket is null can't send to BPF
+[  658.131329]: _monitorPacket is null can't send to BPF
+[  658.179856]: _monitorPacket is null can't send to BPF
+[  658.190500]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.sh_monitorPacket is null can't send to BPF
+[  658.197898]: _monitorPacket is null can't send to BPF
+[  658.199904]: process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash_monitorPacket is null can't send to BPF
+[  658.337853]: com.apple.p2p.en1: IO80211PeerManager::reportDataPathEvents APPLE80211_M_RSSI_CHANGED RSSI -43 noise 0 snr 0. Core0Rssi:0 Core1Rssi:0
+[  658.389539]: _monitorPacket is null can't send to BPF
+[  658.400082]: _monitorPacket is null can't send to BPF
+[  658.454562]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash_monitorPacket is null can't send to BPF
+[  658.565078]: udp connect: [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 84230 so_state: 0x0100 process: Microsoft Edge H:1098 bytes in/out: 0/0 pkts in/out: 0/0 error: 65 so_error: 0 svc/tc: 0 flow: 0x0udp_connection_summary [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 84230 so_state: 0x0100 process: Microsoft Edge H:1098 Duration: 0.000 sec Conn_Time: 0.000 sec bytes in/out: 0/0 pkts in/out: 0/0 rxnospace pkts/bytes: 0/0 so_error: 0 svc/tc: 0 flow: 0x0 flowctl: 0us (0x) cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [1098 Microsoft Edge Helper (Aperitif)] <TCP out so 2c6af6bdc1451e63 flags 0x800840 0x20000080 361772503431563 age 0> lport 58308 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  658.569343]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [573 CSAgent] <TCP out so 2c6af6bdb9d549d3 flags 0x800840 0x20000080 361785316577408 age 0> lport 58310 fport 58309 laddr 127.0.0.1 faddr 127.0.0.1
+[  658.580825]: _monitorPacket is null can't send to BPF
+[  658.626559]: _monitorPacket is null can't send to BPF
+[  658.628041]: com.apple.p2p.en1: IO80211PeerManager::reportDataPathEvents APPLE80211_M_RSSI_CHANGED RSSI -42 noise 0 snr 0. Core0Rssi:0 Core1Rssi:0
+[  658.688018]: _monitorPacket is null can't send to BPF
+[  658.697716]: vm: host_statistics64() count is larger than expected (actual:104 > HOST_VM_INFO64_COUNT:62). This is most likely a bug in Microsoft Edge [853] and is likely to result in memory corruption. The buffer count must be passed in units of integer_t's. HOST_VM_INFO64_COUNT may be used as shorthand.
+[  658.704006]: _monitorPacket is null can't send to BPF
+[  658.704385]: _monitorPacket is null can't send to BPF
+[  658.720410]: _monitorPacket is null can't send to BPF
+[  658.724181]: _monitorPacket is null can't send to BPF
+[  658.750154]: SK[8]: flow_entry_alloc               fe "0 proc kernel_task(0)saio_xtunnel nx_port 1 flow_uuid D18F9145-5531-46AD-9754-638B6141E1C5 flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58314,dst=<IPv4-redacted>.6441,proto=0x06 mask=0x0000003f,hash=0x5ea37a5f tp_proto=0x06"
+[  658.750373]: SK[6]: flow_entry_alloc               fe "0 proc kernel_task(0)saio_xtunnel nx_port 1 flow_uuid 2AF40DDE-6AAB-43DB-B71A-AA3759FC46EC flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58313,dst=<IPv4-redacted>.6441,proto=0x06 mask=0x0000003f,hash=0x91552de9 tp_proto=0x06"
+[  658.750669]: tcp connect outgoing: [<IPv4-redacted>:58313<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84275 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 22 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x8c9ca193cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdbf9e3603 flags 0x800840 0x20000080 361960727945619 age 0> lport 58313 fport 6441 laddr 200.200.15.52 faddr 103.49.135.232
+[  658.750783]: tcp connect outgoing: [<IPv4-redacted>:58314<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84276 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 218 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x94f7626aSK[1]: flow_entry_alloc               fe "0 proc kernel_task(0)saio_xtunnel nx_port 1 flow_uuid AB009463-57E8-4EB7-89A9-017A9A7880CA flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58315,dst=<IPv4-redacted>.441,proto=0x06 mask=0x0000003f,hash=0x13f019b0 tp_proto=0x06"
+[  658.751167]: tcp connect outgoing: [<IPv4-redacted>:58315<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84277 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 1 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xa55a587dSK[4]: flow_entry_alloc               fe "0 proc kernel_task(0)saio_xtunnel nx_port 1 flow_uuid 395AE686-8286-4A22-B498-79063552DB25 flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58317,dst=<IPv4-redacted>.6441,proto=0x06 mask=0x0000003f,hash=0x2c8436f5 tp_proto=0x06"
+[  658.751242]: tcp connect outgoing: [<IPv4-redacted>:58317<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84278 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 7 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x9cb3617bcfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdbf9e4173 flags 0x800840 0x20000080 361969732966525 age 0> lport 58315 fport 441 laddr 200.200.15.52 faddr 200.200.1.148
+[  658.751483]: SK[5]: flow_entry_alloc               fe "0 proc kernel_task(0)saio_xtunnel nx_port 1 flow_uuid 01B9D83D-2274-421D-978B-B1D5862E8474 flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58318,dst=<IPv4-redacted>.6441,proto=0x06 mask=0x0000003f,hash=0x675002e6 tp_proto=0x06"
+[  658.751530]: tcp connect outgoing: [<IPv4-redacted>:58318<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84279 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 13 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xbdca7c1bSK[5]: flow_entry_alloc               fe "0 proc kernel_task(0)saio_xtunnel nx_port 1 flow_uuid E18CA7CE-5C40-4E4A-8E15-59EC8D90BD83 flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58316,dst=<IPv4-redacted>.441,proto=0x06 mask=0x0000003f,hash=0x6dfd7836 tp_proto=0x06"
+[  658.751770]: tcp connect outgoing: [<IPv4-redacted>:58316<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84274 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 1 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x841eb7ffcfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdbf9e5ff3 flags 0x800840 0x20000080 361965163078250 age 0> lport 58314 fport 6441 laddr 200.200.15.52 faddr 103.98.15.6
+[  658.752307]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdbf9e3da3 flags 0x800840 0x20000080 361956290508799 age 0> lport 58316 fport 441 laddr 200.200.15.52 faddr 200.200.1.19
+[  658.752484]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdbf9e8243 flags 0x800840 0x20000080 361973882773883 age 0> lport 58317 fport 6441 laddr 200.200.15.52 faddr 121.32.254.148
+[  658.752630]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdbf9e2a93 flags 0x800840 0x20000080 361978732903451 age 0> lport 58318 fport 6441 laddr 200.200.15.52 faddr 43.254.158.134
+[  658.752704]: tcp connected: [<IPv4-redacted>:58315<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84277 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 1 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xa55a587dtcp connected: [<IPv4-redacted>:58316<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84274 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 1 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x841eb7fftcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58315<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84277 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.003 sec Conn_Time: 0.003 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 2.000 ms rttvar: 1.000 ms base rtt: 1 ms so_error: 0 svc/tc: 0 flow: 0xa55a587dtcp_connection_summary [<IPv4-redacted>:58315<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84277 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  658.753067]: tcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58316<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84274 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.002 sec Conn_Time: 0.002 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 1.000 ms rttvar: 0.500 ms base rtt: 1 ms so_error: 0 svc/tc: 0 flow: 0x841eb7fftcp_connection_summary [<IPv4-redacted>:58316<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84274 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  658.758553]: tcp connected: [<IPv4-redacted>:58317<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84278 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 7 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x9cb3617btcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58317<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84278 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.008 sec Conn_Time: 0.008 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 8.000 ms rttvar: 4.000 ms base rtt: 7 ms so_error: 0 svc/tc: 0 flow: 0x9cb3617btcp_connection_summary [<IPv4-redacted>:58317<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84278 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  658.766528]: tcp connected: [<IPv4-redacted>:58318<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84279 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 13 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xbdca7c1btcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58318<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84279 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.015 sec Conn_Time: 0.015 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 15.000 ms rttvar: 7.500 ms base rtt: 13 ms so_error: 0 svc/tc: 0 flow: 0xbdca7c1btcp_connection_summary [<IPv4-redacted>:58318<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84279 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  658.774590]: tcp connected: [<IPv4-redacted>:58313<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84275 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 22 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x8c9ca193tcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58313<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84275 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.025 sec Conn_Time: 0.025 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 25.000 ms rttvar: 12.500 ms base rtt: 22 ms so_error: 0 svc/tc: 0 flow: 0x8c9ca193tcp_connection_summary [<IPv4-redacted>:58313<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84275 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  658.803262]: _monitorPacket is null can't send to BPF
+[  658.805834]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [301 CSMonitor] <TCP out so 2c6af6bdbf9e4913 flags 0x800840 0x20000081 362077539656741 age 0> lport 58319 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  658.808846]: _monitorPacket is null can't send to BPF
+[  658.823551]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [573 CSAgent] <TCP out so 2c6af6bdbf9e39d3 flags 0x800840 0x20000080 362089509278067 age 0> lport 58321 fport 58320 laddr 127.0.0.1 faddr 127.0.0.1
+[  658.824868]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [301 CSMonitor] <TCP out so 2c6af6bdbf9e4913 flags 0x800840 0x20000081 362077539656741 age 0> lport 58319 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  658.917196]: _monitorPacket is null can't send to BPF
+[  658.925733]: _monitorPacket is null can't send to BPF
+[  658.982935]: tcp connected: [<IPv4-redacted>:58314<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84276 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 218 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x94f7626atcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58314<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84276 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.233 sec Conn_Time: 0.233 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 233.000 ms rttvar: 116.500 ms base rtt: 218 ms so_error: 0 svc/tc: 0 flow: 0x94f7626atcp_connection_summary [<IPv4-redacted>:58314<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84276 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  659.026800]: _monitorPacket is null can't send to BPF
+[  659.039264]: _monitorPacket is null can't send to BPF
+[  659.089197]: com.apple.p2p.awdl0: isInfraRealtimePacketThresholdAllowed allowed:1 option:32 threshold:50 noRegistrations:1 cachedPeerCount:0 fastDiscoveryInactive:1 fastDiscoveryOnSince:584485
+[  659.089250]: com.apple.p2p.awdl0: currentInfraTrafficType:9277 checking if realtime upgrade required with inputPackets:0 outputPackets:0 packetThreshold:50
+[  659.148332]: _monitorPacket is null can't send to BPF
+[  659.156011]: _monitorPacket is null can't send to BPF
+[  659.156070]: com.apple.p2p.en1: IO80211PeerManager::reportDataPathEvents APPLE80211_M_RSSI_CHANGED RSSI -43 noise 0 snr 0. Core0Rssi:0 Core1Rssi:0
+[  659.220255]: SK[2]: flow_entry_alloc               fe "0 proc kernel_task(0)SfService nx_port 1 flow_uuid 677D6EFB-0928-4BA9-B839-3F4912A58B8E flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58324,dst=<IPv4-redacted>.80,proto=0x06 mask=0x0000003f,hash=0xb20c3379 tp_proto=0x06"
+[  659.220314]: tcp connect outgoing: [<IPv4-redacted>:58324<-><IPv4-redacted>:80] interface: en0 (skipped: 485)
+so_gencnt: 84372 t_state: SYN_SENT process: SfService:300 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 0 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xba9d5840cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [300 SfService] <TCP out so 2c6af6bdc0f8af33 flags 0x800840 0x20000080 362378111572032 age 0> lport 58324 fport 80 laddr 200.200.15.52 faddr 114.114.114.114
+[  659.225301]: _monitorPacket is null can't send to BPF
+[  659.233222]: _monitorPacket is null can't send to BPF
+[  659.242277]: _monitorPacket is null can't send to BPF
+[  659.243912]: _monitorPacket is null can't send to BPF
+[  659.248412]: _monitorPacket is null can't send to BPF
+[  659.324454]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [2200 DSH NEXT] <TCP out so 2c6af6bdb9d44483 flags 0x800840 0x20000081 362493506319379 age 0> lport 58325 fport 18787 laddr 127.0.0.1 faddr 127.0.0.1
+[  659.361435]: SK[6]: flow_entry_alloc               fe "0 proc kernel_task(0)saio_xtunnel nx_port 1 flow_uuid 3A7222CE-ADAD-4434-8291-536DD8D61679 flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58326,dst=<IPv4-redacted>.6441,proto=0x06 mask=0x0000003f,hash=0x90e0d088 tp_proto=0x06"
+[  659.361586]: SK[6]: flow_entry_alloc               fe "0 proc kernel_task(0)saio_xtunnel nx_port 1 flow_uuid B3B794CC-4C3A-476B-A312-F9F6F99779E3 flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58328,dst=<IPv4-redacted>.441,proto=0x06 mask=0x0000003f,hash=0x2c1bce42 tp_proto=0x06"
+[  659.361648]: SK[8]: flow_entry_alloc               fe "0 proc kernel_task(0)saio_xtunnel nx_port 1 flow_uuid A80AD5F7-10DF-4189-B925-8786C08E7842 flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58327,dst=<IPv4-redacted>.6441,proto=0x06 mask=0x0000003f,hash=0x3bb7aa44 tp_proto=0x06"
+[  659.361658]: tcp connect outgoing: [<IPv4-redacted>:58328<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84402 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 31 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x9a2484b5tcp connect outgoing: [<IPv4-redacted>:58326<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84403 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 34 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x9af55e23tcp connect outgoing: [<IPv4-redacted>:58327<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84401 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 30 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x9e311cdccfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdb6116913 flags 0x800840 0x20000080 362502188768476 age 0> lport 58327 fport 6441 laddr 200.200.15.52 faddr 218.94.158.130
+[  659.362114]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdc1116233 flags 0x800840 0x20000080 362510724455971 age 0> lport 58326 fport 6441 laddr 200.200.15.52 faddr 221.6.44.26
+[  659.362359]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdb6115233 flags 0x800840 0x20000080 362506415801525 age 0> lport 58328 fport 441 laddr 200.200.15.52 faddr 10.36.16.50
+[  659.394988]: tcp connected: [<IPv4-redacted>:58327<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84401 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 30 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x9e311cdctcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58327<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84401 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.035 sec Conn_Time: 0.034 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 34.000 ms rttvar: 17.000 ms base rtt: 30 ms so_error: 0 svc/tc: 0 flow: 0x9e311cdctcp_connection_summary [<IPv4-redacted>:58327<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84401 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  659.396956]: tcp connected: [<IPv4-redacted>:58328<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84402 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 31 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x9a2484b5tcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58328<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84402 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.037 sec Conn_Time: 0.036 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 36.000 ms rttvar: 18.000 ms base rtt: 31 ms so_error: 0 svc/tc: 0 flow: 0x9a2484b5tcp_connection_summary [<IPv4-redacted>:58328<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84402 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  659.399746]: tcp connected: [<IPv4-redacted>:58326<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84403 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 34 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x9af55e23tcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58326<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84403 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.039 sec Conn_Time: 0.039 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 39.000 ms rttvar: 19.500 ms base rtt: 34 ms so_error: 0 svc/tc: 0 flow: 0x9af55e23tcp_connection_summary [<IPv4-redacted>:58326<-><IPv4-redacted>:6441] interface: en0 (skipped: 485)
+so_gencnt: 84403 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  659.423151]: _monitorPacket is null can't send to BPF
+[  659.432050]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [297 saio_service] <TCP out so 2c6af6bdc132d6d3 flags 0x800840 0x20000080 362523539009290 age 0> lport 58329 fport 42632 laddr 127.0.0.1 faddr 0.0.0.0
+[  659.525145]: _monitorPacket is null can't send to BPF
+[  659.581915]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shudp connect: [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 84409 so_state: 0x0100 process: Microsoft Edge H:1098 bytes in/out: 0/0 pkts in/out: 0/0 error: 65 so_error: 0 svc/tc: 0 flow: 0x0udp_connection_summary [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 84409 so_state: 0x0100 process: Microsoft Edge H:1098 Duration: 0.000 sec Conn_Time: 0.000 sec bytes in/out: 0/0 pkts in/out: 0/0 rxnospace pkts/bytes: 0/0 so_error: 0 svc/tc: 0 flow: 0x0 flowctl: 0us (0x) cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [1098 Microsoft Edge Helper (Aperitif)] <TCP out so 2c6af6bdc1329233 flags 0x800840 0x20000080 362541204713724 age 0> lport 58330 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  659.586287]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [573 CSAgent] <TCP out so 2c6af6bdbfb4e603 flags 0x800840 0x20000080 362553950009942 age 0> lport 58332 fport 58331 laddr 127.0.0.1 faddr 127.0.0.1
+[  659.588469]: process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash_monitorPacket is null can't send to BPF
+[  659.606986]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [474 saio_agent] <TCP out so 2c6af6bdbfb513c3 flags 0x800840 0x20000080 362579192409233 age 0> lport 58333 fport 56641 laddr 127.0.0.1 faddr 0.0.0.0
+[  659.615707]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [2369 node] <TCP out so 2c6af6bdbfb6dce3 flags 0x800840 0x20000081 362583653299760 age 0> lport 58334 fport 50122 laddr 127.0.0.1 faddr 127.0.0.1
+[  659.653404]: SK[11]: flow_entry_alloc               fe "0 proc kernel_task(0)DSH NEXT nx_port 1 flow_uuid A5A3D159-B2F6-4DCB-A0FE-A2A58F6ADD64 flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58336,dst=<IPv4-redacted>.443,proto=0x06 mask=0x0000003f,hash=0x6c96437f tp_proto=0x06"
+[  659.653470]: tcp connect outgoing: [<IPv4-redacted>:58336<-><IPv4-redacted>:443] interface: en0 (skipped: 485)
+so_gencnt: 84431 t_state: SYN_SENT process: DSH NEXT:2200 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 14 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xba634485cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [2200 DSH NEXT] <TCP out so 2c6af6bdc0f82913 flags 0x800840 0x20000081 362631510836357 age 0> lport 58336 fport 443 laddr 200.200.15.52 faddr 43.168.20.186
+[  659.669423]: tcp connected: [<IPv4-redacted>:58336<-><IPv4-redacted>:443] interface: en0 (skipped: 485)
+so_gencnt: 84431 t_state: ESTABLISHED process: DSH NEXT:2200 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 14 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xba634485_monitorPacket is null can't send to BPF
+[  659.731066]: _monitorPacket is null can't send to BPF
+[  659.751300]: _monitorPacket is null can't send to BPF
+[  659.791533]: Sandbox apply: mdworker_shared[12627] <bytes>process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashprocess_is_plugin_host: running binary "md5" in keys-off mode due to identity: com.apple.sha224process_is_plugin_host: running binary "md5" in keys-off mode due to identity: com.apple.sha224_monitorPacket is null can't send to BPF
+[  659.944195]: _monitorPacket is null can't send to BPF
+[  659.979215]: com.apple.p2p.en1: IO80211PeerManager::reportDataPathEvents APPLE80211_M_RSSI_CHANGED RSSI -43 noise 0 snr 0. Core0Rssi:0 Core1Rssi:0
+[  660.032851]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash_monitorPacket is null can't send to BPF
+[  660.059502]: _monitorPacket is null can't send to BPF
+[  660.073721]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [301 CSMonitor] <TCP out so 2c6af6bdb6148793 flags 0x800840 0x20000081 362815324804355 age 0> lport 58337 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  660.088211]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [299 aTrustAgent] <TCP out so 2c6af6bdb9f956d3 flags 0x800840 0x20000081 362824020490548 age 0> lport 58338 fport 40643 laddr 127.0.0.1 faddr 127.0.0.1
+[  660.090298]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [873 aTrust] <TCP out so 2c6af6bdb9d55173 flags 0x800840 0x20000081 362832530484103 age 0> lport 58339 fport 40643 laddr 127.0.0.1 faddr 127.0.0.1
+[  660.097521]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [573 CSAgent] <TCP out so 2c6af6bdbfb513c3 flags 0x800840 0x20000080 362845547297022 age 0> lport 58341 fport 58340 laddr 127.0.0.1 faddr 127.0.0.1
+[  660.099397]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [301 CSMonitor] <TCP out so 2c6af6bdb6148793 flags 0x800840 0x20000081 362815324804355 age 0> lport 58337 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  660.113425]: com.apple.p2p.awdl0: isInfraRealtimePacketThresholdAllowed allowed:1 option:32 threshold:50 noRegistrations:1 cachedPeerCount:0 fastDiscoveryInactive:1 fastDiscoveryOnSince:585510
+[  660.113599]: com.apple.p2p.awdl0: currentInfraTrafficType:9277 checking if realtime upgrade required with inputPackets:0 outputPackets:0 packetThreshold:50
+[  660.155349]: _monitorPacket is null can't send to BPF
+[  660.172248]: _monitorPacket is null can't send to BPF
+[  660.224258]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shtcp_connection_summary (tcp_close:1820)[<IPv4-redacted>:58324<-><IPv4-redacted>:80] interface: en0 (skipped: 485)
+so_gencnt: 84372 t_state: SYN_SENT process: SfService:300 Duration: 1.005 sec Conn_Time: 0.000 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 0.000 ms rttvar: 250.000 ms base rtt: 0 ms so_error: 0 svc/tc: 0 flow: 0xba9d5840tcp_connection_summary [<IPv4-redacted>:58324<-><IPv4-redacted>:80] interface: en0 (skipped: 485)
+so_gencnt: 84372 t_state: SYN_SENT process: SfService:300 flowctl: 0us (0x) SYN in/out: 0/2 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  660.232751]: process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash_monitorPacket is null can't send to BPF
+[  660.446948]: _monitorPacket is null can't send to BPF
+[  660.465753]: process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash_monitorPacket is null can't send to BPF
+[  660.600354]: udp connect: [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 84518 so_state: 0x0100 process: Microsoft Edge H:1098 bytes in/out: 0/0 pkts in/out: 0/0 error: 65 so_error: 0 svc/tc: 0 flow: 0x0udp_connection_summary [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 84518 so_state: 0x0100 process: Microsoft Edge H:1098 Duration: 0.000 sec Conn_Time: 0.000 sec bytes in/out: 0/0 pkts in/out: 0/0 rxnospace pkts/bytes: 0/0 so_error: 0 svc/tc: 0 flow: 0x0 flowctl: 0us (0x) cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [1098 Microsoft Edge Helper (Aperitif)] <TCP out so 2c6af6bdc0f83853 flags 0x800840 0x20000080 363009532130685 age 0> lport 58344 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  660.605222]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [573 CSAgent] <TCP out so 2c6af6bdb9d5db63 flags 0x800840 0x20000080 363021660205106 age 0> lport 58346 fport 58345 laddr 127.0.0.1 faddr 127.0.0.1
+[  660.628276]: com.apple.p2p.en1: IO80211PeerManager::reportDataPathEvents APPLE80211_M_RSSI_CHANGED RSSI -43 noise 0 snr 0. Core0Rssi:0 Core1Rssi:0
+[  660.641149]: Starting poll type 4
+[  660.641157]: Restarting poll type 4
+[  660.641162]: Transaction triggered Starting poll type 4
+[  660.697782]: vm: host_statistics64() count is larger than expected (actual:104 > HOST_VM_INFO64_COUNT:62). This is most likely a bug in Microsoft Edge [853] and is likely to result in memory corruption. The buffer count must be passed in units of integer_t's. HOST_VM_INFO64_COUNT may be used as shorthand.
+[  660.744022]: _monitorPacket is null can't send to BPF
+[  660.757142]: SMC read called for cmd 0x120a wih no-op key
+[  660.757357]: SmartBattery: finished polling type 4
+[  660.757443]: IOTimeSyncgPTPManager::linkStatusForService no link status
+[  660.757703]: Sandbox: dasd(156) deny(1) iokit-get-properties iokit-class:AppleSmartBattery property:SkipperNEIgnoreAtCriticalcom.apple.p2p.en1: IO80211PeerManager::reportDataPathEvents APPLE80211_M_RSSI_CHANGED RSSI -43 noise 0 snr 0. Core0Rssi:0 Core1Rssi:0
+[  660.854889]: _monitorPacket is null can't send to BPF
+[  660.913997]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashSK[11]: flow_entry_alloc               fe "0 proc kernel_task(0)saio_xtunnel nx_port 1 flow_uuid 72C08D0F-EBD2-4C71-B117-BF446FFB9955 flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58351,dst=<IPv4-redacted>.441,proto=0x06 mask=0x0000003f,hash=0xd9c8a561 tp_proto=0x06"
+[  660.945127]: SK[10]: flow_entry_alloc               fe "0 proc kernel_task(0)saio_xtunnel nx_port 1 flow_uuid 16E9FE35-151A-43A1-AF6A-9C9B87F65C44 flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58352,dst=<IPv4-redacted>.441,proto=0x06 mask=0x0000003f,hash=0xe1414286 tp_proto=0x06"
+[  660.945219]: tcp connect outgoing: [<IPv4-redacted>:58351<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84581 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 12 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xbf4c94d2SK[2]: flow_entry_alloc               fe "0 proc kernel_task(0)saio_xtunnel nx_port 1 flow_uuid F976C9E4-0B60-4517-BDA3-B75810FAD29A flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58349,dst=<IPv4-redacted>.4411,proto=0x06 mask=0x0000003f,hash=0x18542dc8 tp_proto=0x06"
+[  660.945309]: tcp connect outgoing: [<IPv4-redacted>:58352<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84579 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 314 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x8677be15SK[10]: flow_entry_alloc               fe "0 proc kernel_task(0)saio_xtunnel nx_port 1 flow_uuid 251B5128-D8E6-4198-82B5-BE4B66B5522D flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58350,dst=<IPv4-redacted>.441,proto=0x06 mask=0x0000003f,hash=0x777bcfe4 tp_proto=0x06"
+[  660.945367]: tcp connect outgoing: [<IPv4-redacted>:58349<-><IPv4-redacted>:4411] interface: en0 (skipped: 485)
+so_gencnt: 84580 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 0 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xa758bbc8tcp connect outgoing: [<IPv4-redacted>:58350<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84582 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 159 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xb5a3464acfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdc14553c3 flags 0x800840 0x20000080 363271141505992 age 0> lport 58349 fport 4411 laddr 200.200.15.52 faddr 120.133.143.218
+[  660.945449]: SK[0]: flow_entry_alloc               fe "0 proc kernel_task(0)saio_xtunnel nx_port 1 flow_uuid 7E090BF8-5E83-4006-88A1-E2EE660253D6 flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58353,dst=<IPv4-redacted>.441,proto=0x06 mask=0x0000003f,hash=0x5af48cad tp_proto=0x06"
+[  660.945532]: tcp connect outgoing: [<IPv4-redacted>:58353<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84578 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 251 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xa28998f7cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdc0f8af33 flags 0x800840 0x20000080 363279971206730 age 0> lport 58350 fport 441 laddr 200.200.15.52 faddr 10.25.100.3
+[  660.946537]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdb9f919d3 flags 0x800840 0x20000080 363275838330066 age 0> lport 58351 fport 441 laddr 200.200.15.52 faddr 45.40.59.190
+[  660.946889]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdbfb6e483 flags 0x800840 0x20000080 363266294922773 age 0> lport 58352 fport 441 laddr 200.200.15.52 faddr 149.100.75.3
+[  660.947483]: _monitorPacket is null can't send to BPF
+[  660.947535]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdb6119e73 flags 0x800840 0x20000080 363262470887671 age 0> lport 58353 fport 441 laddr 200.200.15.52 faddr 217.68.156.61
+[  660.958875]: tcp_connection_summary (tcp_drop:1476)[<IPv4-redacted>:58349<-><IPv4-redacted>:4411] interface: en0 (skipped: 485)
+so_gencnt: 84580 t_state: SYN_SENT process: saio_xtunnel:473 Duration: 0.014 sec Conn_Time: 0.000 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 0.000 ms rttvar: 250.000 ms base rtt: 0 ms so_error: 61 svc/tc: 0 flow: 0xa758bbc8tcp_connection_summary [<IPv4-redacted>:58349<-><IPv4-redacted>:4411] interface: en0 (skipped: 485)
+so_gencnt: 84580 t_state: SYN_SENT process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 0/1 FIN in/out: 0/0 RST in/out: 1/0 AccECN (client/server): Disabled/Disabled
+[  660.959044]: tcp connected: [<IPv4-redacted>:58351<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84581 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 12 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xbf4c94d2tcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58351<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84581 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.014 sec Conn_Time: 0.014 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 14.000 ms rttvar: 7.000 ms base rtt: 12 ms so_error: 0 svc/tc: 0 flow: 0xbf4c94d2tcp_connection_summary [<IPv4-redacted>:58351<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84581 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  660.968462]: _monitorPacket is null can't send to BPF
+[  661.062042]: _monitorPacket is null can't send to BPF
+[  661.082318]: _monitorPacket is null can't send to BPF
+[  661.088048]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [299 aTrustAgent] <TCP out so 2c6af6bdb6148793 flags 0x800840 0x20000081 363283853270575 age 0> lport 58354 fport 40643 laddr 127.0.0.1 faddr 127.0.0.1
+[  661.089939]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [873 aTrust] <TCP out so 2c6af6bdbfb65e63 flags 0x800840 0x20000081 363292751445679 age 0> lport 58355 fport 40643 laddr 127.0.0.1 faddr 127.0.0.1
+[  661.106137]: tcp connected: [<IPv4-redacted>:58350<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84582 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 159 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xb5a3464aprocess_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shtcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58350<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84582 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.163 sec Conn_Time: 0.162 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 161.000 ms rttvar: 80.500 ms base rtt: 159 ms so_error: 0 svc/tc: 0 flow: 0xb5a3464atcp_connection_summary [<IPv4-redacted>:58350<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84582 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  661.113395]: process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashcom.apple.p2p.awdl0: isInfraRealtimePacketThresholdAllowed allowed:1 option:32 threshold:50 noRegistrations:1 cachedPeerCount:0 fastDiscoveryInactive:1 fastDiscoveryOnSince:586534
+[  661.137709]: com.apple.p2p.awdl0: currentInfraTrafficType:9277 checking if realtime upgrade required with inputPackets:0 outputPackets:0 packetThreshold:50
+[  661.174161]: _monitorPacket is null can't send to BPF
+[  661.197249]: _monitorPacket is null can't send to BPF
+[  661.199786]: tcp connected: [<IPv4-redacted>:58353<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84578 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 251 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xa28998f7tcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58353<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84578 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.255 sec Conn_Time: 0.255 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 255.000 ms rttvar: 127.500 ms base rtt: 251 ms so_error: 0 svc/tc: 0 flow: 0xa28998f7tcp_connection_summary [<IPv4-redacted>:58353<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84578 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  661.270551]: tcp connected: [<IPv4-redacted>:58352<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84579 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 314 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x8677be15tcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58352<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84579 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.326 sec Conn_Time: 0.326 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 326.000 ms rttvar: 163.000 ms base rtt: 314 ms so_error: 0 svc/tc: 0 flow: 0x8677be15tcp_connection_summary [<IPv4-redacted>:58352<-><IPv4-redacted>:441] interface: en0 (skipped: 485)
+so_gencnt: 84579 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  661.282735]: _monitorPacket is null can't send to BPF
+[  661.311492]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashcfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [859 DSH NEXT] <TCP out so 2c6af6bdbfb4eda3 flags 0x800840 0x20000081 363425650236160 age 0> lport 58359 fport 50123 laddr 127.0.0.1 faddr 127.0.0.1
+[  661.348316]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [301 CSMonitor] <TCP out so 2c6af6bdbfb52303 flags 0x800840 0x20000081 363433949229611 age 0> lport 58360 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  661.356487]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashcfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [573 CSAgent] <TCP out so 2c6af6bdc0f830b3 flags 0x800840 0x20000080 363446950422750 age 0> lport 58362 fport 58361 laddr 127.0.0.1 faddr 127.0.0.1
+[  661.372210]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [301 CSMonitor] <TCP out so 2c6af6bdbfb52303 flags 0x800840 0x20000081 363433949229611 age 0> lport 58360 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  661.394649]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [299 aTrustAgent] <TCP out so 2c6af6bdc0f83483 flags 0x800840 0x20000081 363481957853946 age 0> lport 58363 fport 54630 laddr 127.0.0.1 faddr 127.0.0.1
+[  661.403938]: _monitorPacket is null can't send to BPF
+[  661.427452]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashprocess_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash_monitorPacket is null can't send to BPF
+[  661.617839]: com.apple.p2p.en1: IO80211PeerManager::reportDataPathEvents APPLE80211_M_RSSI_CHANGED RSSI -44 noise 0 snr 0. Core0Rssi:0 Core1Rssi:0
+[  661.619896]: udp connect: [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 84647 so_state: 0x0100 process: Microsoft Edge H:1098 bytes in/out: 0/0 pkts in/out: 0/0 error: 65 so_error: 0 svc/tc: 0 flow: 0x0udp_connection_summary [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 84647 so_state: 0x0100 process: Microsoft Edge H:1098 Duration: 0.000 sec Conn_Time: 0.000 sec bytes in/out: 0/0 pkts in/out: 0/0 rxnospace pkts/bytes: 0/0 so_error: 0 svc/tc: 0 flow: 0x0 flowctl: 0us (0x) SK[4]: flow_entry_alloc               fe "0 proc kernel_task(0)curl nx_port 1 flow_uuid 8030BF2B-007A-4EEB-A018-95A738D5DF16 flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58366,dst=<IPv4-redacted>.443,proto=0x06 mask=0x0000003f,hash=0x25f9888a tp_proto=0x06"
+[  661.620850]: tcp connect outgoing: [<IPv4-redacted>:58366<-><IPv4-redacted>:443] interface: en0 (skipped: 485)
+so_gencnt: 84648 t_state: SYN_SENT process: curl:12695 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 215 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x8b9639f4cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [1098 Microsoft Edge Helper (Aperitif)] <TCP out so 2c6af6bdc11240b3 flags 0x800840 0x20000080 363567388319434 age 0> lport 58365 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  661.622228]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [12695 curl] <TCP out so 2c6af6bdc1133613 flags 0x800840 0x20000081 363562733550068 age 0> lport 58366 fport 443 laddr 200.200.15.52 faddr 140.82.112.5
+[  661.623398]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [573 CSAgent] <TCP out so 2c6af6bdc1123173 flags 0x800840 0x20000080 363580173934293 age 0> lport 58368 fport 58367 laddr 127.0.0.1 faddr 127.0.0.1
+[  661.638026]: IO80211PeerMonitor::checkForDPS()  Enter
+[  661.638043]: com.apple.p2p.en1: MonitorTimer en1/5000: packet counts: I0 Q0 O0
+[  661.638051]: LQM-WIFI: TX(00:00:00:00:00:00) AC<SU MS NB NRS NA CM EX TF FFP MRET FLE> BE<0 0 0 0 0 0 0 0 0 0 0> (4999ms)
+
+[  661.638056]: LQM-WIFI: TX(00:00:00:00:00:00) AC<SU MS NB NRS NA CM EX TF FFP MRET FLE> BK<0 0 0 0 0 0 0 0 0 0 0> (4999ms)
+
+[  661.638061]: LQM-WIFI: TX(00:00:00:00:00:00) AC<SU MS NB NRS NA CM EX TF FFP MRET FLE> VI<0 0 0 0 0 0 0 0 0 0 0> (4999ms)
+
+[  661.638065]: LQM-WIFI: TX(00:00:00:00:00:00) AC<SU MS NB NRS NA CM EX TF FFP MRET FLE> VO<0 0 0 0 0 0 0 0 0 0 0> (4999ms)
+
+[  661.638069]: com.apple.p2p.en1: postMessageOnInfraInterface:3463 posting msgId:169 on skywalk infraInterface 
+[  661.638090]: LQM-WiFi: BE : Count: 0 avgLatencyMs:0 maxLatencyMs:0 
+[  661.638093]: LQM-WiFi: BK : Count: 0 avgLatencyMs:0 maxLatencyMs:0 
+[  661.638096]: LQM-WiFi: VI : Count: 0 avgLatencyMs:0 maxLatencyMs:0 
+[  661.638097]: LQM-WiFi: VO : Count: 0 avgLatencyMs:0 maxLatencyMs:0 
+[  661.638101]: LQM-WIFI: L3 Control VO TX(00:00:00:00:00:00) Success=0 NoACK=0 Expired=0 OtherErr=0
+
+[  661.638105]: LQM-WIFI: TX(FF:FF:FF:FF:FF:FF) AC<SU MS NB NRS NA CM EX TF FFP MRET FLE> BE<0 0 0 0 0 0 0 0 0 0 0> (4999ms)
+[  661.638111]: LQM-WIFI: TX(FF:FF:FF:FF:FF:FF) AC<SU MS NB NRS NA CM EX TF FFP MRET FLE> BK<0 0 0 0 0 0 0 0 0 0 0> (4999ms)
+[  661.638116]: LQM-WIFI: TX(FF:FF:FF:FF:FF:FF) AC<SU MS NB NRS NA CM EX TF FFP MRET FLE> VI<0 0 0 0 0 0 0 0 0 0 0> (4999ms)
+[  661.638120]: LQM-WIFI: TX(FF:FF:FF:FF:FF:FF) AC<SU MS NB NRS NA CM EX TF FFP MRET FLE> VO<0 0 0 0 0 0 0 0 0 0 0> (4999ms)
+[  661.676854]: _monitorPacket is null can't send to BPF
+[  661.764422]: _monitorPacket is null can't send to BPF
+[  661.779633]: _monitorPacket is null can't send to BPF
+[  661.839499]: tcp connected: [<IPv4-redacted>:58366<-><IPv4-redacted>:443] interface: en0 (skipped: 485)
+so_gencnt: 84648 t_state: ESTABLISHED process: curl:12695 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 215 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x8b9639f4_monitorPacket is null can't send to BPF
+[  661.858096]: _monitorPacket is null can't send to BPF
+[  661.860716]: _monitorPacket is null can't send to BPF
+[  661.860773]: _monitorPacket is null can't send to BPF
+[  661.883850]: _monitorPacket is null can't send to BPF
+[  661.970503]: _monitorPacket is null can't send to BPF
+[  661.989019]: _monitorPacket is null can't send to BPF
+[  662.053758]: process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash_monitorPacket is null can't send to BPF
+[  662.103735]: _monitorPacket is null can't send to BPF
+[  662.116630]: process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashcom.apple.p2p.awdl0: isInfraRealtimePacketThresholdAllowed allowed:1 option:32 threshold:50 noRegistrations:1 cachedPeerCount:0 fastDiscoveryInactive:1 fastDiscoveryOnSince:587558
+[  662.162143]: com.apple.p2p.awdl0: currentInfraTrafficType:9277 checking if realtime upgrade required with inputPackets:0 outputPackets:0 packetThreshold:50
+[  662.180283]: SK[11]: flow_entry_alloc               fe "0 proc kernel_task(0)saio_xtunnel nx_port 1 flow_uuid A4809C42-4F0E-495D-8024-BDDC7FDF3811 flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58372,dst=<IPv4-redacted>.443,proto=0x06 mask=0x0000003f,hash=0x396c2b0f tp_proto=0x06"
+[  662.180474]: tcp connect outgoing: [<IPv4-redacted>:58372<-><IPv4-redacted>:443] interface: en0 (skipped: 485)
+so_gencnt: 84741 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 32 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xaf7722f3cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdbfb52303 flags 0x800840 0x20000080 363962767450867 age 0> lport 58372 fport 443 laddr 200.200.15.52 faddr 120.133.230.196
+[  662.181731]: SK[6]: flow_entry_alloc               fe "0 proc kernel_task(0)saio_xtunnel nx_port 1 flow_uuid B9373B7D-C77D-4D5B-B9A8-FF299F6E6C8C flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58373,dst=<IPv4-redacted>.443,proto=0x06 mask=0x0000003f,hash=0x1c78f727 tp_proto=0x06"
+[  662.181791]: tcp connect outgoing: [<IPv4-redacted>:58373<-><IPv4-redacted>:443] interface: en0 (skipped: 485)
+so_gencnt: 84744 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 36 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xb6c59e2ccfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdb9d5a233 flags 0x800840 0x20000080 363975774936620 age 0> lport 58373 fport 443 laddr 200.200.15.52 faddr 117.131.123.138
+[  662.182015]: SK[11]: flow_entry_alloc               fe "0 proc kernel_task(0)saio_xtunnel nx_port 1 flow_uuid BE7D902E-2A91-48CE-A847-0EBEA0F4A763 flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58374,dst=<IPv4-redacted>.443,proto=0x06 mask=0x0000003f,hash=0x09226b6c tp_proto=0x06"
+[  662.182054]: tcp connect outgoing: [<IPv4-redacted>:58374<-><IPv4-redacted>:443] interface: en0 (skipped: 485)
+so_gencnt: 84745 t_state: SYN_SENT process: saio_xtunnel:473 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 33 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x80498fc6cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [473 saio_xtunnel] <TCP out so 2c6af6bdc14553c3 flags 0x800840 0x20000080 363979155804102 age 0> lport 58374 fport 443 laddr 200.200.15.52 faddr 120.133.230.213
+[  662.197307]: _monitorPacket is null can't send to BPF
+[  662.215293]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shtcp connected: [<IPv4-redacted>:58372<-><IPv4-redacted>:443] interface: en0 (skipped: 485)
+so_gencnt: 84741 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 32 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xaf7722f3tcp connected: [<IPv4-redacted>:58374<-><IPv4-redacted>:443] interface: en0 (skipped: 485)
+so_gencnt: 84745 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 33 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x80498fc6tcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58372<-><IPv4-redacted>:443] interface: en0 (skipped: 485)
+so_gencnt: 84741 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.038 sec Conn_Time: 0.038 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 38.000 ms rttvar: 19.000 ms base rtt: 32 ms so_error: 0 svc/tc: 0 flow: 0xaf7722f3tcp_connection_summary [<IPv4-redacted>:58372<-><IPv4-redacted>:443] interface: en0 (skipped: 485)
+so_gencnt: 84741 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  662.218220]: tcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58374<-><IPv4-redacted>:443] interface: en0 (skipped: 485)
+so_gencnt: 84745 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.036 sec Conn_Time: 0.036 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 36.000 ms rttvar: 18.000 ms base rtt: 33 ms so_error: 0 svc/tc: 0 flow: 0x80498fc6tcp_connection_summary [<IPv4-redacted>:58374<-><IPv4-redacted>:443] interface: en0 (skipped: 485)
+so_gencnt: 84745 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  662.218593]: _monitorPacket is null can't send to BPF
+[  662.218668]: tcp connected: [<IPv4-redacted>:58373<-><IPv4-redacted>:443] interface: en0 (skipped: 485)
+so_gencnt: 84744 t_state: ESTABLISHED process: saio_xtunnel:473 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 36 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xb6c59e2ctcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58373<-><IPv4-redacted>:443] interface: en0 (skipped: 485)
+so_gencnt: 84744 t_state: FIN_WAIT_1 process: saio_xtunnel:473 Duration: 0.037 sec Conn_Time: 0.037 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 37.000 ms rttvar: 18.500 ms base rtt: 36 ms so_error: 0 svc/tc: 0 flow: 0xb6c59e2ctcp_connection_summary [<IPv4-redacted>:58373<-><IPv4-redacted>:443] interface: en0 (skipped: 485)
+so_gencnt: 84744 t_state: FIN_WAIT_1 process: saio_xtunnel:473 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  662.222600]: process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashtx_flush:1344: disk1 xid 3663062 tx stats: # 2600 owait 88 1056us finish 2611 bar2 2597 f 196 enter 57 fq 61 1734 1208us close 0us prep 364us flush 938us
+[  662.305460]: _monitorPacket is null can't send to BPF
+[  662.380333]: _monitorPacket is null can't send to BPF
+[  662.387376]: _monitorPacket is null can't send to BPF
+[  662.387401]: _monitorPacket is null can't send to BPF
+[  662.408176]: _monitorPacket is null can't send to BPF
+[  662.418881]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashtcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58366<-><IPv4-redacted>:443] interface: en0 (skipped: 485)
+so_gencnt: 84648 t_state: FIN_WAIT_1 process: curl:12695 Duration: 0.893 sec Conn_Time: 0.219 sec bytes in/out: 33385/621 pkts in/out: 8/7 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 219.468 ms rttvar: 35.750 ms base rtt: 215 ms so_error: 0 svc/tc: 0 flow: 0x8b9639f4tcp_connection_summary [<IPv4-redacted>:58366<-><IPv4-redacted>:443] interface: en0 (skipped: 485)
+so_gencnt: 84648 t_state: FIN_WAIT_1 process: curl:12695 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  662.535992]: com.apple.p2p.en1: IO80211PeerManager::reportDataPathEvents APPLE80211_M_RSSI_CHANGED RSSI -44 noise 0 snr 0. Core0Rssi:0 Core1Rssi:0
+[  662.597089]: _monitorPacket is null can't send to BPF
+[  662.612612]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [301 CSMonitor] <TCP out so 2c6af6bdbfb50ff3 flags 0x800840 0x20000081 364112710452190 age 0> lport 58375 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  662.630471]: com.apple.p2p.en1: IO80211PeerManager::reportDataPathEvents APPLE80211_M_RSSI_CHANGED RSSI -44 noise 0 snr 0. Core0Rssi:0 Core1Rssi:0
+[  662.634460]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [2369 node] <TCP out so 2c6af6bdc1122da3 flags 0x800840 0x20000081 364125388989033 age 0> lport 58377 fport 50122 laddr 127.0.0.1 faddr 127.0.0.1
+[  662.640533]: udp connect: [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 84782 so_state: 0x0100 process: Microsoft Edge H:1098 bytes in/out: 0/0 pkts in/out: 0/0 error: 65 so_error: 0 svc/tc: 0 flow: 0x0udp_connection_summary [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 84782 so_state: 0x0100 process: Microsoft Edge H:1098 Duration: 0.000 sec Conn_Time: 0.000 sec bytes in/out: 0/0 pkts in/out: 0/0 rxnospace pkts/bytes: 0/0 so_error: 0 svc/tc: 0 flow: 0x0 flowctl: 0us (0x) cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [1098 Microsoft Edge Helper (Aperitif)] <TCP out so 2c6af6bdc11120b3 flags 0x800840 0x20000080 364142437758684 age 0> lport 58379 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  662.651976]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [573 CSAgent] <TCP out so 2c6af6bdc0f85303 flags 0x800840 0x20000080 364156097422293 age 0> lport 58381 fport 58380 laddr 127.0.0.1 faddr 127.0.0.1
+[  662.653913]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [573 CSAgent] <TCP out so 2c6af6bdb9d60233 flags 0x800840 0x20000080 364176775748552 age 0> lport 58383 fport 58382 laddr 127.0.0.1 faddr 127.0.0.1
+[  662.654656]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [301 CSMonitor] <TCP out so 2c6af6bdbfb50ff3 flags 0x800840 0x20000081 364112710452190 age 0> lport 58375 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  662.698389]: vm: host_statistics64() count is larger than expected (actual:104 > HOST_VM_INFO64_COUNT:62). This is most likely a bug in Microsoft Edge [853] and is likely to result in memory corruption. The buffer count must be passed in units of integer_t's. HOST_VM_INFO64_COUNT may be used as shorthand.
+[  662.700663]: _monitorPacket is null can't send to BPF
+[  662.786040]: _monitorPacket is null can't send to BPF
+[  662.798731]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash_monitorPacket is null can't send to BPF
+[  662.823832]: process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash_monitorPacket is null can't send to BPF
+[  662.908965]: _monitorPacket is null can't send to BPF
+[  662.908998]: _monitorPacket is null can't send to BPF
+[  662.911245]: _monitorPacket is null can't send to BPF
+[  662.914718]: _monitorPacket is null can't send to BPF
+[  662.927782]: process_is_plugin_host: running binary "md5" in keys-off mode due to identity: com.apple.sha224process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash_monitorPacket is null can't send to BPF
+[  663.010854]: _monitorPacket is null can't send to BPF
+[  663.034100]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashACM: createCredentialSet: Credential set created (auto=YES), CS[124]/2, LRU=97, mem=41(0), SUID=501, pool=[2/256 1a:1n], usedByAge=[1w+:0 1w:0 1d:0 12h:0 1h:0 30m:1 10m:0 1m:1].
+[  663.091311]: ACM: deleteCredentialSet: Deleting credential set, CS[124].
+[  663.108889]: _monitorPacket is null can't send to BPF
+[  663.126214]: _monitorPacket is null can't send to BPF
+[  663.146288]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [474 saio_agent] <TCP out so 2c6af6bdc0f8b6d3 flags 0x800840 0x20000080 364451608921199 age 0> lport 58386 fport 56641 laddr 127.0.0.1 faddr 0.0.0.0
+[  663.186339]: com.apple.p2p.awdl0: isInfraRealtimePacketThresholdAllowed allowed:1 option:32 threshold:50 noRegistrations:1 cachedPeerCount:0 fastDiscoveryInactive:1 fastDiscoveryOnSince:588582
+[  663.186369]: com.apple.p2p.awdl0: currentInfraTrafficType:9277 checking if realtime upgrade required with inputPackets:0 outputPackets:0 packetThreshold:50
+[  663.186784]: [AppleUserHIDEventDriver.cpp:351][0x1000005b4] Set LED 0x2: 0 0x0
+[  663.202365]: IOConsoleUsers: time(0) 0->0, lin 1, llk 0, 
+[  663.202386]: IOConsoleUsers: gIOScreenLockState 1, hs 0, bs 0, now 0, sm 0x0
+[  663.203826]: Kext com.apple.driver.IOVersatile - can't resolve dependencies; OSBundleLibraries missing/invalid type.
+[  663.203839]: Can't load kext com.apple.driver.IOVersatile - failed to resolve library dependencies.
+[  663.203845]: Kext com.apple.driver.IOVersatile failed to load (0xdc00800e).
+[  663.203852]: Failed to load kext com.apple.driver.IOVersatile (error 0xdc00800e).
+[  663.203894]: Kext com.apple.driver.IOVersatile - can't resolve dependencies; OSBundleLibraries missing/invalid type.
+[  663.203901]: Can't load kext com.apple.driver.IOVersatile - failed to resolve library dependencies.
+[  663.203906]: Kext com.apple.driver.IOVersatile failed to load (0xdc00800e).
+[  663.203910]: Failed to load kext com.apple.driver.IOVersatile (error 0xdc00800e).
+[  663.203941]: Kext com.apple.driver.IOVersatile - can't resolve dependencies; OSBundleLibraries missing/invalid type.
+[  663.203947]: Can't load kext com.apple.driver.IOVersatile - failed to resolve library dependencies.
+[  663.203951]: Kext com.apple.driver.IOVersatile failed to load (0xdc00800e).
+[  663.203955]: Failed to load kext com.apple.driver.IOVersatile (error 0xdc00800e).
+[  663.204333]: Couldn't alloc class "IOVersatileHWA"
+[  663.204346]: Couldn't alloc class "IOVersatileNub"
+[  663.204351]: Couldn't alloc class "IOVersatileSoftBitstreamManager"
+[  663.211774]: _monitorPacket is null can't send to BPF
+[  663.240942]: _monitorPacket is null can't send to BPF
+[  663.329349]: _monitorPacket is null can't send to BPF
+[  663.351901]: com.apple.p2p.en1: IO80211PeerManager::reportDataPathEvents APPLE80211_M_RSSI_CHANGED RSSI -44 noise 0 snr 0. Core0Rssi:0 Core1Rssi:0
+[  663.409508]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash_monitorPacket is null can't send to BPF
+[  663.424507]: _monitorPacket is null can't send to BPF
+[  663.430017]: _monitorPacket is null can't send to BPF
+[  663.433612]: _monitorPacket is null can't send to BPF
+[  663.435631]: _monitorPacket is null can't send to BPF
+[  663.459193]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash_monitorPacket is null can't send to BPF
+[  663.633867]: PMRD: power event 14 args 0 0x0
+[  663.633884]: PMRD: wrangler RootDomainPower (ps 4, 0->1)
+[  663.633889]: PMRD: evaluatePolicy( 0, 0x0 )
+[  663.640218]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [299 aTrustAgent] <TCP out so 2c6af6bdb6148793 flags 0x800840 0x20000081 363283853270575 age 2> lport 58354 fport 40643 laddr 127.0.0.1 faddr 127.0.0.1
+[  663.640327]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [299 aTrustAgent] <TCP out so 2c6af6bdb6148793 flags 0x800840 0x20000081 363283853270575 age 2> lport 58354 fport 40643 laddr 127.0.0.1 faddr 127.0.0.1
+[  663.643551]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [873 aTrust] <TCP out so 2c6af6bdc1117913 flags 0x800840 0x20000081 364598566516772 age 0> lport 58388 fport 40643 laddr 127.0.0.1 faddr 127.0.0.1
+[  663.646344]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [299 aTrustAgent] <TCP out so 2c6af6bdbfb6dce3 flags 0x800840 0x20000081 364606725513474 age 0> lport 58389 fport 40643 laddr 127.0.0.1 faddr 127.0.0.1
+[  663.653284]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashudp connect: [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 84893 so_state: 0x0100 process: Microsoft Edge H:1098 bytes in/out: 0/0 pkts in/out: 0/0 error: 65 so_error: 0 svc/tc: 0 flow: 0x0udp_connection_summary [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 84893 so_state: 0x0100 process: Microsoft Edge H:1098 Duration: 0.000 sec Conn_Time: 0.000 sec bytes in/out: 0/0 pkts in/out: 0/0 rxnospace pkts/bytes: 0/0 so_error: 0 svc/tc: 0 flow: 0x0 flowctl: 0us (0x) cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [1098 Microsoft Edge Helper (Aperitif)] <TCP out so 2c6af6bdb9f91603 flags 0x800840 0x20000080 364620037525422 age 0> lport 58390 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  663.674275]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [573 CSAgent] <TCP out so 2c6af6bdc1123543 flags 0x800840 0x20000080 364632795509113 age 0> lport 58392 fport 58391 laddr 127.0.0.1 faddr 127.0.0.1
+[  663.700973]: ES_AUTH_RESULT_DENY: event 7
+
+[  663.703599]: ES_AUTH_RESULT_DENY: event 7
+
+[  663.725009]: _monitorPacket is null can't send to BPF
+[  663.807651]: _monitorPacket is null can't send to BPF
+[  663.831903]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [301 CSMonitor] <TCP out so 2c6af6bdc1113b63 flags 0x800840 0x20000081 364662912883581 age 0> lport 58394 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  663.852825]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [573 CSAgent] <TCP out so 2c6af6bdc0f83ff3 flags 0x800840 0x20000080 364675643325390 age 0> lport 58396 fport 58395 laddr 127.0.0.1 faddr 127.0.0.1
+[  663.854633]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [301 CSMonitor] <TCP out so 2c6af6bdc1113b63 flags 0x800840 0x20000081 364662912883581 age 0> lport 58394 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  663.921892]: _monitorPacket is null can't send to BPF
+[  663.928249]: _monitorPacket is null can't send to BPF
+[  663.947487]: _monitorPacket is null can't send to BPF
+[  663.959694]: _monitorPacket is null can't send to BPF
+[  664.034892]: _monitorPacket is null can't send to BPF
+[  664.132904]: _monitorPacket is null can't send to BPF
+[  664.150369]: _monitorPacket is null can't send to BPF
+[  664.174126]: com.apple.p2p.en1: IO80211PeerManager::reportDataPathEvents APPLE80211_M_RSSI_CHANGED RSSI -44 noise 0 snr 0. Core0Rssi:0 Core1Rssi:0
+[  664.211490]: com.apple.p2p.awdl0: isInfraRealtimePacketThresholdAllowed allowed:1 option:32 threshold:50 noRegistrations:1 cachedPeerCount:0 fastDiscoveryInactive:1 fastDiscoveryOnSince:589608
+[  664.211592]: com.apple.p2p.awdl0: currentInfraTrafficType:9277 checking if realtime upgrade required with inputPackets:0 outputPackets:0 packetThreshold:50
+[  664.221107]: SK[10]: flow_entry_alloc               fe "0 proc kernel_task(0)SfService nx_port 1 flow_uuid C779339C-E943-4158-95A7-4F0225EFC44B flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58399,dst=<IPv4-redacted>.80,proto=0x06 mask=0x0000003f,hash=0x37341632 tp_proto=0x06"
+[  664.221174]: tcp connect outgoing: [<IPv4-redacted>:58399<-><IPv4-redacted>:80] interface: en0 (skipped: 485)
+so_gencnt: 84964 t_state: SYN_SENT process: SfService:300 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 0 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xb1a99d4acfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [300 SfService] <TCP out so 2c6af6bdb9d4b3c3 flags 0x800840 0x20000080 364920582020426 age 0> lport 58399 fport 80 laddr 200.200.15.52 faddr 114.114.114.114
+[  664.235508]: _monitorPacket is null can't send to BPF
+[  664.263908]: _monitorPacket is null can't send to BPF
+[  664.337854]: _monitorPacket is null can't send to BPF
+[  664.407043]: ES_AUTH_RESULT_DENY: event 7
+
+[  664.408764]: ES_AUTH_RESULT_DENY: event 7
+
+[  664.439053]: _monitorPacket is null can't send to BPF
+[  664.499005]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [2200 DSH NEXT] <TCP out so 2c6af6bdb61496d3 flags 0x800840 0x20000081 365053199714422 age 0> lport 58402 fport 18787 laddr 127.0.0.1 faddr 127.0.0.1
+[  664.631491]: com.apple.p2p.en1: IO80211PeerManager::reportDataPathEvents APPLE80211_M_RSSI_CHANGED RSSI -44 noise 0 snr 0. Core0Rssi:0 Core1Rssi:0
+[  664.647770]: _monitorPacket is null can't send to BPF
+[  664.669242]: udp connect: [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 85000 so_state: 0x0100 process: DSH NEXT Helper:1681 bytes in/out: 0/0 pkts in/out: 0/0 error: 65 so_error: 0 svc/tc: 0 flow: 0x0udp_connection_summary [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 85000 so_state: 0x0100 process: DSH NEXT Helper:1681 Duration: 0.000 sec Conn_Time: 0.000 sec bytes in/out: 0/0 pkts in/out: 0/0 rxnospace pkts/bytes: 0/0 so_error: 0 svc/tc: 0 flow: 0x0 flowctl: 0us (0x) cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [1681 DSH NEXT Helper] <TCP out so 2c6af6bdbfb50ff3 flags 0x800840 0x20000080 365079605582658 age 0> lport 58405 fport 18787 laddr 127.0.0.1 faddr 127.0.0.1
+[  664.688138]: udp connect: [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 85003 so_state: 0x0100 process: Microsoft Edge H:1098 bytes in/out: 0/0 pkts in/out: 0/0 error: 65 so_error: 0 svc/tc: 0 flow: 0x0udp_connection_summary [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 85003 so_state: 0x0100 process: Microsoft Edge H:1098 Duration: 0.000 sec Conn_Time: 0.000 sec bytes in/out: 0/0 pkts in/out: 0/0 rxnospace pkts/bytes: 0/0 so_error: 0 svc/tc: 0 flow: 0x0 flowctl: 0us (0x) cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [1098 Microsoft Edge Helper (Aperitif)] <TCP out so 2c6af6bdb9d620b3 flags 0x800840 0x20000080 365091661368710 age 0> lport 58406 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  664.690995]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [573 CSAgent] <TCP out so 2c6af6bdc1112853 flags 0x800840 0x20000080 365104869706222 age 0> lport 58408 fport 58407 laddr 127.0.0.1 faddr 127.0.0.1
+[  664.699749]: vm: host_statistics64() count is larger than expected (actual:104 > HOST_VM_INFO64_COUNT:62). This is most likely a bug in Microsoft Edge [853] and is likely to result in memory corruption. The buffer count must be passed in units of integer_t's. HOST_VM_INFO64_COUNT may be used as shorthand.
+[  664.748698]: _monitorPacket is null can't send to BPF
+[  664.831389]: _monitorPacket is null can't send to BPF
+[  664.881996]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash_monitorPacket is null can't send to BPF
+[  664.984639]: process_is_plugin_host: running binary "md5" in keys-off mode due to identity: com.apple.sha224com.apple.p2p.en1: IO80211PeerManager::reportDataPathEvents APPLE80211_M_RSSI_CHANGED RSSI -44 noise 0 snr 0. Core0Rssi:0 Core1Rssi:0
+[  665.015576]: process_is_plugin_host: running binary "md5" in keys-off mode due to identity: com.apple.sha224_monitorPacket is null can't send to BPF
+[  665.089936]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [299 aTrustAgent] <TCP out so 2c6af6bdb9d4ce73 flags 0x800840 0x20000081 365357888558521 age 0> lport 58410 fport 40643 laddr 127.0.0.1 faddr 127.0.0.1
+[  665.090193]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [873 aTrust] <TCP out so 2c6af6bdc0f8b6d3 flags 0x800840 0x20000081 365362697341020 age 0> lport 58411 fport 40643 laddr 127.0.0.1 faddr 127.0.0.1
+[  665.098486]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashcfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [301 CSMonitor] <TCP out so 2c6af6bdb9f74173 flags 0x800840 0x20000081 365375598800848 age 0> lport 58412 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  665.124028]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [573 CSAgent] <TCP out so 2c6af6bdbfb52aa3 flags 0x800840 0x20000080 365396822831282 age 0> lport 58414 fport 58413 laddr 127.0.0.1 faddr 127.0.0.1
+[  665.125381]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [301 CSMonitor] <TCP out so 2c6af6bdb9f74173 flags 0x800840 0x20000081 365375598800848 age 0> lport 58412 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  665.172264]: _monitorPacket is null can't send to BPF
+[  665.225121]: tcp_connection_summary (tcp_close:1820)[<IPv4-redacted>:58399<-><IPv4-redacted>:80] interface: en0 (skipped: 485)
+so_gencnt: 84964 t_state: SYN_SENT process: SfService:300 Duration: 1.004 sec Conn_Time: 0.000 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 0.000 ms rttvar: 250.000 ms base rtt: 0 ms so_error: 0 svc/tc: 0 flow: 0xb1a99d4atcp_connection_summary [<IPv4-redacted>:58399<-><IPv4-redacted>:80] interface: en0 (skipped: 485)
+so_gencnt: 84964 t_state: SYN_SENT process: SfService:300 flowctl: 0us (0x) SYN in/out: 0/2 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  665.235730]: com.apple.p2p.awdl0: isInfraRealtimePacketThresholdAllowed allowed:1 option:32 threshold:50 noRegistrations:1 cachedPeerCount:0 fastDiscoveryInactive:1 fastDiscoveryOnSince:590632
+[  665.235786]: com.apple.p2p.awdl0: currentInfraTrafficType:9277 checking if realtime upgrade required with inputPackets:0 outputPackets:0 packetThreshold:50
+[  665.262982]: _monitorPacket is null can't send to BPF
+[  665.284997]: _monitorPacket is null can't send to BPF
+[  665.365724]: _monitorPacket is null can't send to BPF
+[  665.397796]: _monitorPacket is null can't send to BPF
+[  665.465777]: _monitorPacket is null can't send to BPF
+[  665.544506]: _monitorPacket is null can't send to BPF
+[  665.569996]: _monitorPacket is null can't send to BPF
+[  665.706545]: udp connect: [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 85110 so_state: 0x0100 process: Microsoft Edge H:1098 bytes in/out: 0/0 pkts in/out: 0/0 error: 65 so_error: 0 svc/tc: 0 flow: 0x0udp_connection_summary [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 85110 so_state: 0x0100 process: Microsoft Edge H:1098 Duration: 0.000 sec Conn_Time: 0.000 sec bytes in/out: 0/0 pkts in/out: 0/0 rxnospace pkts/bytes: 0/0 so_error: 0 svc/tc: 0 flow: 0x0 flowctl: 0us (0x) cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [1098 Microsoft Edge Helper (Aperitif)] <TCP out so 2c6af6bdc0f85aa3 flags 0x800840 0x20000080 365552126842817 age 0> lport 58418 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  665.708988]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [573 CSAgent] <TCP out so 2c6af6bdc112fce3 flags 0x800840 0x20000080 365564966266798 age 0> lport 58420 fport 58419 laddr 127.0.0.1 faddr 127.0.0.1
+[  665.772697]: _monitorPacket is null can't send to BPF
+[  665.816597]: com.apple.p2p.en1: IO80211PeerManager::reportDataPathEvents APPLE80211_M_RSSI_CHANGED RSSI -44 noise 0 snr 0. Core0Rssi:0 Core1Rssi:0
+[  665.875061]: _monitorPacket is null can't send to BPF
+[  665.966263]: _monitorPacket is null can't send to BPF
+[  665.978077]: _monitorPacket is null can't send to BPF
+[  666.032017]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashtcp_connection_summary (tcp_usrclosed:3250)[<IPv4-redacted>:58336<-><IPv4-redacted>:443] interface: en0 (skipped: 485)
+so_gencnt: 84431 t_state: FIN_WAIT_1 process: DSH NEXT:2200 Duration: 6.387 sec Conn_Time: 0.017 sec bytes in/out: 24071/232876 pkts in/out: 50/164 pkt rxmit: 0 ooo pkts: 1 dup bytes in: 7 ACKs delayed: 24 delayed ACKs sent: 0
+rtt: 16.218 ms rttvar: 0.187 ms base rtt: 14 ms so_error: 0 svc/tc: 0 flow: 0xba634485tcp_connection_summary [<IPv4-redacted>:58336<-><IPv4-redacted>:443] interface: en0 (skipped: 485)
+so_gencnt: 84431 t_state: FIN_WAIT_1 process: DSH NEXT:2200 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  666.057247]: _monitorPacket is null can't send to BPF
+[  666.070643]: _monitorPacket is null can't send to BPF
+[  666.070895]: _monitorPacket is null can't send to BPF
+[  666.071074]: _monitorPacket is null can't send to BPF
+[  666.090245]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [299 aTrustAgent] <TCP out so 2c6af6bdc11180b3 flags 0x800840 0x20000081 365813249245384 age 0> lport 58422 fport 40643 laddr 127.0.0.1 faddr 127.0.0.1
+[  666.092368]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [873 aTrust] <TCP out so 2c6af6bdbfb6dce3 flags 0x800840 0x20000081 365822136743830 age 0> lport 58423 fport 40643 laddr 127.0.0.1 faddr 127.0.0.1
+[  666.093099]: _monitorPacket is null can't send to BPF
+[  666.191076]: _monitorPacket is null can't send to BPF
+[  666.205242]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashcom.apple.p2p.awdl0: isInfraRealtimePacketThresholdAllowed allowed:1 option:32 threshold:50 noRegistrations:1 cachedPeerCount:0 fastDiscoveryInactive:1 fastDiscoveryOnSince:591656
+[  666.260100]: com.apple.p2p.awdl0: currentInfraTrafficType:9277 checking if realtime upgrade required with inputPackets:0 outputPackets:0 packetThreshold:50
+[  666.283818]: _monitorPacket is null can't send to BPF
+[  666.306325]: _monitorPacket is null can't send to BPF
+[  666.375434]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [301 CSMonitor] <TCP out so 2c6af6bdb9d4f543 flags 0x800840 0x20000081 365856825195917 age 0> lport 58426 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  666.387287]: _monitorPacket is null can't send to BPF
+[  666.392820]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [573 CSAgent] <TCP out so 2c6af6bdc1132e73 flags 0x800840 0x20000080 365869729529822 age 0> lport 58428 fport 58427 laddr 127.0.0.1 faddr 127.0.0.1
+[  666.394059]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shcfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [301 CSMonitor] <TCP out so 2c6af6bdb9d4f543 flags 0x800840 0x20000081 365856825195917 age 0> lport 58426 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  666.401970]: process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash_monitorPacket is null can't send to BPF
+[  666.488007]: _monitorPacket is null can't send to BPF
+[  666.572941]: _monitorPacket is null can't send to BPF
+[  666.584793]: _monitorPacket is null can't send to BPF
+[  666.589986]: _monitorPacket is null can't send to BPF
+[  666.592320]: _monitorPacket is null can't send to BPF
+[  666.593325]: _monitorPacket is null can't send to BPF
+[  666.629675]: com.apple.p2p.en1: IO80211PeerManager::reportDataPathEvents APPLE80211_M_RSSI_CHANGED RSSI -43 noise 0 snr 0. Core0Rssi:0 Core1Rssi:0
+[  666.632916]: com.apple.p2p.en1: IO80211PeerManager::reportDataPathEvents APPLE80211_M_RSSI_CHANGED RSSI -43 noise 0 snr 0. Core0Rssi:0 Core1Rssi:0
+[  666.638400]: IO80211PeerMonitor::checkForDPS()  Enter
+[  666.638415]: com.apple.p2p.en1: MonitorTimer en1/5000: packet counts: I0 Q0 O0
+[  666.638423]: LQM-WIFI: TX(00:00:00:00:00:00) AC<SU MS NB NRS NA CM EX TF FFP MRET FLE> BE<0 0 0 0 0 0 0 0 0 0 0> (5001ms)
+
+[  666.638428]: LQM-WIFI: TX(00:00:00:00:00:00) AC<SU MS NB NRS NA CM EX TF FFP MRET FLE> BK<0 0 0 0 0 0 0 0 0 0 0> (5001ms)
+
+[  666.638432]: LQM-WIFI: TX(00:00:00:00:00:00) AC<SU MS NB NRS NA CM EX TF FFP MRET FLE> VI<0 0 0 0 0 0 0 0 0 0 0> (5001ms)
+
+[  666.638436]: LQM-WIFI: TX(00:00:00:00:00:00) AC<SU MS NB NRS NA CM EX TF FFP MRET FLE> VO<0 0 0 0 0 0 0 0 0 0 0> (5001ms)
+
+[  666.638440]: com.apple.p2p.en1: postMessageOnInfraInterface:3463 posting msgId:169 on skywalk infraInterface 
+[  666.638452]: LQM-WiFi: BE : Count: 0 avgLatencyMs:0 maxLatencyMs:0 
+[  666.638454]: LQM-WiFi: BK : Count: 0 avgLatencyMs:0 maxLatencyMs:0 
+[  666.638456]: LQM-WiFi: VI : Count: 0 avgLatencyMs:0 maxLatencyMs:0 
+[  666.638458]: LQM-WiFi: VO : Count: 0 avgLatencyMs:0 maxLatencyMs:0 
+[  666.638462]: LQM-WIFI: L3 Control VO TX(00:00:00:00:00:00) Success=0 NoACK=0 Expired=0 OtherErr=0
+
+[  666.638465]: LQM-WIFI: TX(FF:FF:FF:FF:FF:FF) AC<SU MS NB NRS NA CM EX TF FFP MRET FLE> BE<0 0 0 0 0 0 0 0 0 0 0> (5001ms)
+[  666.638471]: LQM-WIFI: TX(FF:FF:FF:FF:FF:FF) AC<SU MS NB NRS NA CM EX TF FFP MRET FLE> BK<0 0 0 0 0 0 0 0 0 0 0> (5001ms)
+[  666.638476]: LQM-WIFI: TX(FF:FF:FF:FF:FF:FF) AC<SU MS NB NRS NA CM EX TF FFP MRET FLE> VI<0 0 0 0 0 0 0 0 0 0 0> (5001ms)
+[  666.638480]: LQM-WIFI: TX(FF:FF:FF:FF:FF:FF) AC<SU MS NB NRS NA CM EX TF FFP MRET FLE> VO<0 0 0 0 0 0 0 0 0 0 0> (5001ms)
+[  666.695393]: tx_flush:1344: disk1 xid 3663082 tx stats: # 2620 owait 88 1056us finish 2631 bar2 2617 f 198 enter 372 fq 48 54 437us close 0us prep 476us flush 1115us
+[  666.699930]: vm: host_statistics64() count is larger than expected (actual:104 > HOST_VM_INFO64_COUNT:62). This is most likely a bug in Microsoft Edge [853] and is likely to result in memory corruption. The buffer count must be passed in units of integer_t's. HOST_VM_INFO64_COUNT may be used as shorthand.
+[  666.705554]: _monitorPacket is null can't send to BPF
+[  666.723803]: udp connect: [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 85218 so_state: 0x0100 process: Microsoft Edge H:1098 bytes in/out: 0/0 pkts in/out: 0/0 error: 65 so_error: 0 svc/tc: 0 flow: 0x0udp_connection_summary [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 85218 so_state: 0x0100 process: Microsoft Edge H:1098 Duration: 0.000 sec Conn_Time: 0.000 sec bytes in/out: 0/0 pkts in/out: 0/0 rxnospace pkts/bytes: 0/0 so_error: 0 svc/tc: 0 flow: 0x0 flowctl: 0us (0x) cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [1098 Microsoft Edge Helper (Aperitif)] <TCP out so 2c6af6bdb9d633c3 flags 0x800840 0x20000080 366015128762449 age 0> lport 58430 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  666.730937]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [573 CSAgent] <TCP out so 2c6af6bdc0f80e63 flags 0x800840 0x20000080 366028569853116 age 0> lport 58432 fport 58431 laddr 127.0.0.1 faddr 127.0.0.1
+[  666.875160]: _monitorPacket is null can't send to BPF
+[  666.898078]: _monitorPacket is null can't send to BPF
+[  666.988504]: _monitorPacket is null can't send to BPF
+[  667.090343]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [299 aTrustAgent] <TCP out so 2c6af6bdc11169d3 flags 0x800840 0x20000081 366260108033838 age 0> lport 58434 fport 40643 laddr 127.0.0.1 faddr 127.0.0.1
+[  667.091910]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [873 aTrust] <TCP out so 2c6af6bdc132a543 flags 0x800840 0x20000081 366268464959689 age 0> lport 58435 fport 40643 laddr 127.0.0.1 faddr 127.0.0.1
+[  667.104065]: _monitorPacket is null can't send to BPF
+[  667.109942]: _monitorPacket is null can't send to BPF
+[  667.116747]: _monitorPacket is null can't send to BPF
+[  667.116812]: _monitorPacket is null can't send to BPF
+[  667.117143]: _monitorPacket is null can't send to BPF
+[  667.213713]: _monitorPacket is null can't send to BPF
+[  667.285149]: com.apple.p2p.awdl0: isInfraRealtimePacketThresholdAllowed allowed:1 option:32 threshold:50 noRegistrations:1 cachedPeerCount:0 fastDiscoveryInactive:1 fastDiscoveryOnSince:592681
+[  667.285176]: com.apple.p2p.awdl0: currentInfraTrafficType:9277 checking if realtime upgrade required with inputPackets:0 outputPackets:0 packetThreshold:50
+[  667.308024]: _monitorPacket is null can't send to BPF
+[  667.328102]: _monitorPacket is null can't send to BPF
+[  667.411628]: _monitorPacket is null can't send to BPF
+[  667.441821]: _monitorPacket is null can't send to BPF
+[  667.449690]: com.apple.p2p.en1: IO80211PeerManager::reportDataPathEvents APPLE80211_M_RSSI_CHANGED RSSI -43 noise 0 snr 0. Core0Rssi:0 Core1Rssi:0
+[  667.513746]: _monitorPacket is null can't send to BPF
+[  667.514604]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash_monitorPacket is null can't send to BPF
+[  667.620520]: _monitorPacket is null can't send to BPF
+[  667.638490]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [301 CSMonitor] <TCP out so 2c6af6bdb9f74173 flags 0x800840 0x20000081 366410901839982 age 0> lport 58439 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  667.640324]: _monitorPacket is null can't send to BPF
+[  667.640705]: _monitorPacket is null can't send to BPF
+[  667.654794]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [573 CSAgent] <TCP out so 2c6af6bdb9d5fa93 flags 0x800840 0x20000080 366427713226741 age 0> lport 58442 fport 58441 laddr 127.0.0.1 faddr 127.0.0.1
+[  667.655810]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [301 CSMonitor] <TCP out so 2c6af6bdb9f74173 flags 0x800840 0x20000081 366410901839982 age 0> lport 58439 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  667.697113]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash_monitorPacket is null can't send to BPF
+[  667.741659]: udp connect: [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 85321 so_state: 0x0100 process: Microsoft Edge H:1098 bytes in/out: 0/0 pkts in/out: 0/0 error: 65 so_error: 0 svc/tc: 0 flow: 0x0udp_connection_summary [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 85321 so_state: 0x0100 process: Microsoft Edge H:1098 Duration: 0.000 sec Conn_Time: 0.000 sec bytes in/out: 0/0 pkts in/out: 0/0 rxnospace pkts/bytes: 0/0 so_error: 0 svc/tc: 0 flow: 0x0 flowctl: 0us (0x) cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [1098 Microsoft Edge Helper (Aperitif)] <TCP out so 2c6af6bdc1115613 flags 0x800840 0x20000080 366457991798542 age 0> lport 58443 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  667.749475]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [573 CSAgent] <TCP out so 2c6af6bdb9d5cc23 flags 0x800840 0x20000080 366470440346414 age 0> lport 58445 fport 58444 laddr 127.0.0.1 faddr 127.0.0.1
+[  667.836895]: _monitorPacket is null can't send to BPF
+[  667.953580]: _monitorPacket is null can't send to BPF
+[  668.008223]: _monitorPacket is null can't send to BPF
+[  668.139953]: _monitorPacket is null can't send to BPF
+[  668.144153]: _monitorPacket is null can't send to BPF
+[  668.157965]: _monitorPacket is null can't send to BPF
+[  668.163659]: _monitorPacket is null can't send to BPF
+[  668.236938]: _monitorPacket is null can't send to BPF
+[  668.310141]: com.apple.p2p.awdl0: isInfraRealtimePacketThresholdAllowed allowed:1 option:32 threshold:50 noRegistrations:1 cachedPeerCount:0 fastDiscoveryInactive:1 fastDiscoveryOnSince:593706
+[  668.310236]: com.apple.p2p.awdl0: currentInfraTrafficType:9277 checking if realtime upgrade required with inputPackets:0 outputPackets:0 packetThreshold:50
+[  668.333872]: _monitorPacket is null can't send to BPF
+[  668.352765]: _monitorPacket is null can't send to BPF
+[  668.376822]: com.apple.p2p.en1: IO80211PeerManager::reportDataPathEvents APPLE80211_M_RSSI_CHANGED RSSI -42 noise 0 snr 0. Core0Rssi:0 Core1Rssi:0
+[  668.433822]: _monitorPacket is null can't send to BPF
+[  668.465159]: _monitorPacket is null can't send to BPF
+[  668.536971]: _monitorPacket is null can't send to BPF
+[  668.633895]: com.apple.p2p.en1: IO80211PeerManager::reportDataPathEvents APPLE80211_M_RSSI_CHANGED RSSI -42 noise 0 snr 0. Core0Rssi:0 Core1Rssi:0
+[  668.638231]: _monitorPacket is null can't send to BPF
+[  668.696519]: IOHIDInterface:0x10000044d Creating temporary buffer for report data
+
+[  668.696750]: AppleUserHIDEventDriver:0x1000005b4 HIDRMDeviceState: Unknown
+
+[  668.700016]: vm: host_statistics64() count is larger than expected (actual:104 > HOST_VM_INFO64_COUNT:62). This is most likely a bug in Microsoft Edge [853] and is likely to result in memory corruption. The buffer count must be passed in units of integer_t's. HOST_VM_INFO64_COUNT may be used as shorthand.
+[  668.743383]: _monitorPacket is null can't send to BPF
+[  668.763974]: udp connect: [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 85445 so_state: 0x0100 process: Microsoft Edge H:1098 bytes in/out: 0/0 pkts in/out: 0/0 error: 65 so_error: 0 svc/tc: 0 flow: 0x0udp_connection_summary [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 85445 so_state: 0x0100 process: Microsoft Edge H:1098 Duration: 0.000 sec Conn_Time: 0.000 sec bytes in/out: 0/0 pkts in/out: 0/0 rxnospace pkts/bytes: 0/0 so_error: 0 svc/tc: 0 flow: 0x0 flowctl: 0us (0x) cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [1098 Microsoft Edge Helper (Aperitif)] <TCP out so 2c6af6bdc1447173 flags 0x800840 0x20000080 366990793914146 age 0> lport 58450 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  668.767217]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [573 CSAgent] <TCP out so 2c6af6bdc1448c23 flags 0x800840 0x20000080 367002959959577 age 0> lport 58452 fport 58451 laddr 127.0.0.1 faddr 127.0.0.1
+[  668.777144]: IOHIDInterface:0x10000044d Creating temporary buffer for report data
+
+[  668.813025]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash_monitorPacket is null can't send to BPF
+[  668.901634]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [301 CSMonitor] <TCP out so 2c6af6bdbf9e7303 flags 0x800840 0x20000081 367024550576132 age 0> lport 58454 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  668.914374]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [573 CSAgent] <TCP out so 2c6af6bdbfb5d793 flags 0x800840 0x20000080 367037427403855 age 0> lport 58456 fport 58455 laddr 127.0.0.1 faddr 127.0.0.1
+[  668.915854]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [301 CSMonitor] <TCP out so 2c6af6bdbf9e7303 flags 0x800840 0x20000081 367024550576132 age 0> lport 58454 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  668.980520]: IOHIDInterface:0x10000044d Creating temporary buffer for report data
+
+[  668.980696]: AppleUserHIDEventDriver:0x1000005b4 HIDRMDeviceState: Unknown
+
+[  668.985550]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashIOHIDInterface:0x10000044d Creating temporary buffer for report data
+
+[  669.032484]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashIOHIDInterface:0x10000044d Creating temporary buffer for report data
+
+[  669.190233]: AppleUserHIDEventDriver:0x1000005b4 HIDRMDeviceState: Unknown
+
+[  669.194525]: com.apple.p2p.en1: IO80211PeerManager::reportDataPathEvents APPLE80211_M_RSSI_CHANGED RSSI -43 noise 0 snr 0. Core0Rssi:0 Core1Rssi:0
+[  669.203177]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashSK[0]: flow_entry_alloc               fe "0 proc kernel_task(0)SfService nx_port 1 flow_uuid D666C174-C053-450E-B1AD-0DCF1545092B flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.58458,dst=<IPv4-redacted>.80,proto=0x06 mask=0x0000003f,hash=0xb1cb024b tp_proto=0x06"
+[  669.222086]: tcp connect outgoing: [<IPv4-redacted>:58458<-><IPv4-redacted>:80] interface: en0 (skipped: 485)
+so_gencnt: 85550 t_state: SYN_SENT process: SfService:300 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 0 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xafd994a8cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [300 SfService] <TCP out so 2c6af6bdbfb51b63 flags 0x800840 0x20000080 367437402444968 age 0> lport 58458 fport 80 laddr 200.200.15.52 faddr 114.114.114.114
+[  669.253428]: IOHIDInterface:0x10000044d Creating temporary buffer for report data
+
+[  669.334316]: com.apple.p2p.awdl0: isInfraRealtimePacketThresholdAllowed allowed:1 option:32 threshold:50 noRegistrations:1 cachedPeerCount:0 fastDiscoveryInactive:1 fastDiscoveryOnSince:594730
+[  669.334343]: com.apple.p2p.awdl0: currentInfraTrafficType:9277 checking if realtime upgrade required with inputPackets:0 outputPackets:0 packetThreshold:50
+[  669.428799]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [297 saio_service] <TCP out so 2c6af6bdb9d5a9d3 flags 0x800840 0x20000080 367463061910841 age 0> lport 58460 fport 42632 laddr 127.0.0.1 faddr 0.0.0.0
+[  669.433716]: IOHIDInterface:0x10000044d Creating temporary buffer for report data
+
+[  669.433896]: AppleUserHIDEventDriver:0x1000005b4 HIDRMDeviceState: Unknown
+
+[  669.458766]: _monitorPacket is null can't send to BPF
+[  669.463257]: Sandbox apply: BackgroundShortcutRunner[13006] <bytes>Sandbox: BackgroundShortcutRunner(13006) deny(1) file-read-data /private/var/folders/pk/p4jj651n7731mrgxvfqs53rc0000gn/C/com.apple.WorkflowKit.BackgroundShortcutRunner.ShortcutsSandboxCacheIOHIDInterface:0x10000044d Creating temporary buffer for report data
+
+[  669.510058]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [2200 DSH NEXT] <TCP out so 2c6af6bdb61530b3 flags 0x800840 0x20000081 367578547648278 age 0> lport 58461 fport 18787 laddr 127.0.0.1 faddr 127.0.0.1
+[  669.559936]: _monitorPacket is null can't send to BPF
+[  669.623065]: IOHIDInterface:0x10000044d Creating temporary buffer for report data
+
+[  669.623275]: AppleUserHIDEventDriver:0x1000005b4 HIDRMDeviceState: Unknown
+
+[  669.664080]: _monitorPacket is null can't send to BPF
+[  669.672367]: IOHIDInterface:0x10000044d Creating temporary buffer for report data
+
+[  669.748265]: _monitorPacket is null can't send to BPF
+[  669.778751]: udp connect: [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 85588 so_state: 0x0100 process: Microsoft Edge H:1098 bytes in/out: 0/0 pkts in/out: 0/0 error: 65 so_error: 0 svc/tc: 0 flow: 0x0udp_connection_summary [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 85588 so_state: 0x0100 process: Microsoft Edge H:1098 Duration: 0.000 sec Conn_Time: 0.000 sec bytes in/out: 0/0 pkts in/out: 0/0 rxnospace pkts/bytes: 0/0 so_error: 0 svc/tc: 0 flow: 0x0 flowctl: 0us (0x) cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [1098 Microsoft Edge Helper (Aperitif)] <TCP out so 2c6af6bdb6144a93 flags 0x800840 0x20000080 367605149639657 age 0> lport 58463 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  669.783067]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [573 CSAgent] <TCP out so 2c6af6bdc1115e63 flags 0x800840 0x20000080 367618016912089 age 0> lport 58465 fport 58464 laddr 127.0.0.1 faddr 127.0.0.1
+[  669.794323]: IOHIDInterface:0x10000044d Creating temporary buffer for report data
+
+[  669.794878]: AppleUserHIDEventDriver:0x1000005b4 HIDRMDeviceState: Unknown
+
+[  669.863707]: IOHIDInterface:0x10000044d Creating temporary buffer for report data
+
+[  669.871812]: _monitorPacket is null can't send to BPF
+[  669.983874]: _monitorPacket is null can't send to BPF
+[  670.007477]: com.apple.p2p.en1: IO80211PeerManager::reportDataPathEvents APPLE80211_M_RSSI_CHANGED RSSI -42 noise 0 snr 0. Core0Rssi:0 Core1Rssi:0
+[  670.068399]: AppleUserHIDEventDriver:0x1000005b4 HIDRMDeviceState: Unknown
+
+[  670.080517]: IOConsoleUsers: time(0) 0->0, lin 1, llk 0, 
+[  670.080531]: IOConsoleUsers: gIOScreenLockState 1, hs 0, bs 0, now 0, sm 0x0
+[  670.081349]: Kext com.apple.driver.IOVersatile - can't resolve dependencies; OSBundleLibraries missing/invalid type.
+[  670.081357]: Can't load kext com.apple.driver.IOVersatile - failed to resolve library dependencies.
+[  670.081360]: Kext com.apple.driver.IOVersatile failed to load (0xdc00800e).
+[  670.081362]: Failed to load kext com.apple.driver.IOVersatile (error 0xdc00800e).
+[  670.081380]: Kext com.apple.driver.IOVersatile - can't resolve dependencies; OSBundleLibraries missing/invalid type.
+[  670.081383]: Can't load kext com.apple.driver.IOVersatile - failed to resolve library dependencies.
+[  670.081385]: Kext com.apple.driver.IOVersatile failed to load (0xdc00800e).
+[  670.081387]: Failed to load kext com.apple.driver.IOVersatile (error 0xdc00800e).
+[  670.081402]: Kext com.apple.driver.IOVersatile - can't resolve dependencies; OSBundleLibraries missing/invalid type.
+[  670.081405]: Can't load kext com.apple.driver.IOVersatile - failed to resolve library dependencies.
+[  670.081415]: Kext com.apple.driver.IOVersatile failed to load (0xdc00800e).
+[  670.081417]: Failed to load kext com.apple.driver.IOVersatile (error 0xdc00800e).
+[  670.081858]: Couldn't alloc class "IOVersatileHWA"
+[  670.081875]: Couldn't alloc class "IOVersatileNub"
+[  670.081880]: Couldn't alloc class "IOVersatileSoftBitstreamManager"
+[  670.096233]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "authorizationhost" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashprocess_is_plugin_host: running binary "md5" in keys-off mode due to identity: com.apple.sha224cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [301 CSMonitor] <TCP out so 2c6af6bdc132a173 flags 0x800840 0x20000081 367836524153750 age 0> lport 58467 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  670.155858]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [573 CSAgent] <TCP out so 2c6af6bdbfb6b243 flags 0x800840 0x20000080 367853528179052 age 0> lport 58470 fport 58469 laddr 127.0.0.1 faddr 127.0.0.1
+[  670.157080]: cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [301 CSMonitor] <TCP out so 2c6af6bdc132a173 flags 0x800840 0x20000081 367836524153750 age 0> lport 58467 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  670.159223]: process_is_plugin_host: running binary "md5" in keys-off mode due to identity: com.apple.sha224_monitorPacket is null can't send to BPF
+[  670.192514]: ES_AUTH_RESULT_DENY: event 7
+
+[  670.194395]: ES_AUTH_RESULT_DENY: event 7
+
+[  670.225436]: tcp_connection_summary (tcp_close:1820)[<IPv4-redacted>:58458<-><IPv4-redacted>:80] interface: en0 (skipped: 485)
+so_gencnt: 85550 t_state: SYN_SENT process: SfService:300 Duration: 1.004 sec Conn_Time: 0.000 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 0.000 ms rttvar: 250.000 ms base rtt: 0 ms so_error: 0 svc/tc: 0 flow: 0xafd994a8tcp_connection_summary [<IPv4-redacted>:58458<-><IPv4-redacted>:80] interface: en0 (skipped: 485)
+so_gencnt: 85550 t_state: SYN_SENT process: SfService:300 flowctl: 0us (0x) SYN in/out: 0/2 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+[  670.259796]: _monitorPacket is null can't send to BPF
+[  670.261893]: _monitorPacket is null can't send to BPF
+[  670.319785]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shprocess_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashcom.apple.p2p.awdl0: isInfraRealtimePacketThresholdAllowed allowed:1 option:32 threshold:50 noRegistrations:1 cachedPeerCount:0 fastDiscoveryInactive:1 fastDiscoveryOnSince:595755
+[  670.359401]: com.apple.p2p.awdl0: currentInfraTrafficType:9277 checking if realtime upgrade required with inputPackets:0 outputPackets:0 packetThreshold:50
+[  670.482512]: _monitorPacket is null can't send to BPF
+[  670.538150]: "AppleKeyStore":pid:145,msgid:0,msgno:0:3112: bag->state:0, class_a_not_available:0, all_users_state_locked:0, all_users_system_locked:0
+[  670.538163]: "AppleKeyStore":pid:145,msgid:0,msgno:0:3129: state_change: 0, availability_change: 0
+[  670.538216]: "AppleKeyStore":pid:145,msgid:0,msgno:0:2598: vol-uuid: BA9D81E0-96AD-4A35-87E5-C6E2766418EB, portable: 1, res: 0x0
+[  670.538223]: "AppleKeyStore":pid:145,msgid:0,msgno:0:4332: user b4ac48c4c50d4e7186987f76ebe4a3c3 unlock successful (0)
+[  670.585484]: _monitorPacket is null can't send to BPF
+[  670.634548]: com.apple.p2p.en1: IO80211PeerManager::reportDataPathEvents APPLE80211_M_RSSI_CHANGED RSSI -44 noise 0 snr 0. Core0Rssi:0 Core1Rssi:0
+[  670.687266]: _monitorPacket is null can't send to BPF
+[  670.700491]: vm: host_statistics64() count is larger than expected (actual:104 > HOST_VM_INFO64_COUNT:62). This is most likely a bug in Microsoft Edge [853] and is likely to result in memory corruption. The buffer count must be passed in units of integer_t's. HOST_VM_INFO64_COUNT may be used as shorthand.
+[  670.751291]: [AppleUserHIDEventDriver.cpp:351][0x1000005b4] Set LED 0x2: 0 0x0
+[  670.768233]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.sh_monitorPacket is null can't send to BPF
+[  670.783182]: process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash_monitorPacket is null can't send to BPF
+[  670.786110]: _monitorPacket is null can't send to BPF
+[  670.796690]: udp connect: [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 85687 so_state: 0x0100 process: Microsoft Edge H:1098 bytes in/out: 0/0 pkts in/out: 0/0 error: 65 so_error: 0 svc/tc: 0 flow: 0x0udp_connection_summary [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 395)
+so_gencnt: 85687 so_state: 0x0100 process: Microsoft Edge H:1098 Duration: 0.000 sec Conn_Time: 0.000 sec bytes in/out: 0/0 pkts in/out: 0/0 rxnospace pkts/bytes: 0/0 so_error: 0 svc/tc: 0 flow: 0x0 flowctl: 0us (0x) cfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [1098 Microsoft Edge Helper (Aperitif)] <TCP out so 2c6af6bdb9d47a93 flags 0x800840 0x20000080 368029414830313 age 0> lport 58475 fport 31113 laddr 127.0.0.1 faddr 127.0.0.1
+[  670.798921]: Sandbox: ContextStoreAgent(863) allow file-read-data /Applications/DSH NEXT.appcfil_inp_log:6259 <CFIL: flow_divert option is NOT set: VERDICT - PASS>: [573 CSAgent] <TCP out so 2c6af6bdb9f72e63 flags 0x800840 0x20000080 368043177568233 age 0> lport 58477 fport 58476 laddr 127.0.0.1 faddr 127.0.0.1
+[  670.804822]: Sandbox: ContextStoreAgent(863) allow file-read-data /Applications/DSH NEXT.app/ContentsSandbox: ContextStoreAgent(863) allow file-read-data /Applications/DSH NEXT.app/Contents/Info.plistSandbox: ContextStoreAgent(863) allow file-read-data /Applications/DSH NEXT.ap

@@ -1,0 +1,4 @@
+debug.s0ix.pci: ecam=0x0 functions=0 sleeps=0
+sleep:
+live:
+

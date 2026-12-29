@@ -1,0 +1,2 @@
+=== 06 Lid action === 
+电源方案 GUID: fb5220ff-7e1a-47aa-9a42-50ffbf45c673  (HP Optimized (Modern Standby))

@@ -1,0 +1,3 @@
+=== 10 Windows version === 
+
+Microsoft Windows [°æ±¾ 10.0.26300.9974]
