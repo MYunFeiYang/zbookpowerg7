@@ -153,3 +153,15 @@ macOS 的根端口一直是 D0，所以 SPA/SPE 清不掉。
 - `tbtSleep()` 只写 `tbtNhi[]`（`s0ixIsTbtNhi(did)` 的雷电 NHI）的 VSEC `kVsCap22/kVsCap19`，不写 `8086:06c0` 根端口的 PMCSR。`pmeSleep`/`sata*`/`dsmEntry` 的对象也不是 00:1b.0。
 - 全树 PMCSR 写入点逐条核对：`S0ixLpss.cpp:91/103`（lpssSleep）、`S0ixStandby.cpp:1862/1888/1898/1915/1942/1950`（sol/lan 等）、`S0ixStandby.cpp:1148`（d3Enter）——这些都在 `rpD3Sleep()` **之前**；`S0ixStandby.cpp:2145/2161` 是我们的写/还原。没有其它写 00:1b.0 PMCSR 的路径。
 - 因此「写进去之后被自家代码改回去」可排除。剩下要等硬件读数验证的只有两件：D3hot 是否保持到 halt（`pmWakeBefore`）与 L1.2 使能是否被 D3hot 清掉（`ctl1After`）。
+
+## 11. 第二次 `-s0ixrpd3` 睡眠（带诊断，2026-12-29 12:51:00 → 12:57:24，384 s）——假设 H 对 SPE 被证伪
+
+- pmset：12:51:00 Software Sleep（pid 219）→ 12:57:24 唤醒（Deep Idle，PWRB/User，WakeTime 2.534 s）。`Sleep count = 1`、`Last sleep type = 7`、`Last wake source = PWRBTN, GPE 0x24`。
+- `Root port D3hot last sleep = "00:1b.0 8086:06c0: before sleep 0x0000, after 0x0003, at wake before restore 0x0003, after restore 0x0000, 1/1 behind in D3hot, ctl1 after 0x40582805; 00:1c.0 8086:06b8: before sleep 0x0000, after 0xffff, at wake before restore 0xffff, after restore 0x0000, 2/6 behind in D3hot, ctl1 after 0x00000000, not applied"`。
+  - `00:1b.0`：写 D3hot 后 `0x0003`，**唤醒写回 D0 之前再读仍是 `0x0003`** ⇒ 整个 halt 期间根端口都在 D3hot；写回后 `0x0000`，无 `header restored`。
+  - `00:1b.0` 的 L1SS `ctl1` 写 D3hot 后为 `0x40582805`，与睡前 `0x40582801` 相比只多出 bit 2，**bit 0（PCI-PM L1.2 Enable）仍为 1** ⇒ 进 D3hot 没有把 L1.2 使能清掉。
+  - `00:1c.0`（SPA）：2/6 下游在 D3hot，未写（`0xffff` 占位，`not applied` 正确）。
+- 但 `Last SLP_S0 blockers at halt = (SPA, GBE, SPE, CSE, CNVI)`、`Last gating status at halt = 6cff97060000701c` 与之前几次逐项相同；PC3 100 / PC10 0。
+- gating word 的采样时机已核对：`gatingAtHalt` 在 `callPlatformFunction("IOPlatformQuiesceAction")` 里读（`S0ixStandby.cpp:2241-2245`），晚于 `IOPlatformSleepAction` 的 `onSleep()`/`rpD3Sleep()`，读到的是写 D3hot 之后的状态。
+- **结论**：根端口 00:1b.0 在整个 halt 期间处于 D3hot、L1.2 使能位仍 armed，SPE 门控位依然没有置位（gating word 不变）⇒ 「根端口留在 D0 是 SPE 不退出的原因」不成立；SPE 的门控条件在这两点之外（或 SPE 的门控不只看根端口状态）。`-s0ixrpd3` 对 SPA 的 `00:1c.0` 从未生效（2/6 下游在 D3hot，被跳过）。
+- 构建 md5 `7dc3760f4b9516cce6f0f1e96123b516`（UUID `268D75AB-F310-37CE-8D7A-5B2D15CD9961`）。
