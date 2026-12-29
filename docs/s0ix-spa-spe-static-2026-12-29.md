@@ -1,0 +1,109 @@
+# SPA / SPE 静态功课（2026-12-29，只读，未改配置、未发起睡眠）
+
+维护者 2026-12-28 20:46（issue #22）说：HDA 厘清后，PC3 100% 更可能是 **SPA/SPE 根端口组**——
+`00:1c.0`（Thunderbolt 根端口）CLKREQ off、无 L1 substates，以及 CSE 仍 on。
+本文只做静态核对：把 SPA/SPE 这两个 PMC 门控位与 12-28 的 at-sleep 快照、上游源码、Linux PCI 核心对起来。
+
+## 1. 组映射（上游脚本，Linux pmc_core 的同一张表）
+
+`macos/s0ix-suggest.sh:99-103`：
+
+| 组 | 根端口 | 本机实际 |
+|---|---|---|
+| SPA | 00:1c.0–3（RP01–04） | 只有 **00:1c.0**（→ 03:00.0 Thunderbolt 桥） |
+| SPE | 00:1b.0–3（RP17–20） | 只有 **00:1b.0**（→ 01:00.0 NVMe 15b7:501a） |
+
+脚本对这两组的判据原文（`s0ix-suggest.sh:283`）：
+> a PCIe root-port group with a link that isn't in L1.2 or a device that isn't in D3
+
+## 2. 12-28 18:43 那次睡眠（带 `-s0ixpcidump`）的 at-sleep 快照
+
+**SPA — 00:1c.0（根端口）**
+
+```
+00:1c.0 8086:06b8 (root port) D0, ASPM L1, CLKREQ off, LTR on
+```
+
+- 没有 `L1SS cap` 字段 ⇒ 该根端口**没有 L1 PM Substates 能力**，链路永远进不了 L1.2。
+- 下游：03:00.0（TB 桥 8086:15e7）、04:00.0 / 04:01.0 / 04:02.0（桥）、05:00.0（TB xHCI 15e9）、07:00.0（NHI 15e8）。
+  清醒快照里全部 D0、都有驱动；07:00.0 自 0.12.0 起被 `-s0ixd3` 跳过（Thunderbolt 控制器）。
+- 所以按「link 不在 L1.2 / device 不在 D3」的判据，SPA 亮着是"预期"的——维护者点名的就是它。
+
+**SPE — 00:1b.0（根端口）**
+
+```
+00:1b.0 8086:06c0 (root port) D0, ASPM L1, CLKREQ off, LTR on,
+         L1SS cap 0x00b0281f ctl1 0x40582805 [ASPM L1.2 on, PCI-PM L1.2 on]
+         ctl2 0x000000b0 [T_POWER_ON 44 us]
+```
+
+- 端点 01:00.0 NVMe 在**睡眠动作时已是 D3hot**：`PCI-PM L1.2 last sleep = "1 link(s) set to PCI-PM L1.2 for the halt (CLKREQ# enabled on 1 by -s0ixclkpm), 0 already on, 0 skipped (endpoint not in D3hot)"`
+  （`l12Apply()` 只对 PMCSR 状态=3 的端点下手，`S0ixPci.cpp:845`）。
+- 12-29 09:03 醒来后的同一属性（无 `-s0ixpcidump`，配置只删了这一项）仍然是 `1 link(s) set … 0 skipped`，blockers 仍是 `(SPA, GBE, SPE, CSE, CNVI)`。
+
+⇒ **对 SPE，上游判据的两条看似都满足了（端点 D3hot + L1.2 armed/enabled），SPE 照样亮。**
+所以「L1.2 或设备 D3」不是充分条件，还缺一条。
+
+## 3. 本次新发现：macOS 留根端口在 D0，Linux 会把根端口放进 D3hot
+
+- Linux `pci_pm_suspend_noirq()`（v7.3.9 `drivers/pci/pci-driver.c` ~937-953）：
+
+```c
+	if (!pci_dev->state_saved) {
+		pci_save_state(pci_dev);
+		/* If the device is a bridge with a child in D0 below it,
+		 * it needs to stay in D0, so check skip_bus_pm ... */
+		if (!pci_dev->skip_bus_pm && pci_power_manageable(pci_dev))
+			pci_prepare_to_sleep(pci_dev);
+	}
+```
+
+  bridge 也在内：只要下游没有留在 D0 的设备（否则 `skip_bus_pm`），**根端口同样被 `pci_prepare_to_sleep` 写进 D3hot**。
+  Linux 在本机 s2idle（`module_blacklist=iwlwifi`）能到 SLP_S0 89%，说明 SPA/SPE 被它清掉了。
+- macOS 的 at-sleep 快照：`00:1b.0 … D0`、`00:1c.0 … D0` —— 根端口没动。
+- S0ixStandby 的 `-s0ixd3` **明确跳过 bridge**（`S0ixStandby.cpp:1228`）：
+
+```c
+		if (base == 0x06 || base == 0x03 || base == 0x05)   // bridges, display, memory: never
+			continue;
+```
+
+  本机 `D3 devices` 只有 `00:04.0 8086:1903`、`00:12.0 8086:06f9` 两个 driverless endpoint。上游 boot-arg 全表也没有任何「根端口/桥进 D3hot」的开关。
+- 旁证（CNP400 vol2 §14.1.17 `D0I3_MAX_POW_LAT_PG_CONFIG`，I2C 的 D0i3 门控，通用模式）：
+  `D3-Hot Enable (I3_ENABLE): If 1, then function will power gate when idle and the POWERSTATE bits in the function = 11 (D3).`
+  ——PCH IP 的门控以**功能自身 POWERSTATE=D3** 为前提。该 datasheet 没有直接写 PCIe 组的门控条件（已检索 vol2 全文）。
+
+**假设 H**：Cannon Point 的 PCIe 控制器组（SPA…SPF）要门控，需要**根端口功能本身进 D3hot**；
+链路 L1.2、或下游设备在 D3hot，都不够。Linux 的 PCI 核心在 suspend 时顺手把根端口写进 D3hot，所以 Linux 清得掉；
+macOS 的根端口一直是 D0，所以 SPA/SPE 清不掉。
+
+## 4. 两个组各意味着什么
+
+### SPE（00:1b.0 → NVMe）：可能是最小的一步
+
+- 下游只有 01:00.0 NVMe，睡眠动作时已经在 D3hot。按 H，只差把 **00:1b.0 的 PMCSR 写 D3hot**（唤醒先恢复 D0）。
+- 顺序与 Linux 一致（PCI 规则：下游在 D0 时桥必须 D0；这里下游已 D3hot，合法）。
+- 风险/未知：IOPCIFamily 对 root port 的 D3 处理与唤醒恢复在 macOS 上没有先例；kext 要保存/恢复 PMCSR，且唤醒恢复必须早于 NVMe 驱动 resume。
+
+### SPA（00:1c.0 → Thunderbolt 链）：大得多
+
+- 根端口无 L1SS 能力，链路不可能 L1.2。
+- 下游 03:00.0 / 04:00.0 / 04:01.0 / 04:02.0（桥）、05:00.0（TB xHCI）、07:00.0（NHI）都在 D0。
+  要把 00:1c.0 写进 D3hot，按 PCI 规则得先让这一整条链都进 D3hot（或 D3cold）。
+- NHI 07:00.0 的裸 D3hot 在 840 G8 上曾冻结唤醒（`-s0ixd3` 的注释，上游因此排除 Thunderbolt 控制器）；上游 0.12.0 的 `-s0ixtbtpm`/`-s0ixtcssrtd3` 也只覆盖 Ice Lake 及以后的集成 TB。
+- 本机的 `TBTSleep`（SGOV 断 TB 轨）当前 `armed=0`，12-29 的睡眠没有断轨；`lastSleep` 字符串来自此前 armed 的验证，不是这次睡眠。
+  即便断轨，按 H 根端口仍 D0，SPA 不会清。
+
+## 5. 下一步（需要你点头才做）
+
+1. **先问维护者**：有没有人在 CML/CNP 上试过把根端口写 D3hot？他要不要这个数据？
+2. 若要试，先做 SPE 单点：加一个默认关的 boot-arg，在睡眠动作 `l12Apply()` 之后对 00:1b.0 写 PMCSR D3hot，唤醒动作恢复 D0；
+   睡一次看 `Last SLP_S0 blockers at halt` 里 SPE 是否消失（以及 PC3 是否松动）。不成功则回滚。
+3. SPA 暂不动——要先把整条 TB 链的 D3hot 想清楚（NHI 是已知雷）。
+
+## 6. 其它已确认事实（12-29 09:03 醒后 ioreg）
+
+- `Last SLP_S0 blockers at halt = (SPA, GBE, SPE, CSE, CNVI)`；`Last gating status at halt = 6cff97060000701c`
+- `Last halt C-state percent`: PC3=100、PC10=0；`Sleep count=1`、`Last sleep type=7`
+- `D3 devices`: 00:04.0、00:12.0；`HDA PCI PM`: PGCTL 0x1b→0、CGCTL 0→0x00fb09ff（HDA 这次不在 blockers 里）
+- 当前 boot-args 已删 `-s0ixpcidump`（26 项，config 与 NVRAM 同步；重启后生效）
