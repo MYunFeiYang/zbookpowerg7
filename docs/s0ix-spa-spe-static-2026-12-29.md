@@ -165,3 +165,18 @@ macOS 的根端口一直是 D0，所以 SPA/SPE 清不掉。
 - gating word 的采样时机已核对：`gatingAtHalt` 在 `callPlatformFunction("IOPlatformQuiesceAction")` 里读（`S0ixStandby.cpp:2241-2245`），晚于 `IOPlatformSleepAction` 的 `onSleep()`/`rpD3Sleep()`，读到的是写 D3hot 之后的状态。
 - **结论**：根端口 00:1b.0 在整个 halt 期间处于 D3hot、L1.2 使能位仍 armed，SPE 门控位依然没有置位（gating word 不变）⇒ 「根端口留在 D0 是 SPE 不退出的原因」不成立；SPE 的门控条件在这两点之外（或 SPE 的门控不只看根端口状态）。`-s0ixrpd3` 对 SPA 的 `00:1c.0` 从未生效（2/6 下游在 D3hot，被跳过）。
 - 构建 md5 `7dc3760f4b9516cce6f0f1e96123b516`（UUID `268D75AB-F310-37CE-8D7A-5B2D15CD9961`）。
+
+## 12. 缺口核查：gating word 不是 PPFEAR0/1，且 CSME 未进 D0i3 的硬证据（2026-12-29 13:10）
+
+- **纠正此前的寄存器映射**：`S0ixPlatforms.cpu-a5` 的 `"Gating offset from SLP_S0 counter" = 1108 (0x454)`，counterAddr 为 `0xfe00193c`（`SLP_S0_RES` 0x193C，boot 日志），故 gating word 实际读自 **`0x193C + 0x454 = 0x1E90`**（`IOTRP3_1`/`IOTRP3_2`… 区域），**不是** PPFEAR0/1（0x1D90/0x1D94）。因此不能直接把 `Last gating status at halt = 6cff97060000701c` 当 PPFEAR 位图解读；IOReport 的 64 位 IP 名表是上游按 Linux `intel_pmc_core` 的 `pch_ip_power_gating_status` 位序配的，与 datasheet 的 AGT/PPFEAR 位序并非同一寄存器。
+- **可直接读到的硬事实**（`Last gating status at halt = 6cff97060000701c`，按 IOReport 位序展开）：
+  - `bit4 SPA`、`bit7 GBE`、`bit21 SPE`、`bit27 CSE`、`bit51 CNVI` = 0（未门控）——与 `Last SLP_S0 blockers at halt = (SPA, GBE, SPE, CSE, CNVI)` 逐项吻合；
+  - 另有一批 `CSME_*`（bit24,28–39,46）、`SBR*`（40–45,55–56）、`PSF*`（47–50,61–63）也为 0，但在 `isInfrastructureIP()` 里被过滤（前缀 `PMC/OPI/SBR/PSF/CSME/NPK_AON/RES_`）；
+  - `bit19 NPK_VNN`、`bit22 Fuse` 在 `Non-blocking IPs` 中过滤。
+  - 结论：真正未门控的 5 个功能域之外，CSME 全组（CSE + CSME_FSC/KVM/PMT/CLINK/PTIO/USBR/SUSRAM/SMT1/SMT4/SMS2/SMS1/RTC/PSF/PECI）均未门控；`PPFEAR` 层面无从直接读，但 gating word 已给出同向结论。
+- **对照 CNP400 vol2 datasheet 5.3.123/5.3.124**：`PPFEAR0[31:24]=0xF9 且 PPFEAR1[7:0]=0xFF` 时 Intel ME 才算 power gated；这是 CSME 固件与 HECI/D0i3 握手的结果，不是 PCIe 根端口 D3hot 能改变的。已实现并验证的 `-s0ixrpd3`、`-s0ixd3`、`-s0ixhdapm`/`s0ixhdapg=0`、`-s0ixlanpm`/`-s0ixlans0ix`、`-s0ixl12`/`-s0ixclkpm`、`-s0ixlpssd3`、`-s0ixwifipm` 已把各自可控的外设推到 D3hot/L1.2，仍未触发 CSME 门控。
+- **Intel 官方《Linux S0ix Troubleshooting》（01.org 归档）对照**：
+  - `SPA`/`SPE` 未门控时，官方建议逐个禁用/排查其下的 PCIe 根端口；本机 `00:1b.0` 已实测整晚 D3hot + L1.2 armed，SPE 仍不门控，`00:1c.0` 下有已知会冻结唤醒的雷电 NHI（`07:00.0`），不能盲写 D3hot；
+  - `GBE` 官方注明「On is expected when reading from OS」——`LAN PCI power state` 已证实 `00:1f.6` 在睡眠动作与 halt 全程 D3，GBE 位可能是读取伪影；
+  - `CSME_GATED` 若 No，官方要求更新 CSME 固件并报 bug；`SLP_S0_DBG`/`MPHY_CORE_GATED` 只在 PC10 时可采，本机 PC3 100% 无法读取。
+- **自做项结论**：静态与受控实验能做的已做完（26 项 boot-args、`-s0ixrpd3` 两次睡眠 + 诊断位、datasheet 位级核对、上游对照）。剩余 `SPA/GBE/SPE/CSE/CNVI` 中 3 个（CSE/CNVI/PC3 下的 MPHY）属于 CSME/固件侧，2 个（SPA/SPE）有已验证的硬件约束；没有低风险、可自行完成且能清零 halt blockers 的开关。不要再加 boot-arg 或改 kext。
