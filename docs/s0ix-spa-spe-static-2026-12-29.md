@@ -107,3 +107,16 @@ macOS 的根端口一直是 D0，所以 SPA/SPE 清不掉。
 - `Last halt C-state percent`: PC3=100、PC10=0；`Sleep count=1`、`Last sleep type=7`
 - `D3 devices`: 00:04.0、00:12.0；`HDA PCI PM`: PGCTL 0x1b→0、CGCTL 0→0x00fb09ff（HDA 这次不在 blockers 里）
 - 当前 boot-args 已删 `-s0ixpcidump`（26 项，config 与 NVRAM 同步；重启后生效）
+
+## 7. 实验实现（2026-12-29，已构建、已暂存，未重启）
+
+按上面的假设 H 做了一个默认关的 boot-arg：`-s0ixrpd3`（`S0ixStandby` 上游 0.12.0 源码 + 本地补丁）。
+
+- 源码：`~/automation-workspace/s0ixstandby`（`S0ixStandby/S0ixStandby.cpp` 的 `setupRootPortD3()` / `rpD3Sleep()` / `rpD3Wake()`；`S0ixStandby.hpp` 的 `RpDev` 结构）。
+- 发现（`setupRootPortD3()`，定时器里执行一次，不在睡眠动作里分配）：bus 0、`8086`、class `0604`、设备号 `0x1b..0x1e` 的 PCH 根端口，且次级/下级总线上有功能；把次级总线号范围内的 `IOPCIDevice` 在清醒时收集成列表（最多 4 个根端口 × 8 个下游）。
+- 睡眠（`rpD3Sleep()`，在 `l12Apply()` 之后、`pciSleep()` 之前）：只对「列表里每个下游功能的 PMCSR 状态 = D3hot」且「根端口当前在 D0」的根端口，保存 16 个 dword 的配置头，然后把 PMCSR 写为 D3hot（清 PME_Status，保留其它位）。本机只有 `00:1b.0`（SPE → `01:00.0` NVMe）满足；`00:1c.0`（SPA → Thunderbolt 链）因为下游 `03:00.0` 等还在 D0 而被跳过。
+- 唤醒（`rpD3Wake()`，`ltrIgnoreWake()` 之后、`l12Restore()` 之前）：写回 D0，等 10 ms，比对可写配置（command、BAR、总线号、内存/IO 窗口、bridge control 等；跳过只读/状态位），有差异则还原；记录 `pmWake`。
+- 可观测属性（ioreg）：`Root port D3hot`（启动 60 s 内：选中了哪个根端口、PMCSR、下游清单）、`Root port D3hot last sleep`（`D0(0x....) before sleep, D3(0x....) after, D0(0x....) at wake, n/m behind in D3hot[, header restored][, not applied]`）、日志 `root port 00:1b.0 D3hot for the halt: PMCSR ...`。
+- 构建：`make SDK=/Users/thinkway/automation-workspace/s0ixsleep/MacKernelSDK` → `build/Release/S0ixStandby.kext`，md5 `2e0d4535714e83c73b373462da15eda0`；`nm -u` 与原版相比无新增未定义符号；`Info.plist` 版本仍 0.12.0（v0.12.0-dirty）。
+- 暂存：仓库 `EFI/OC/Kexts/S0ixStandby.kext` 与 `/Volumes/ESP/EFI/OC/Kexts/S0ixStandby.kext`（原版备份 `*.bak-20261229-1145`）；两个 `config.plist` 的 boot-args 末尾追加 `-s0ixrpd3`（现 27 项，md5 `4f7308a8888812d7a08645c2b12ad2ef`，备份 `config.plist.bak-20261229-1145`）；NVRAM `boot-args` 同步追加（管理员）。
+- **尚未重启、尚未睡眠**。下次重启后：ioreg 应出现 `Root port D3hot = "00:1b.0 8086:06c0: on (-s0ixrpd3), PMCSR 0x...., 1 function(s) behind: 01:00.0 PM"`；睡一次后看 `Root port D3hot last sleep` 与 `Last SLP_S0 blockers at halt` 中 SPE 是否消失、PC3 是否松动。若异常，回滚：恢复 `*.bak-20261229-1145` 的 kext 与 config、NVRAM 删 `-s0ixrpd3`。
