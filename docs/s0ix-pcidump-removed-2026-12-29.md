@@ -41,3 +41,10 @@ gating word 按字节小端解位（bit i ↔ `IP names[i]`）：
 
 - 已回复 issue #22：<https://github.com/labrouss/S0ixStandby/issues/22#issuecomment-8171915750>（2026-12-29 10:36:47 北京时间）。
 - 2026-12-29 13:37 以 append-only 形式补充在同一条评论末尾（含 4 项新硬证据：PPFEAR0/1 逐位解码、`-s0ixrpd3` 证伪根端口假设、MEI 客户端为空、CSME 固件 14.1.80.2616 已最新），**未新增评论**；issue 仍为 open、29 条评论。
+
+## 13:52 自动 Idle Sleep 补样（2026-12-29 14:02 唤醒，判定了维护者的二选一）
+
+- `13:52:50 → 14:02:34`（584 s），触发 `Idle Sleep`、Deep Idle、PWRB/Lid Open 唤醒，无 panic；这是去掉 `-s0ixpcidump` 后的首次自动 Idle Sleep。
+- `Last SLP_S0 blockers at halt = (SPA, GBE, HDA_PGD0, HDA_PGD3, SPE, CSE, CNVI)`，`Last gating status at halt = 6ced97060000701c`（较 `12:51` 的 `6cff97060000701c` 恰清掉 PPFEAR0 bit9/bit12 = `HDA_PGD0`/`HDA_PGD3`）。
+- **结论**：无 `-s0ixpcidump` 时 HDA_PGD0/PGD3 仍会间歇回来 ⇒ 维护者 12-28 评论里的「配置空间读取干扰」不是唯一原因，属于他给出的第二种可能「门控时序依赖」（PGCTL 写入时机），可回 issue #22 告知以决定是否把 PGCTL 写提前到 D3 之前。
+- 另：本次 `-s0ixrpd3` 首次在 `00:1c.0`（RP01 雷电根端口）生效：`before 0x0000 → after 0x0003 → at wake 0x0003 → after restore 0x0000`，`6/6 behind in D3hot`、`header restored`；SPA 依然未门控、包级仍 PC3 100 / PC10 0，进一步证伪「根端口留 D0 阻断 SPA/SPE」。
