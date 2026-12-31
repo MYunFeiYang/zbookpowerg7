@@ -1,0 +1,378 @@
+=== Phase A full readonly archive (2027-01-01 05:59:14 +0800) ===
+--- pmset -g ---
+System-wide power settings:
+ SleepDisabled		0
+Currently in use:
+ standbydelaylow      60
+ standby              0
+ womp                 0
+ halfdim              1
+ hibernatefile        /var/vm/sleepimage
+ proximitywake        0
+ powernap             0
+ networkoversleep     0
+ disksleep            1
+ standbydelayhigh     10800
+ sleep                1
+ hibernatemode        0
+ ttyskeepawake        0
+ displaysleep         10
+ tcpkeepalive         0
+ highstandbythreshold 50
+ lowpowermode         0
+ lidwake              1
+--- pmset -g log | tail -120 ---
+2027-01-01 05:41:13 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 2946D8DF-B92D-4E2E-B27B-9694406FCE88" 00:00:00  id:0x0xc000084f1 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:14 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 7A0DB863-37EB-4A5B-A93A-3B488BEE39CC" 00:00:00  id:0x0xc000084f2 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:14 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask CCBA6B4E-6552-40C8-A36B-07772D2B0833" 00:00:03  id:0x0xc000084ee [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:14 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 7073B287-3F7A-4E3F-9C0C-976DC1703E01" 00:00:00  id:0x0xc000084f3 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:15 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 7F39A89B-90F5-4391-87DB-45E6BF767BC7" 00:00:04  id:0x0xc000084ef [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:16 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask EC8CDEA5-0D61-4A65-A769-9E06AFBB085D" 00:00:03  id:0x0xc000084f0 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:17 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 2946D8DF-B92D-4E2E-B27B-9694406FCE88" 00:00:03  id:0x0xc000084f1 [System: PrevIdle DeclUser BGTask SysAct kDisp]          
+2027-01-01 05:41:17 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 7A0DB863-37EB-4A5B-A93A-3B488BEE39CC" 00:00:03  id:0x0xc000084f2 [System: PrevIdle DeclUser BGTask SysAct kDisp]          
+2027-01-01 05:41:18 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 873399A5-4D1A-4E57-B8ED-866CBC3F38A0" 00:00:00  id:0x0xc000084f5 [System: PrevIdle DeclUser BGTask SysAct kDisp]          
+2027-01-01 05:41:19 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 7073B287-3F7A-4E3F-9C0C-976DC1703E01" 00:00:04  id:0x0xc000084f3 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:19 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 7936B355-6499-4BF8-8DB4-FB1303B1887B" 00:00:00  id:0x0xc000084f6 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:21 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask AB3C5580-6C44-4246-8B5E-E96AEC6FACED" 00:00:00  id:0x0xc000084f7 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:21 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 912B3464-899A-478B-AA70-7B4D8056A495" 00:00:00  id:0x0xc000084f8 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:22 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 4A5E4FCC-2C23-47C1-9BD4-851FA021682D" 00:00:00  id:0x0xc000084f9 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:22 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 873399A5-4D1A-4E57-B8ED-866CBC3F38A0" 00:00:03  id:0x0xc000084f5 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:22 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 548FA841-A18E-4278-97E0-6060088D81BE" 00:00:00  id:0x0xc000084fa [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:23 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 90A8A231-A9D8-4250-A669-D6B522A2C7D6" 00:00:00  id:0x0xc000084fc [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:23 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 7936B355-6499-4BF8-8DB4-FB1303B1887B" 00:00:03  id:0x0xc000084f6 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:24 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask AB3C5580-6C44-4246-8B5E-E96AEC6FACED" 00:00:03  id:0x0xc000084f7 [System: PrevIdle DeclUser BGTask SysAct kDisp]          
+2027-01-01 05:41:25 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 912B3464-899A-478B-AA70-7B4D8056A495" 00:00:03  id:0x0xc000084f8 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:25 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 4A5E4FCC-2C23-47C1-9BD4-851FA021682D" 00:00:03  id:0x0xc000084f9 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:26 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask B166FC07-22B7-494A-AC9F-12BDCBD33A9D" 00:00:00  id:0x0xc00008500 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:26 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 90A8A231-A9D8-4250-A669-D6B522A2C7D6" 00:00:03  id:0x0xc000084fc [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:27 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 548FA841-A18E-4278-97E0-6060088D81BE" 00:00:04  id:0x0xc000084fa [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:27 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 12C267FC-F1B9-4B55-9897-C8835E3F5160" 00:00:00  id:0x0xc00008501 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:28 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask E70C22DD-6305-4A86-AF80-A851293ECAC7" 00:00:00  id:0x0xc00008502 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:29 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask FE32DF72-17CB-4839-95CA-3E8C590EEE38" 00:00:00  id:0x0xc00008503 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:30 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask B166FC07-22B7-494A-AC9F-12BDCBD33A9D" 00:00:03  id:0x0xc00008500 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:30 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask B0C11EDB-51FF-41E0-B9A0-DF9D1816E21D" 00:00:00  id:0x0xc00008504 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:30 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 117FEA35-8B36-4AC2-A42D-5BF8B159FC9D" 00:00:00  id:0x0xc00008505 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:30 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask C937358F-4CE9-4EBA-A205-614C69D43841" 00:00:00  id:0x0xc00008507 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:31 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 12C267FC-F1B9-4B55-9897-C8835E3F5160" 00:00:03  id:0x0xc00008501 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:31 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask E70C22DD-6305-4A86-AF80-A851293ECAC7" 00:00:03  id:0x0xc00008502 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:32 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask FE32DF72-17CB-4839-95CA-3E8C590EEE38" 00:00:03  id:0x0xc00008503 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:33 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask B0C11EDB-51FF-41E0-B9A0-DF9D1816E21D" 00:00:03  id:0x0xc00008504 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:33 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 117FEA35-8B36-4AC2-A42D-5BF8B159FC9D" 00:00:03  id:0x0xc00008505 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:35 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 10740DD4-DDB6-4B05-90C3-C4DF85A7F2C8" 00:00:00  id:0x0xc00008509 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:35 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask C937358F-4CE9-4EBA-A205-614C69D43841" 00:00:04  id:0x0xc00008507 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:36 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask A883C90A-E605-459E-858F-06C322659C1D" 00:00:00  id:0x0xc0000850a [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:37 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 9727B83F-F83D-4C9F-AF70-1E56E7FFD624" 00:00:00  id:0x0xc0000850b [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:38 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 091A8F33-7F40-4C4A-AD6E-8B3E2EFB0BFB" 00:00:00  id:0x0xc0000850c [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:38 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 6386A6E0-9C1A-48DF-97F3-E2C6A8D8DFE2" 00:00:00  id:0x0xc00008514 [System: PrevIdle DeclUser BGTask SysAct kDisp]          
+2027-01-01 05:41:38 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 10740DD4-DDB6-4B05-90C3-C4DF85A7F2C8" 00:00:03  id:0x0xc00008509 [System: PrevIdle DeclUser BGTask SysAct kDisp]          
+2027-01-01 05:41:39 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 058EBFA3-0776-4562-9A28-6665CB19EB01" 00:00:00  id:0x0xc00008515 [System: PrevIdle DeclUser BGTask SysAct kDisp]          
+2027-01-01 05:41:40 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask A883C90A-E605-459E-858F-06C322659C1D" 00:00:03  id:0x0xc0000850a [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:40 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 9727B83F-F83D-4C9F-AF70-1E56E7FFD624" 00:00:03  id:0x0xc0000850b [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:41 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 091A8F33-7F40-4C4A-AD6E-8B3E2EFB0BFB" 00:00:03  id:0x0xc0000850c [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:42 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 6386A6E0-9C1A-48DF-97F3-E2C6A8D8DFE2" 00:00:03  id:0x0xc00008514 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:43 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 0ED11718-A2BB-4BF4-9447-D42036699CCF" 00:00:00  id:0x0xc00008516 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:43 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 058EBFA3-0776-4562-9A28-6665CB19EB01" 00:00:04  id:0x0xc00008515 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:44 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask C150315D-95BE-479E-B5FB-5CEA05E9F537" 00:00:00  id:0x0xc00008517 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:45 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 9C19C59B-1F97-413E-A858-F4BD73398C17" 00:00:00  id:0x0xc00008518 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:46 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 98AB2181-8159-4A1E-BDAB-92C1513EFEC7" 00:00:00  id:0x0xc00008519 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:46 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 95D07DB6-D31A-4D39-93B2-9748F3F4DCDA" 00:00:00  id:0x0xc0000851a [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:47 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 0ED11718-A2BB-4BF4-9447-D42036699CCF" 00:00:03  id:0x0xc00008516 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:47 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 724241AF-3996-4F1C-AC23-3EFA8F953583" 00:00:00  id:0x0xc0000851b [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:48 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask C150315D-95BE-479E-B5FB-5CEA05E9F537" 00:00:03  id:0x0xc00008517 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:49 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 9C19C59B-1F97-413E-A858-F4BD73398C17" 00:00:03  id:0x0xc00008518 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:49 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 98AB2181-8159-4A1E-BDAB-92C1513EFEC7" 00:00:03  id:0x0xc00008519 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:50 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 95D07DB6-D31A-4D39-93B2-9748F3F4DCDA" 00:00:03  id:0x0xc0000851a [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:51 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask C264A317-F315-4671-9F62-600D5239FA20" 00:00:00  id:0x0xc0000851d [System: PrevIdle DeclUser BGTask SysAct kDisp]          
+2027-01-01 05:41:52 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 724241AF-3996-4F1C-AC23-3EFA8F953583" 00:00:04  id:0x0xc0000851b [System: PrevIdle DeclUser BGTask SysAct kDisp]          
+2027-01-01 05:41:52 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 99F4B12E-CF9B-4D8C-9644-8F84363FBFC4" 00:00:00  id:0x0xc0000851e [System: PrevIdle DeclUser BGTask SysAct kDisp]          
+2027-01-01 05:41:53 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask EBE21C8B-3D0F-4E73-8C1B-CAFCC96AAC65" 00:00:00  id:0x0xc0000851f [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:54 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 94148EEF-F572-4C2E-BFF5-6F362B53946A" 00:00:00  id:0x0xc00008520 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:54 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 6855D0B7-A145-44ED-B8E1-6FE29D8C61B9" 00:00:00  id:0x0xc00008521 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:54 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask C264A317-F315-4671-9F62-600D5239FA20" 00:00:03  id:0x0xc0000851d [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:55 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 0AF48C7B-1481-4665-9C17-73173D752704" 00:00:00  id:0x0xc00008522 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:56 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 99F4B12E-CF9B-4D8C-9644-8F84363FBFC4" 00:00:03  id:0x0xc0000851e [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:56 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask EBE21C8B-3D0F-4E73-8C1B-CAFCC96AAC65" 00:00:03  id:0x0xc0000851f [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:57 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 94148EEF-F572-4C2E-BFF5-6F362B53946A" 00:00:03  id:0x0xc00008520 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:58 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 6855D0B7-A145-44ED-B8E1-6FE29D8C61B9" 00:00:03  id:0x0xc00008521 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:58 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 6CED8B71-574E-4763-9E56-0FA8E490A658" 00:00:00  id:0x0xc00008523 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:41:59 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 0AF48C7B-1481-4665-9C17-73173D752704" 00:00:04  id:0x0xc00008522 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:42:00 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask EB04B316-D2B2-44AB-A3BC-DFD4A671448F" 00:00:00  id:0x0xc00008524 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:42:01 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask DF690634-4AEF-495F-98B7-180AF1EE2B6B" 00:00:00  id:0x0xc00008525 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:42:02 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask 5A7F8C7D-3592-44ED-8833-386E6DA1DB4F" 00:00:00  id:0x0xc00008526 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:42:02 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 6CED8B71-574E-4763-9E56-0FA8E490A658" 00:00:03  id:0x0xc00008523 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:42:03 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask EB04B316-D2B2-44AB-A3BC-DFD4A671448F" 00:00:03  id:0x0xc00008524 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:42:04 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask DF690634-4AEF-495F-98B7-180AF1EE2B6B" 00:00:03  id:0x0xc00008525 [System: PrevIdle DeclUser SysAct kDisp]          
+2027-01-01 05:42:05 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask 5A7F8C7D-3592-44ED-8833-386E6DA1DB4F" 00:00:03  id:0x0xc00008526 [System: PrevIdle DeclUser kDisp]          
+2027-01-01 05:44:37 +0800 Assertions          	PID 1484(ProtectedCloudKeySyncing) Released PreventUserIdleSystemSleep "com.apple.protectedcloudstorage.identity-creation-(
+    "com.apple.KeyValueService.EndToEndEncrypted"
+)" 00:05:01  id:0x0x100008483 [System: DeclUser kDisp]          
+2027-01-01 05:44:37 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask DDA00D9C-405F-4CD3-883C-92F74C35916D" 00:00:00  id:0x0xc00008537 [System: DeclUser SysAct kDisp]          
+2027-01-01 05:44:41 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask DDA00D9C-405F-4CD3-883C-92F74C35916D" 00:00:03  id:0x0xc00008537 [System: PrevIdle DeclUser kDisp]          
+2027-01-01 05:50:09 +0800 Assertions          	PID 1484(ProtectedCloudKeySyncing) Released PreventUserIdleSystemSleep "com.apple.protectedcloudstorage.identity-creation-(
+    "com.apple.KeyValueService.EndToEndEncrypted"
+)" 00:05:31  id:0x0x100008539 [System: DeclUser kDisp]          
+2027-01-01 05:50:09 +0800 Assertions          	PID 868(cloudd) Created SystemIsActive "NSURLSessionTask B23238A5-6217-4956-BCC7-722BDB1336D6" 00:00:00  id:0x0xc00008557 [System: DeclUser SysAct kDisp]          
+2027-01-01 05:50:13 +0800 Assertions          	PID 868(cloudd) Released SystemIsActive "NSURLSessionTask B23238A5-6217-4956-BCC7-722BDB1336D6" 00:00:03  id:0x0xc00008557 [System: PrevIdle DeclUser kDisp]          
+2027-01-01 05:51:33 +0800 Assertions          	PID 213(WindowServer) TimedOut UserIsActive "com.apple.iohideventsystem.queue.tickle serviceID:100000429 service:AppleMultitouchDevice product:Magic Trackpad 2 eventType:11" 00:10:00  id:0x0x9000080c0 [System: PrevIdle DeclUser kDisp]          
+2027-01-01 05:51:33 +0800 Assertions          	Summary- [System: PrevIdle] Using AC(Charge: 100)          
+2027-01-01 05:51:33 +0800 Assertions          	PID 0(kernel_task) Released Kernel Assertion "CPU"  id:0x0x0 [System: PrevIdle]          
+2027-01-01 05:51:33 +0800 Notification        	Display is turned off                                                      	          
+2027-01-01 05:51:33 +0800 Assertions          	PID 1484(ProtectedCloudKeySyncing) Summary PreventUserIdleSystemSleep "com.apple.protectedcloudstorage.identity-creation-(
+    "com.apple.KeyValueService.EndToEndEncrypted"
+)" 00:01:23  id:0x0x100008559 [System: PrevIdle]          
+2027-01-01 05:51:36 +0800 Assertions          	PID 213(WindowServer) Created UserIsActive "com.apple.iohideventsystem.queue.tickle serviceID:100000429 service:AppleMultitouchDevice product:Magic Trackpad 2 eventType:11" 00:00:00  id:0x0x90000855e [System: PrevIdle DeclUser kDisp]          
+2027-01-01 05:51:36 +0800 Notification        	Display is turned on                                                       	          
+2027-01-01 05:55:11 +0800 Assertions          	PID 1484(ProtectedCloudKeySyncing) Released PreventUserIdleSystemSleep "com.apple.protectedcloudstorage.identity-creation-(
+    "com.apple.KeyValueService.EndToEndEncrypted"
+)" 00:05:01  id:0x0x100008559 [System: DeclUser kDisp]          
+
+2027-01-01 05:59:18 +0800 : Showing all currently held IOKit power assertions
+Assertion status system-wide:
+   BackgroundTask                 0
+   ApplePushServiceTask           0
+   UserIsActive                   1
+   PreventUserIdleDisplaySleep    0
+   SoftwareUpdateTask             0
+   PreventSystemSleep             0
+   ExternalMedia                  0
+   PreventUserIdleSystemSleep     0
+   NetworkClientActive            0
+Listed by owning process:
+   pid 213(WindowServer): [0x000004700009855e] 00:01:25 UserIsActive named: "com.apple.iohideventsystem.queue.tickle serviceID:100000590 service:AppleUserHIDEventService product:Keyboard eventType:3"  
+	Timeout will fire in 514 secs Action=TimeoutActionRelease
+No kernel assertions.
+Idle sleep preventers: IODisplayWrangler
+--- ioreg -r -l -n S0ixStandby (excluding IOKitDiagnostics) ---
++-o S0ixStandby  <class S0ixStandby, id 0x1000002e0, registered, matched, active, busy 0 (0 ms), retain 5>
+    {
+      "C-state meter" = Yes
+      "IOPlatformQuiesceAction" = 32768
+      "IOPlatformSleepAction" = 32768
+      "GPU" = "not supported on this CPU (Gen11/Gen12 Intel iGPU only)"
+      "IOMatchCategory" = "IODefaultMatchCategory"
+      "EC GPE now" = "enabled"
+      "DSM AMD mask" = 0
+      "Power button" = "fixed feature (PM1 PWRBTN_EN arms the wake); FADT flags 0x002384a5 (LOW_POWER_S0_IDLE yes)"
+      "Power button device" = "\_SB.PWRB: _PRW none, PRW0 none"
+      "Total residency us" = 0
+      "Wi-Fi driver" = "00:14.3 8086:06f0: IOPCIEDeviceWrapper/AirportItlwm"
+      "Lid device" = "\_SB.LID: _PRW GPE 0x6e, PRW0 none"
+      "LPIT source" = "getACPITableData"
+      "IOMatchedAtBoot" = Yes
+      "Residency counter frequency" = 9580
+      "Sleep count" = 0
+      "IOProbeScore" = 1000
+      "HPET comparator fix" = "on: HPET 0xfed00000 CONF 0x2 CNT 0x0; cleared 4 comparator(s) so far (timers 0xf)"
+      "TPM CRB" = "TPM2 table: control area 0x0, start method 6 (memory-mapped); not touched (-s0ixtpmidle)"
+      "Residency counter at start" = 0
+      "IOClass" = "S0ixStandby"
+      "IOPlatformActiveAction" = 32768
+      "PKG_CST_CONFIG_CONTROL" = "0x1e008008: limit C10, CFG lock on, pkg demotion on/undemote on"
+      "DSM Intel mask" = 127
+      "IONameMatched" = "PNP0D80"
+      "HDA PCI PM" = "00:1f.3 8086:06c8: on (-s0ixhdapm, -s0ixhdaearly, CGCTL mask 0x00fb09ff), PGCTL 0x00000000->0x00000000, CGCTL 0x007b09ff->0x007"
+      "SLP_S0 blocker report" = "Comet Lake-H/S (Cannon Point PMC map, as Linux intel_pmc_core)"
+      "Wi-Fi PCI PM" = "00:14.3 8086:06f0: D3 for sleep enabled (0x0)"
+      "CFBundleIdentifier" = "com.labrouss.S0ixStandby"
+      "S0ixPlatforms" = {"cpu-66"={"IP names"=("PMC","OPI-DMI","SPI/eSPI","XHCI","SPA","SPB","SPC","GBE","SATA","HDA_PGD0","HDA_PGD1","HDA_PGD2","HDA_PGD3","SPD","LPSS","LPC","SMB","ISH","P2SB","NPK_VNN","SDX","SPE","Fuse","SBR8","CSME_FSC","USB3_OTG","EXI","CSE","CSME_KVM","CSME_PMT","CSME_CLINK","CSME_PTIO","CSME_USBR","CSME_SUSRAM","CSME_SMT1","CSME_SMT4","CSME_SMS2","CSME_SMS1","CSME_RTC","CSME_PSF","SBR0","SBR1","SBR2","SBR3","SBR4","SBR5","CSME_PECI","PSF1","PSF2","PSF3","PSF4","CNVI","UFS
+      "DSM function filter" = "0xffffffff"
+      "CFBundleIdentifierKernel" = "com.labrouss.S0ixStandby"
+      "LPSS PCI PM" = "00:15.0 8086:06e8 D0 (driver); 00:15.1 8086:06e9 D0 (driver)"
+      "DSM enabled" = Yes
+      "Residency counter address" = "0xfe00193c"
+      "IOPlatformWakeAction" = 32768
+      "LPIT status" = "ok"
+      "AC RTC wake block" = "off (boot-arg -s0ixacnortc)"
+      "IOProviderClass" = "IOACPIPlatformDevice"
+      "EC filter" = "on (-s0ixecfilter): EC GPE 0x6e, EC ports 0x66/0x62 (default), SCI GSI 9, xAPIC, MWAIT 1, I/O APIC 1, EC device 1; ignore 01,02,03,05,06,07,08,09,0c,10,11,12,13,15,16,18,19,24,25,26,29,2a,50,51,86,87 (s0ixecignore)"
+      "D3 devices" = ("00:04.0 8086:1903 class 118000","00:12.0 8086:06f9 class 118000","07:00.0 8086:15e8 class 088000")
+      "IONameMatch" = ("PNP0D80")
+      "Root port D3hot" = "00:1b.0 8086:06c0: on (-s0ixrpd3), PMCSR 0x0000, 1 function(s) behind: 01:00.0 PM; 00:1c.0 8086:06b8: on (-s0ixrpd3), PMCSR 0x0000, 6 function(s) behind: 03:00.0 PM 04:00.0 PM 04:01.0 PM 04:02.0 PM 05:00.0 PM 07:00.0 PM"
+      "Sleep trace" = "off (boot-arg s0ixtrace=0xNN, see docs/SLEEP-TRACE.md)"
+      "EC wake" = "off (boot-arg -s0ixecwake): EC GPE 0x6e (EC0), enable at I/O 0x187d bit 6"
+      "PCI-PM L1.2 (sleep)" = "00:1b.0 -> 01:00.0 15b7:501a: armed with CLKREQ# (-s0ixclkpm) (ctl1 port 0x40582801, device 0x40580001, ctl2 0xb0, threshold 90000 ns); 00:1c.0 -> 03:00.0: no L1 PM Substates"
+      "D3 unbound devices" = Yes
+      "Recent log" = ("0.860 LPIT residency counter at 0xfe00193c, 32-bit, 9580 Hz, now 0","0.861 HPET at 0xfed00000: CONF 0x2, CNT 0x0, standing match mask 0xf, fix on","0.861 MSR 0xE2 0x1e008008: limit C10, CFG lock on, pkg demotion on/undemote on","0.862 EC wake off (boot-arg -s0ixecwake): EC GPE 0x6e (EC0), enable at I/O 0x187d bit 6","0.863 started on PEPX (Intel 0x7f, Microsoft 0x0, AMD 0x0, dsm on)","30.862 Wi-Fi driver 00:14.3 8086:06f0: IOPCIEDeviceWrapper/AirportItlwm","30.862 Wi-Fi 00
+      "Live SLP_S0 blockers" = ("XHCI","SPA","GBE","HDA_PGD0","HDA_PGD3","LPSS","SPE","CNVI")
+      "SOL PCI PM" = "no Intel serial (AMT SOL) function at 00:16.3"
+      "Battery full state" = "ok: on AC, fully charged"
+      "DSM Microsoft mask" = 0
+      "CPU model" = 165
+      "LAN PCI PM" = "00:1f.6 8086:0d4e D0, No_Soft_Reset yes, DRV_LOAD (Intel), I219 S0ix flow (CNP-TGP)"
+    }
+    
+
+--- IOServicePlane PCI IOPCIDevice tree ---
++-o Root  <class IORegistryEntry, id 0x100000100, retain 22>
+  +-o MacBookPro16,4  <class IOPlatformExpertDevice, id 0x100000117, registered, matched, active, busy 0 (14964 ms), retain 74>
+    +-o AppleACPIPlatformExpert  <class AppleACPIPlatformExpert, id 0x100000118, registered, matched, active, busy 0 (3789 ms), retain 90>
+    | +-o IOSystemStateNotification  <class IOSystemStateNotification, id 0x10000011c, registered, matched, active, busy 0 (0 ms), retain 6>
+    | +-o IOPMrootDomain  <class IOPMrootDomain, id 0x10000011d, registered, matched, active, busy 0 (7 ms), retain 137>
+    | | +-o IORootParent  <class IORootParent, id 0x10000011e, !registered, !matched, active, busy 0, retain 7>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000498, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x10000049c, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000004a0, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000004a3, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000004a5, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000004b5, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000004bb, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000004bd, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000004c4, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000004ca, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000004cc, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000004cf, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000004d6, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000004f4, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000004f6, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000508, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000510, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000518, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000519, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000523, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000600, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000606, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000627, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x10000063d, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000682, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x10000068e, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000690, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000691, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000696, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000699, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000006a0, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000006a1, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000006b7, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000006b8, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000006c1, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000006cc, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000717, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000721, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000726, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000728, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x10000072a, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x10000072e, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000732, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000733, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000734, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x10000073a, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000745, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000747, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x10000074b, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000750, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000751, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000754, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000756, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000757, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000758, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x10000075c, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x10000075d, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x10000075f, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000764, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000767, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000768, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000769, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x10000076c, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x10000076e, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x10000076f, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000772, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000795, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x10000079d, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x10000079f, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000007a2, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000007a4, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000007ad, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000007ae, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000007bb, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000007c8, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000007d7, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000007e5, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000007e7, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000007f0, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000007fc, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000007fd, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000802, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000808, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x10000080c, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x10000080d, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000812, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000813, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x10000082d, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x10000082e, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x10000082f, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000839, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000849, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000858, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x10000085f, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000860, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x1000009de, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000a00, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000a04, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000a1e, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000a2b, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000a35, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000a3e, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000a3f, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000a42, !registered, !matched, active, busy 0, retain 5>
+    | | +-o RootDomainUserClient  <class RootDomainUserClient, id 0x100000a46, !registered, !matched, active, busy 0, retain 5>
+    | +-o IOPCIMessagedInterruptController  <class IOPCIMessagedInterruptController, id 0x100000133, registered, matched, active, busy 0 (0 ms), retain 7>
+    | +-o cpus  <class IOPlatformDevice, id 0x100000134, registered, matched, active, busy 0 (0 ms), retain 26>
+    | +-o PR00@0  <class IOACPIPlatformDevice, id 0x100000135, registered, matched, active, busy 0 (1719 ms), retain 9>
+    | | +-o AppleACPICPU  <class AppleACPICPU, id 0x100000151, registered, matched, active, busy 0 (1187 ms), retain 9>
+    | | | +-o AppleACPICPUInterruptController  <class AppleACPICPUInterruptController, id 0x10000015f, registered, matched, active, busy 0 (0 ms), retain 6>
+    | | | +-o VoodooTSCSync  <class VoodooTSCSync, id 0x100000160, !registered, !matched, active, busy 0, retain 5>
+    | | | +-o X86PlatformPlugin  <class X86PlatformPlugin, id 0x100000541, registered, matched, active, busy 0 (1064 ms), retain 13>
+    | | |   +-o IOPlatformEnabler  <class IOPlatformPluginDevice, id 0x1000005dd, registered, matched, active, busy 0 (5 ms), retain 7>
+    | | |   | +-o ApplePlatformEnabler  <class ApplePlatformEnabler, id 0x1000005e2, registered, matched, active, busy 0 (0 ms), retain 5>
+--- IOACPIPlane PEG0/RP01 subtree ---
+| +-o PEG0@10000  <class IOACPIPlatformDevice, id 0x100000177, !registered, !matched, active, busy 0, retain 12>
+| | +-o PEGP@0  <class IOACPIPlatformDevice, id 0x100000178, !registered, !matched, active, busy 0, retain 16>
+| | +-o PEGA@1  <class IOACPIPlatformDevice, id 0x100000182, !registered, !matched, active, busy 0, retain 6>
+| | +-o NXHC@2  <class IOACPIPlatformDevice, id 0x100000183, !registered, !matched, active, busy 0, retain 7>
+| | +-o PEGP@0  <class IOACPIPlatformDevice, id 0x10000018c, !registered, !matched, active, busy 0, retain 7>
+| | +-o PEGP@0  <class IOACPIPlatformDevice, id 0x10000018e, !registered, !matched, active, busy 0, retain 7>
+| +-o RP01@1c0000  <class IOACPIPlatformDevice, id 0x1000001d6, !registered, !matched, active, busy 0, retain 8>
+| +-o RP02@1c0001  <class IOACPIPlatformDevice, id 0x1000001d7, !registered, !matched, active, busy 0, retain 8>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001d8, !registered, !matched, active, busy 0, retain 7>
+| +-o RP03@1c0002  <class IOACPIPlatformDevice, id 0x1000001d9, !registered, !matched, active, busy 0, retain 8>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001da, !registered, !matched, active, busy 0, retain 7>
+| +-o RP04@1c0003  <class IOACPIPlatformDevice, id 0x1000001db, !registered, !matched, active, busy 0, retain 8>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001dc, !registered, !matched, active, busy 0, retain 7>
+| +-o RP05@1c0004  <class IOACPIPlatformDevice, id 0x1000001dd, !registered, !matched, active, busy 0, retain 8>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001de, !registered, !matched, active, busy 0, retain 7>
+| +-o RP06@1c0005  <class IOACPIPlatformDevice, id 0x1000001df, !registered, !matched, active, busy 0, retain 8>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001e0, !registered, !matched, active, busy 0, retain 7>
+| +-o RP07@1c0006  <class IOACPIPlatformDevice, id 0x1000001e1, !registered, !matched, active, busy 0, retain 8>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001e2, !registered, !matched, active, busy 0, retain 7>
+| +-o RP08@1c0007  <class IOACPIPlatformDevice, id 0x1000001e3, !registered, !matched, active, busy 0, retain 8>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001e4, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001e6, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001e8, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001ea, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001ec, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001ee, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001f0, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001f2, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001f4, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001f6, !registered, !matched, active, busy 0, retain 9>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001f8, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001fa, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001fc, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001fe, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x100000200, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x100000202, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x100000204, !registered, !matched, active, busy 0, retain 7>
+--- kmutil showloaded relevant ---
+   21    0 0xffffff8006ce0000 0xa000     0xa000     com.thinkway.tbtsleep (0.1.0) F1FC20F5-8D71-3EB2-A8A6-158785BB9821 <17 9 7 6 3 1>
+   58    0 0xffffff80041a2000 0x126000   0x126000   com.labrouss.TGLDmic (0.6.4) FEAFFD51-32D3-3A60-BFE6-86E5E517F48E <57 19 9 7 6 3>
+   64    0 0xffffff80043bd000 0x1d2000   0x1d2000   as.vit9696.AppleALC (1.9.9) 514F8082-0A74-3BA4-AF62-2B6F8AF41EBE <57 19 9 7 6 3 1>
+   76    0 0xffffff8006d20000 0xe000     0xe000     com.agostino64.DeepIdleInputWake (1.1.1) 8B9EC2F3-13FF-35EE-AD0E-C6BC959EDAA6 <57 17 9 7 6 3 2 1>
+   83    0 0xffffff8006cea000 0x36000    0x36000    com.labrouss.S0ixStandby (0.12.0) D59D36AC-64DE-37D0-92D5-4F958FD276D0 <19 17 9 7 6 3 1>
+   94    0 0xffffff8005a00000 0x11a0000  0x11a0000  com.retropineaple.ForbiddenItlwm (0.8.0) 580C4EBC-1DD2-3A30-8936-CA29B96A0D29 <93 92 55 53 19 17 7 6 3 1>
+   95    1 0xffffff8002f0d000 0x3ab60    0x3ab60    com.apple.driver.usb.AppleUSBXHCI (1.2) 1ADBC3DE-4402-393B-A42C-0F58C5750698 <39 37 17 9 8 7 6 3 1>
+   96    0 0xffffff8002f53000 0x21465    0x21465    com.apple.driver.usb.AppleUSBXHCIPCI (1.2) 3F9002D2-86BA-3A61-85EB-1D52692A973D <95 39 37 19 17 9 8 7 6 3 1>
+  106    0 0xffffff8002bb3000 0x1b44e0   0x1b44e0   com.apple.iokit.IOThunderboltFamily (9.3.3) 8D0E451A-7F60-3C3E-A98E-51E37B50404B <18 8 7 6 3 1>
+--- shasum config.plist ---
+d19c38090af187c987cf18007901add4bb3ecb53e03fa347cb83ec53e6b5fcd4  EFI/OC/config.plist
+d19c38090af187c987cf18007901add4bb3ecb53e03fa347cb83ec53e6b5fcd4  /Volumes/ESP/EFI/OC/config.plist
+--- nvram boot-args ---
+boot-args	-igfxblr -igfxblt -igfxhdmidivs igfxonlnfbs=0 igfxrpsc=1 -amfipassbeta -lilubetaall revpatch=sbvmm rtcfx_exclude=0E-FF keepsyms=1 -vi2c-force-polling -btlfxallowanyaddr -tgldmiclilu -btleadv cstates=0x1ff -s0ixlans0ix -s0ixlanphyreach -s0ixhdapm s0ixhdapg=0 -s0ixwifipm -s0ixd3 -s0ixlpssd3 -s0ixl12 -s0ixclkpm -s0ixrpd3 -s0ixhdaearly -itlwmlidwake -itlawdlunassoc -s0ixecfilter s0ixecignore=01,02,03,05,06,07,08,09,0c,10,11,12,13,15,16,18,19,24,25,26,29,2a,50,51,86,87 -itlawdlfakeranging
