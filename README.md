@@ -29,10 +29,10 @@
 
 ## 引导参数（boot-args）
 
-`EFI/oc/config.plist` 的 `NVRAM → Add → 7C436110-AB2A-4BBB-A880-FE41995C9F82 → boot-args` 当前共 **30 项**（2026-12-29：移除了诊断项 `-s0ixpcidump`，加入实验项 `-s0ixrpd3` 与 `-s0ixhdaearly`；2026-12-31：参照 RumiDaNeko 的 EliteBook 840 G7 EFI 加入 `-itlwmlidwake`、`-itlawdlunassoc`；2026-12-31 晚些：加入 `s0ixhaltgpe=0x6e`（实测被 macOS 重写清掉、无效，已移除，先后由 `SSDT-LID-PRW0.aml` 与 `SSDT-LIDWAKE.aml` 取代），加入 `-s0ixecfilter` 与 `s0ixecignore=…`（EC 事件过滤，只让开盖/键盘等真正的事件唤醒）；2026-12-31 17:20 清理：移除死参数 `-s0ixdebug`（当前载入的 kext 无解析者，仅已禁用的 S0ixSleep.kext 里有）与冗余参数 `-s0ixlanpm`（`-s0ixlans0ix` 已隐含，见 `S0ixStandby.cpp:501`）；同批移除 `DeviceProperties` 中无实现的 `enable-hdmi20`、禁用的 `S0ixSleep.kext` / `ext4_x64.efi` / `OpenLinuxBoot.efi` 条目与禁用的 `RTC _CRS` 补丁；`NVRAM/Delete` 含 `boot-args`，下次启动由 OpenCore 重写生效，备份见 `docs/backups/config-pre-cleanup-20261231.plist`），逐字为：
+`EFI/oc/config.plist` 的 `NVRAM → Add → 7C436110-AB2A-4BBB-A880-FE41995C9F82 → boot-args` 当前共 **31 项**（2026-12-31 17:50 参照 RumiDaNeko 的 EliteBook 840 G7 EFI 加入 `-itlawdlfakeranging`，仅影响 Apple Watch 测距/AirDrop 辅助，本机 ForbiddenItlwm 0.8.0 二进制含该开关；同批按 3 份 HP EFI 的共同做法启用 `ACPI/Quirks/ResetLogoStatus`、`Kernel/Quirks/LapicKernelPanic`、`Kernel/Quirks/PanicNoKextDump`、`Misc/Debug/DisableWatchDog`，均与 Deep Idle/HDMI/内建麦/AirDrop 无关，备份见 `docs/backups/config-pre-efi-study-20261231.plist`；以下为 2026-12-29：移除了诊断项 `-s0ixpcidump`，加入实验项 `-s0ixrpd3` 与 `-s0ixhdaearly`；2026-12-31：参照 RumiDaNeko 的 EliteBook 840 G7 EFI 加入 `-itlwmlidwake`、`-itlawdlunassoc`；2026-12-31 晚些：加入 `s0ixhaltgpe=0x6e`（实测被 macOS 重写清掉、无效，已移除，先后由 `SSDT-LID-PRW0.aml` 与 `SSDT-LIDWAKE.aml` 取代），加入 `-s0ixecfilter` 与 `s0ixecignore=…`（EC 事件过滤，只让开盖/键盘等真正的事件唤醒）；2026-12-31 17:20 清理：移除死参数 `-s0ixdebug`（当前载入的 kext 无解析者，仅已禁用的 S0ixSleep.kext 里有）与冗余参数 `-s0ixlanpm`（`-s0ixlans0ix` 已隐含，见 `S0ixStandby.cpp:501`）；同批移除 `DeviceProperties` 中无实现的 `enable-hdmi20`、禁用的 `S0ixSleep.kext` / `ext4_x64.efi` / `OpenLinuxBoot.efi` 条目与禁用的 `RTC _CRS` 补丁；`NVRAM/Delete` 含 `boot-args`，下次启动由 OpenCore 重写生效，备份见 `docs/backups/config-pre-cleanup-20261231.plist`），逐字为：
 
 ```text
--igfxblr -igfxblt -igfxhdmidivs igfxonlnfbs=0 igfxrpsc=1 -amfipassbeta -lilubetaall revpatch=sbvmm rtcfx_exclude=0E-FF keepsyms=1 -vi2c-force-polling -btlfxallowanyaddr -tgldmiclilu -btleadv cstates=0x1ff -s0ixlans0ix -s0ixlanphyreach -s0ixhdapm s0ixhdapg=0 -s0ixwifipm -s0ixd3 -s0ixlpssd3 -s0ixl12 -s0ixclkpm -s0ixrpd3 -s0ixhdaearly -itlwmlidwake -itlawdlunassoc -s0ixecfilter s0ixecignore=01,02,03,05,06,07,08,09,0c,10,11,12,13,15,16,18,19,24,25,26,29,2a,50,51,86,87
+-igfxblr -igfxblt -igfxhdmidivs igfxonlnfbs=0 igfxrpsc=1 -amfipassbeta -lilubetaall revpatch=sbvmm rtcfx_exclude=0E-FF keepsyms=1 -vi2c-force-polling -btlfxallowanyaddr -tgldmiclilu -btleadv cstates=0x1ff -s0ixlans0ix -s0ixlanphyreach -s0ixhdapm s0ixhdapg=0 -s0ixwifipm -s0ixd3 -s0ixlpssd3 -s0ixl12 -s0ixclkpm -s0ixrpd3 -s0ixhdaearly -itlwmlidwake -itlawdlunassoc -s0ixecfilter s0ixecignore=01,02,03,05,06,07,08,09,0c,10,11,12,13,15,16,18,19,24,25,26,29,2a,50,51,86,87 -itlawdlfakeranging
 ```
 
 - **`igfxonlnfbs=0`**：只针对匹配的内建 framebuffer 生效，不吞掉外接屏的真实检测。当前配置**没有** `igfxonln=1`；不要把旧记录里的 `igfxonln=1` 加回来，它曾与外接输出冲突并诱发泛红。
@@ -73,7 +73,9 @@
 
 `SSDT-thunderbolt-nhi-disable.aml` 仅在 Darwin 下把 `_SB.PCI0.RP01.PXSX` 的 NHI `_STA` 置 0；同时 `Kernel → Block` 的两项 `com.apple.iokit.IOThunderboltFamily`、`com.apple.driver.AppleThunderboltNHI` 均为 `Enabled=true`、`Strategy=Disable`。这里的 Enabled 是启用屏蔽规则，并非启用雷电隧道。当前没有旧版的多档位切换，也不保证任何雷电扩展坞/外置显卡；USB-C 只按 USB3 方式使用。
 
-`EFI/scripts/oc-setup.sh` 是脚本入口，但并非所有子命令都与当前配置同步：其中 `tb` 及 `tb-thunderbolt-profile.sh` 仍按旧的 `EFI/OC` 大写路径/旧 SSDT 与补丁档位工作，**不能作为当前雷电切换或修复方案**。`mic install`（MicFix + MicInputSwitch）也保留着旧的 `alcverbs=1` 前提，且自动切输入不是内建数字麦工作的条件；日常请手动选「内建麦克风」或用 `rec-mic-test` 复测。`pmset` 对应现用的 `pmset-reduce-wake.sh`。
+`EFI/scripts/oc-setup.sh` 是脚本入口，但并非所有子命令都与当前配置同步：其中 `tb` 及 `tb-thunderbolt-profile.sh` 仍按旧的 `EFI/OC` 大写路径/旧 SSDT 与补丁档位工作，**不能作为当前雷电切换或修复方案**。`mic install`（MicFix + MicInputSwitch）也保留着旧的 `alcverbs=1` 前提，且自动切输入不是内建数字麦工作的条件；日常请手动选「内建麦克风」或用 `rec-mic-test` 复测。`pmset` 对应现用的 `pmset-reduce-wake.sh`。`pmset -a ttyskeepawake 0` 已核实为 0（AC/电池均同），无需另改。
+
+**清醒 idle 调优（2026-12-31 已部署，立即生效、无需重启）**：`EFI/scripts/install-timer-coalesce.sh` 安装 `/Library/LaunchDaemons/com.thinkway.timer-coalesce.plist` + `/Library/Scripts/timer-coalesce.sh`，把 `kern.timer_coalesce_{kt,fp,ts,tier0}_scale=1`、`_ns_max=10000000`、`tier1_ns_max=20000000`（实时线程与音频/显示硬中断不合并）。来源：HP-Envy-X360-13bf0xxx-EFI 的 `scripts/macos/hp-power-tuning.sh`，本机 `docs/deepidle-power-audit-2026-11-12.md:1662` 曾实测清醒 idle 3.01 W→2.33 W，此前未持久化；只降清醒功耗，不改变睡眠地板与 PC3→PC10。卸载并恢复默认：`EFI/scripts/uninstall-timer-coalesce.sh`。
 
 ## 目录
 
