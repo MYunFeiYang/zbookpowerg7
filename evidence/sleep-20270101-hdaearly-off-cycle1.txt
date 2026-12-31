@@ -1,0 +1,238 @@
+=== collect stamp: 2027-01-01 06:51:32 +0800 | label: hdaearly-off-cycle1 ===
+host boot: { sec = 1798757137, usec = 957985 } Fri Jan  1 06:45:37 2027
+uptime:  6:51  up 6 mins, 2 users, load averages: 9.03 16.06 8.37
+nvram boot-args: boot-args	-igfxblr -igfxblt -igfxhdmidivs igfxonlnfbs=0 igfxrpsc=1 -amfipassbeta -lilubetaall revpatch=sbvmm rtcfx_exclude=0E-FF keepsyms=1 -vi2c-force-polling -btlfxallowanyaddr -tgldmiclilu -btleadv cstates=0x1ff -s0ixlans0ix -s0ixlanphyreach -s0ixhdapm s0ixhdapg=0 -s0ixwifipm -s0ixd3 -s0ixlpssd3 -s0ixl12 -s0ixclkpm -s0ixrpd3 -itlwmlidwake -itlawdlunassoc -s0ixecfilter s0ixecignore=01,02,03,05,06,07,08,09,0c,10,11,12,13,15,16,18,19,24,25,26,29,2a,50,51,86,87 -itlawdlfakeranging
+latest panic: /Library/Logs/DiagnosticReports/Kernel-2027-01-01-010142.panic
+--- pmset -g ---
+System-wide power settings:
+ SleepDisabled		0
+Currently in use:
+ standbydelaylow      60
+ standby              0
+ womp                 0
+ halfdim              1
+ hibernatefile        /var/vm/sleepimage
+ proximitywake        0
+ powernap             0
+ networkoversleep     0
+ disksleep            1
+ standbydelayhigh     10800
+ sleep                1 (sleep prevented by ProtectedCloudKeySyncing, ProtectedCloudKeySyncing, ProtectedCloudKeySyncing, ProtectedCloudKeySyncing, ProtectedCloudKeySyncing, ProtectedCloudKeySyncing, apsd, powerd)
+ hibernatemode        0
+ ttyskeepawake        0
+ displaysleep         10
+ tcpkeepalive         0
+ highstandbythreshold 50
+ lowpowermode         0
+ lidwake              1
+--- pmset -g custom (power mode / sleep related) ---
+Battery Power:
+ lowpowermode         1
+ standbydelayhigh     10800
+ standbydelaylow      60
+ standby              0
+ proximitywake        0
+ ttyskeepawake        0
+ hibernatemode        0
+ powernap             0
+ highstandbythreshold 50
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         5
+ sleep                1
+ tcpkeepalive         0
+ disksleep            1
+AC Power:
+ lowpowermode         0
+ standbydelayhigh     10800
+ standbydelaylow      60
+ standby              0
+ proximitywake        0
+ ttyskeepawake        0
+ hibernatemode        0
+ powernap             0
+ highstandbythreshold 50
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         10
+ womp                 0
+ networkoversleep     0
+ sleep                1
+ tcpkeepalive         0
+ disksleep            1
+--- pmset -g log (recent Sleep/Wake summary, last 60 matched lines) ---
+2026-12-31 19:38:16 +0800 Wake                	Wake from Deep Idle [CDNVA] : due to LID/Lid Open Using BATT (Charge:100%) 100 secs  
+2026-12-31 19:38:17 +0800 WakeTime            	WakeTime: 2.908 sec                                                        	          
+2026-12-31 19:38:17 +0800 Kernel Client Acks  	Delays to Sleep notifications: [AppleIntelFramebuffer driver is slow(msg: SetState to 1)(1663 ms)] [AppleIntelFramebuffer driver is slow(msg: SetState to 1)(1753 ms)] [remindd is slow(4184 ms)] [dataaccessd is slow(4363 ms)] [aTrustAgent timed out(30000 ms)] 
+2026-12-31 19:38:17 +0800 Kernel Client Acks  	Delays to Wake notifications: [ApplePS2Controller driver is slow(msg: SetState to 2)(430 ms)] [AppleHDADriver driver is slow(msg: SetState to 1)(587 ms)] [AppleIntelFramebuffer driver is slow(msg: SetState to 2)(2369 ms)]           
+2026-12-31 19:39:56 +0800 Sleep               	Entering Sleep state due to 'Idle Sleep':TCPKeepAlive=disabled Using Batt (Charge:99%) 6570 secs 
+2026-12-31 19:39:57 +0800 PM Client Acks      	Delays to Sleep notifications: [com.apple.bluetooth.sleep is slow(520 ms)] [com.apple.apsd is slow(1521 ms)]           
+2026-12-31 21:29:26 +0800 Wake                	Wake from Deep Idle [CDNVA] : due to LID/Lid Open Using BATT (Charge:91%)           
+2026-12-31 21:29:26 +0800 WakeTime            	WakeTime: 2.917 sec                                                        	          
+2026-12-31 21:29:26 +0800 Kernel Client Acks  	Delays to Sleep notifications: [AppleIntelFramebuffer driver is slow(msg: SetState to 1)(1735 ms)] [aTrustAgent timed out(30000 ms)] 
+2026-12-31 21:29:26 +0800 Kernel Client Acks  	Delays to Wake notifications: [ApplePS2Controller driver is slow(msg: SetState to 2)(426 ms)] [AppleHDADriver driver is slow(msg: SetState to 1)(553 ms)] [AppleIntelFramebuffer driver is slow(msg: SetState to 2)(2436 ms)] [AppleIntelFramebuffer driver is slow(msg: SetState to 2)(352 ms)]           
+2026-12-31 21:36:47 +0800 Kernel Client Acks  	Delays to Sleep notifications: [aTrustAgent timed out(30000 ms)] 
+2026-12-31 21:36:47 +0800 Kernel Client Acks  	Delays to Wake notifications: [AppleHDADriver driver is slow(msg: SetState to 1)(533 ms)] [AppleIntelFramebuffer driver is slow(msg: SetState to 2)(2236 ms)]           
+2026-12-31 22:50:28 +0800 Sleep               	Entering Sleep state due to 'Idle Sleep':TCPKeepAlive=disabled Using AC (Charge:100%) 317 secs  
+2026-12-31 22:50:29 +0800 PM Client Acks      	Delays to Sleep notifications: [com.apple.bluetooth.sleep is slow(509 ms)] [com.apple.apsd is slow(1482 ms)]           
+2026-12-31 22:55:45 +0800 Wake                	Wake from Deep Idle [CDNVA] : due to /UserActivity Assertion Using AC (Charge:100%)           
+2026-12-31 22:55:45 +0800 WakeTime            	WakeTime: 2.906 sec                                                        	          
+2026-12-31 22:55:45 +0800 Kernel Client Acks  	Delays to Sleep notifications: [AppleIntelFramebuffer driver is slow(msg: SetState to 1)(680 ms)] 
+2026-12-31 22:55:45 +0800 Kernel Client Acks  	Delays to Wake notifications: [AppleHDADriver driver is slow(msg: SetState to 1)(576 ms)] [ApplePS2Controller driver is slow(msg: SetState to 2)(842 ms)] [AppleIntelFramebuffer driver is slow(msg: SetState to 2)(2412 ms)] [AppleIntelFramebuffer driver is slow(msg: SetState to 2)(355 ms)]           
+2026-12-31 23:20:36 +0800 Sleep               	Entering Sleep state due to 'Clamshell Sleep':TCPKeepAlive=disabled Using AC (Charge:100%) 426 secs  
+2026-12-31 23:20:38 +0800 PM Client Acks      	Delays to Sleep notifications: [com.apple.bluetooth.sleep is slow(531 ms)] [com.apple.apsd is slow(1471 ms)]           
+2026-12-31 23:27:42 +0800 Wake                	Wake from Deep Idle [CDNVA] : due to LID/Lid Open Using AC (Charge:100%)           
+2026-12-31 23:27:42 +0800 WakeTime            	WakeTime: 5.753 sec                                                        	          
+2026-12-31 23:27:42 +0800 Kernel Client Acks  	Delays to Sleep notifications: [AppleIntelFramebuffer driver is slow(msg: SetState to 1)(786 ms)] [aTrustAgent timed out(30000 ms)] 
+2026-12-31 23:27:42 +0800 Kernel Client Acks  	Delays to Wake notifications: [ApplePS2Controller driver is slow(msg: SetState to 2)(496 ms)] [AppleHDADriver driver is slow(msg: SetState to 1)(503 ms)] [AppleIntelFramebuffer driver is slow(msg: SetState to 2)(5299 ms)] [AppleIntelFramebuffer driver is slow(msg: SetState to 2)(377 ms)]           
+2027-01-01 06:14:47 +0800 Sleep               	Entering Sleep state due to 'Clamshell Sleep':TCPKeepAlive=disabled Using AC (Charge:100%) 227 secs  
+2027-01-01 06:14:49 +0800 PM Client Acks      	Delays to Sleep notifications: [com.apple.bluetooth.sleep is slow(522 ms)] [com.apple.apsd is slow(1483 ms)]           
+2027-01-01 06:18:34 +0800 Wake                	Wake from Deep Idle [CDNVA] : due to LID/Lid Open Using AC (Charge:100%)           
+2027-01-01 06:18:34 +0800 WakeTime            	WakeTime: 5.513 sec                                                        	          
+2027-01-01 06:18:34 +0800 Kernel Client Acks  	Delays to Sleep notifications: [AppleIntelFramebuffer driver is slow(msg: SetState to 1)(1108 ms)] [AppleIntelFramebuffer driver is slow(msg: DidChangeState to 1)(1068 ms)] [aTrustAgent timed out(30000 ms)] 
+2027-01-01 06:18:34 +0800 Kernel Client Acks  	Delays to Wake notifications: [ApplePS2Controller driver is slow(msg: SetState to 2)(488 ms)] [AppleHDADriver driver is slow(msg: SetState to 1)(502 ms)] [AppleIntelFramebuffer driver is slow(msg: SetState to 2)(5424 ms)]           
+2027-01-01 06:20:58 +0800 Sleep               	Entering Sleep state due to 'Clamshell Sleep':TCPKeepAlive=disabled Using AC (Charge:100%) 213 secs  
+2027-01-01 06:21:00 +0800 PM Client Acks      	Delays to Sleep notifications: [com.apple.bluetooth.sleep is slow(538 ms)] [com.apple.apsd is slow(1454 ms)]           
+2027-01-01 06:24:31 +0800 Wake                	Wake from Deep Idle [CDNVA] : due to LID/Lid Open Using AC (Charge:100%) 124 secs  
+2027-01-01 06:24:31 +0800 WakeTime            	WakeTime: 5.346 sec                                                        	          
+2027-01-01 06:24:31 +0800 Kernel Client Acks  	Delays to Sleep notifications: [AppleIntelFramebuffer driver is slow(msg: SetState to 1)(627 ms)] [aTrustAgent timed out(30000 ms)] 
+2027-01-01 06:24:31 +0800 Kernel Client Acks  	Delays to Wake notifications: [ApplePS2Controller driver is slow(msg: SetState to 2)(506 ms)] [AppleHDADriver driver is slow(msg: SetState to 1)(500 ms)] [AppleIntelFramebuffer driver is slow(msg: SetState to 2)(5259 ms)]           
+2027-01-01 06:26:35 +0800 Sleep               	Entering Sleep state due to 'Clamshell Sleep':TCPKeepAlive=disabled Using AC (Charge:100%) 234 secs  
+2027-01-01 06:26:37 +0800 PM Client Acks      	Delays to Sleep notifications: [com.apple.bluetooth.sleep is slow(506 ms)] [com.apple.apsd is slow(1456 ms)]           
+2027-01-01 06:30:29 +0800 Wake                	Wake from Deep Idle [CDNVA] : due to LID/Lid Open Using AC (Charge:100%) 87 secs   
+2027-01-01 06:30:29 +0800 WakeTime            	WakeTime: 5.421 sec                                                        	          
+2027-01-01 06:30:29 +0800 Kernel Client Acks  	Delays to Sleep notifications: [AppleIntelFramebuffer driver is slow(msg: SetState to 1)(532 ms)] [aTrustAgent timed out(30000 ms)] 
+2027-01-01 06:30:29 +0800 Kernel Client Acks  	Delays to Wake notifications: [ApplePS2Controller driver is slow(msg: SetState to 2)(511 ms)] [AppleHDADriver driver is slow(msg: SetState to 1)(503 ms)] [SMCSMBusController driver is slow(msg: SetState to 1)(2249 ms)] [AppleIntelFramebuffer driver is slow(msg: SetState to 2)(5282 ms)]           
+2027-01-01 06:31:56 +0800 Sleep               	Entering Sleep state due to 'Clamshell Sleep':TCPKeepAlive=disabled Using AC (Charge:100%) 255 secs  
+2027-01-01 06:31:58 +0800 PM Client Acks      	Delays to Sleep notifications: [com.apple.bluetooth.sleep is slow(535 ms)] [com.apple.apsd is slow(1427 ms)]           
+2027-01-01 06:36:11 +0800 Wake                	Wake from Deep Idle [CDNVA] : due to LID/Lid Open Using AC (Charge:100%) 85 secs   
+2027-01-01 06:36:11 +0800 WakeTime            	WakeTime: 2.722 sec                                                        	          
+2027-01-01 06:36:11 +0800 Kernel Client Acks  	Delays to Sleep notifications: [AppleIntelFramebuffer driver is slow(msg: SetState to 1)(693 ms)] 
+2027-01-01 06:36:11 +0800 Kernel Client Acks  	Delays to Wake notifications: [ApplePS2Controller driver is slow(msg: SetState to 2)(517 ms)] [AppleHDADriver driver is slow(msg: SetState to 1)(507 ms)] [AppleIntelFramebuffer driver is slow(msg: SetState to 2)(2638 ms)]           
+2027-01-01 06:37:36 +0800 Sleep               	Entering Sleep state due to 'Clamshell Sleep':TCPKeepAlive=disabled Using AC (Charge:100%) 229 secs  
+2027-01-01 06:37:37 +0800 PM Client Acks      	Delays to Sleep notifications: [com.apple.bluetooth.sleep is slow(531 ms)] [com.apple.apsd is slow(1113 ms)]           
+2027-01-01 06:41:25 +0800 Wake                	Wake from Deep Idle [CDNVA] : due to LID/Lid Open Using AC (Charge:100%)           
+2027-01-01 06:41:25 +0800 WakeTime            	WakeTime: 2.658 sec                                                        	          
+2027-01-01 06:41:25 +0800 Kernel Client Acks  	Delays to Sleep notifications: [AppleIntelFramebuffer driver is slow(msg: SetState to 1)(529 ms)] 
+2027-01-01 06:41:25 +0800 Kernel Client Acks  	Delays to Wake notifications: [ApplePS2Controller driver is slow(msg: SetState to 2)(496 ms)] [AppleHDADriver driver is slow(msg: SetState to 1)(501 ms)] [AppleIntelFramebuffer driver is slow(msg: SetState to 2)(2571 ms)]           
+2027-01-01 06:49:21 +0800 Sleep               	Entering Sleep state due to 'Clamshell Sleep':TCPKeepAlive=disabled Using AC (Charge:100%) 116 secs  
+2027-01-01 06:49:22 +0800 PM Client Acks      	Delays to Sleep notifications: [com.apple.bluetooth.sleep is slow(533 ms)] [com.apple.apsd is slow(1479 ms)]           
+2027-01-01 06:51:17 +0800 Wake                	Wake from Deep Idle [CDNVA] : due to LID/Lid Open Using AC (Charge:100%)           
+2027-01-01 06:51:17 +0800 WakeTime            	WakeTime: 2.627 sec                                                        	          
+2027-01-01 06:51:17 +0800 Kernel Client Acks  	Delays to Sleep notifications: [AppleIntelFramebuffer driver is slow(msg: SetState to 1)(1591 ms)] [aTrustAgent timed out(30000 ms)] 
+2027-01-01 06:51:17 +0800 Kernel Client Acks  	Delays to Wake notifications: [ApplePS2Controller driver is slow(msg: SetState to 2)(500 ms)] [AppleHDADriver driver is slow(msg: SetState to 1)(499 ms)] [AppleIntelFramebuffer driver is slow(msg: SetState to 2)(2542 ms)]           
+--- ioreg S0ixStandby properties (snapshot) ---
+      "EC GPE now" = "enabled"
+      "DSM AMD mask" = 0
+      "Lid device" = "\_SB.LID: _PRW GPE 0x6e, PRW0 none"
+      "Sleep count" = 1
+      "Last sleep type" = 7
+      "Last SLP_S0 blockers at halt" = ("SPI/eSPI","SPA","GBE","CSE","CNVI")
+      "DSM Intel mask" = 127
+      "HDA PCI PM" = "00:1f.3 8086:06c8: on (-s0ixhdapm, CGCTL mask 0x00fb09ff), PGCTL 0x0000001b, CGCTL 0x00000000"
+      "Wi-Fi PCI power state" = "at sleep action D3 (0x000b), at wake action D3 (0x000b)"
+      "Wi-Fi PCI PM" = "00:14.3 8086:06f0: D3 for sleep enabled (0x0)"
+      "DSM function filter" = "0xffffffff"
+      "EC GPE at last halt" = "disabled by macOS"
+      "DSM enabled" = Yes
+      "Last wake source" = "GPE 0x24, GPE 0x6e (EC)"
+      "Last DSM entry/exit" = Yes
+      "EC filter" = "on (-s0ixecfilter): EC GPE 0x6e, EC ports 0x66/0x62 (default), SCI GSI 9, xAPIC, MWAIT 1, I/O APIC 1, EC device 1; ignore 01,02,03,05,06,07,08,09,0c,10,11,12,13,15,16,18,19,24,25,26,29,2a,50,51,86,87 (s0ixecignore)"
+      "Root port D3hot last sleep" = "00:1b.0 8086:06c0: before sleep 0x0000, after 0x0003, at wake before restore 0x0003, after restore 0x0000, 1/1 behind in D3hot, ctl1 after 0x40582805; 00:1c.0 8086:06b8: before sleep 0x0000, after 0xffff, at wake before restore 0xffff, after restore 0x0000, 2/6 behind in D3hot, ctl1 after 0x00000000, not applied"
+      "Root port D3hot" = "00:1b.0 8086:06c0: on (-s0ixrpd3), PMCSR 0x0000, 1 function(s) behind: 01:00.0 PM; 00:1c.0 8086:06b8: on (-s0ixrpd3), PMCSR 0x0000, 6 function(s) behind: 03:00.0 PM 04:00.0 PM 04:01.0 PM 04:02.0 PM 07:00.0 PM 05:00.0 PM"
+      "PCI-PM L1.2 (sleep)" = "00:1b.0 -> 01:00.0 15b7:501a: armed with CLKREQ# (-s0ixclkpm) (ctl1 port 0x40582801, device 0x40580001, ctl2 0xb0, threshold 90000 ns); 00:1c.0 -> 03:00.0: no L1 PM Substates"
+      "Live SLP_S0 blockers" = ("XHCI","SPA","GBE","HDA_PGD0","HDA_PGD3","LPSS","SPE","CSE","CNVI")
+      "DSM Microsoft mask" = 0
+      "Wake GPEs armed during halt" = "GPE 0x69, GPE 0x6e (EC)"
+      "PCI-PM L1.2 last sleep" = "1 link(s) set to PCI-PM L1.2 for the halt (CLKREQ# enabled on 1 by -s0ixclkpm), 0 already on, 0 skipped (endpoint not in D3hot)"
+--- DeepIdleInputWake counters ---
+"DeepIdleInputWake" = {"TpArmCount"=0,"TpLineMap"=0,"KeyboardWake"="on","TpIrqSource"=0,"Routed"=1,"KbdStatus"=20,"TpIrq"=0,"LidCheck"="on","Version"="1.1.1","TpEnableRet"=0,"ApicFound"=1,"Wakes"=1,"UserWakeSource"=0,"TpState"=3,"KbdErrors"=64,"KbdCmdBefore"=100,"WakeActions"=1,"TrackpadWake"="on","KeyboardFullWake"="on","TpPin"=0,"KbdIrq"=1,"LidAtWake"=0,"TpMode"=0,"KbdIrqSource"=2,"TpDisableRet"=0,"Sleeps"=1,"KbdAck"=0,"PicModes"=7,"KbdState"=1,"KbdStatusAtWake"=84,"TpPinSource"=0,"WakeAction"=1,"KbdWakeByte"=0,"UserWakeResult"=0,"UserWakePublished"=0,"TpLineAtWake"=0,"TrackpadFullWake"="on","KbdIrqReopen"=0,"TpIrqReopen"=0,"KbdCmdAfter"=101,"WakeActionEarly"=0,"KbdUserWakes"=0,"TpRteAtWake"=0,"TpUserWakes"=0}
+--- ACPI / TB / PEG topology check ---
+NVIDIA (1cb6) IOPCIDevice present: no
+| +-o PEG0@10000  <class IOACPIPlatformDevice, id 0x100000177, !registered, !matched, active, busy 0, retain 12>
+| | +-o PEGP@0  <class IOACPIPlatformDevice, id 0x100000178, !registered, !matched, active, busy 0, retain 16>
+| | +-o PEGP@0  <class IOACPIPlatformDevice, id 0x10000018c, !registered, !matched, active, busy 0, retain 7>
+| | +-o PEGP@0  <class IOACPIPlatformDevice, id 0x10000018e, !registered, !matched, active, busy 0, retain 7>
+| +-o RP01@1c0000  <class IOACPIPlatformDevice, id 0x1000001d6, !registered, !matched, active, busy 0, retain 8>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001d8, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001da, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001dc, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001de, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001e0, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001e2, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001e4, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001e6, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001e8, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001ea, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001ec, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001ee, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001f0, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001f2, !registered, !matched, active, busy 0, retain 7>
+| | +-o PXSX@0  <class IOACPIPlatformDevice, id 0x1000001f4, !registered, !matched, active, busy 0, retain 7>
++-o PEG0@1  <class IOPCIDevice, id 0x1000002f9, registered, matched, active, busy 0 (10 ms), retain 16>
++-o RP01@1C  <class IOPCIDevice, id 0x100000304, registered, matched, active, busy 0 (113 ms), retain 15>
++-o pci8086,15e8@0  <class IOPCIDevice, id 0x100000adc, registered, matched, active, busy 0 (3 ms), retain 9>
+            +-o pci8086,15e9@0  <class IOPCIDevice, id 0x100000add, registered, matched, active, busy 0 (11 ms), retain 13>
+--- log show last 25 min (DarkWake / panel power / GFX0 / wake source) ---
+gpu 0xd006       agdc 0x1000005c5     /AppleIntelFramebufferController/IntelFBClientControl
+gpu 0xd006       gpuc 0x000000000 
+gpu 0xd006 agdpclient 0x000000000 
+gpu 0xd006      accel 0x1000005a1     /IntelAccelerator
+gpu 0xd006      fb0:0 0x1000005a8     /AppleIntelFramebuffer@0
+gpu 0xd006      fb1:1 0x1000005a9     /AppleIntelFramebuffer@1
+gpu 0xd006      fb2:2 0x1000005ab     /AppleIntelFramebuffer@2
+2027-01-01 06:45:54.622 Df kernel[0:7b] PMRD: AppleIntelFramebuffer tag flags 200
+2027-01-01 06:45:54.622 Df kernel[0:7b] PMRD: AppleIntelFramebuffer tag flags 200
+2027-01-01 06:45:54.622 Df kernel[0:7b] PMRD: AppleIntelFramebuffer tag flags 200
+2027-01-01 06:45:54.669 Df kernel[0:395] (AppleIntelCFLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] hwSetPanelPower (state=2)
+2027-01-01 06:45:54.669 Df kernel[0:395] (AppleIntelCFLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] hwSetPanelPowerConfig (value=1)
+2027-01-01 06:45:54.764 Df WindowServer[213:395] [com.apple.CoreDisplay:default] [WARN] - GPU: FB: 3 of 3 opened
+AppleIntelFramebuffer = 3
+Can't get value for key 'AMDFramebuffer'
+Can't get value for key 'AppleParavirtFramebuffer'
+IOFramebufferUserClient = 3
+IOResources: FB_Triage = FB Driver Info :  59 0 ff 54 57 55 57 56
+LER:IORegistryEntryCreateCFProperty(...,AAPL,IOGraphics_LER,...) => NULL
+IORegistryEntryCreateCFProperty(...,AAPL,IOGraphics_LER_Busy_2,...) => NULL
+IORegistryEntryCreateCFProperty(...,AAPL,IOGraphics_LER_RegTag_0,...) => NULL
+IORegistryEntryCreateCFProperty(...,AAPL,IOGraphics_LER_RegTag_1,...) => NULL
+
+LER:IORegistryEntryCreateCFProperty(...,AAPL,IOGraphics_LER,...) => NULL
+IORegistryEntryCreateCFProperty(...,AAPL,IOGraphics_LER_Busy_2,...) => NULL
+IORegistryEntryCreateCFProperty(...,AAPL,IOGraphics_LER_RegTag_0,...) => NULL
+IORegistryEntryCreateCFProperty(...,AAPL,IOGraphics_LER_RegTag_1,...) => NULL
+
+LER:IORegistryEntryCreateCFProperty(...,AAPL,IOGraphics_LER,...) => NULL
+IORegistryEntryCreateCFProperty(...,AAPL,IOGraphics_LER_Busy_2,...) => NULL
+IORegistryEntryCreateCFProperty(...,AAPL,IOGraphics_LER_RegTag_0,...) => NULL
+IORegistryEntryCreateCFProperty(...,AAPL,IOGraphics_LER_RegTag_1,...) => NULL
+
+IOResources: Triage = 0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20
+IOResources: IOAFTriage-IGPU = 0102030405060708090a0b0c0d0e0f101112131415161718191a
+2027-01-01 06:46:04.539 Df kernel[0:71e] (AppleGraphicsDeviceControl) AGDCC: Unauthorized client 'PerfPowerServices' blocked (IOService:/AppleACPIPlatformExpert/PCI0@0/AppleACPIPCI/IGPU@2/AppleIntelFramebufferController/IntelFBClientControl)
+2027-01-01 06:46:49.088 Df powerd[117:e55] [com.apple.powerd:adaptiveDisplay] Denying darkwake for proximity as feature is disabled. proxEnableFlags:0x0
+2027-01-01 06:46:59.791 Df powerd[117:e55] [com.apple.powerd:sleepWake] vm.darkwake_mode: 0 -> 0
+2027-01-01 06:48:52.802 Df powerd[117:44fd] [com.apple.powerd:sleepWake] vm.darkwake_mode: 0 -> 0
+2027-01-01 06:48:52.812 Df powerd[117:44fd] [com.apple.powerd:assertions] Process powerd.117 Created InternalPreventSleep "com.apple.powermanagement.darkwakelinger" age:00:00:00  id:55834608559 [System: PrevIdle DeclUser SysAct SRPrevSleep kCPU kDisp]
+2027-01-01 06:48:54.018 Df kernel[0:857] (AppleIntelCFLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] hwSetPanelPower (state=0)
+2027-01-01 06:48:54.018 Df kernel[0:857] (AppleIntelCFLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] hwSetPanelPowerConfig (value=1)
+2027-01-01 06:49:06.122 Df powerd[117:44fd] [com.apple.powerd:assertions] Process powerd.117 TimedOut InternalPreventSleep "com.apple.powermanagement.darkwakelinger" age:00:00:13  id:55834608559 [System: PrevIdle DeclUser SRPrevSleep kCPU kDisp]
+2027-01-01 06:49:21.147 Df kernel[0:7b] PMRD: DarkWake: sleepASAP 1, clamshell closed 1, disabled 0/0, desktopMode 0, ac 1
+2027-01-01 06:49:21.150 Df powerd[117:38b] [com.apple.powerd:sleepWake] Entering Sleep state due to 'Clamshell Sleep'
+2027-01-01 06:49:22.630 Df powerd[117:508a] [com.apple.powerd:adaptiveDisplay] Denying darkwake for proximity as feature is disabled. proxEnableFlags:0x0
+2027-01-01 06:49:22.745 Df kernel[0:7b] PMRD: power clamp enabled AppleIntelFramebuffer 1000005a8, pendingCap 0x0, ps 0, cflags 0x9
+2027-01-01 06:49:22.755 Df kernel[0:7b] PMRD: power clamp enabled AppleIntelFramebuffer 1000005a9, pendingCap 0x0, ps 0, cflags 0x9
+2027-01-01 06:49:22.760 Df kernel[0:7b] PMRD: power clamp enabled AppleIntelFramebuffer 1000005ab, pendingCap 0x0, ps 0, cflags 0x9
+2027-01-01 06:51:15.044 Df kernel[0:7b] PMRD: power clamp removed AppleIntelFramebuffer 1000005a8, pendingCap 0xf, ps 2, cflags 0x2
+2027-01-01 06:51:15.047 Df kernel[0:7b] PMRD: power clamp removed AppleIntelFramebuffer 1000005a9, pendingCap 0xf, ps 2, cflags 0x9
+2027-01-01 06:51:15.047 Df kernel[0:7b] PMRD: power clamp removed AppleIntelFramebuffer 1000005ab, pendingCap 0xf, ps 2, cflags 0x9
+2027-01-01 06:51:15.048 Df powerd[117:38b] [com.apple.powerd:sleepWake] vm.darkwake_mode: 0 -> 0
+2027-01-01 06:51:15.050 Df powerd[117:38b] [com.apple.powerd:sleepWake] vm.darkwake_mode: 0 -> 0
+2027-01-01 06:51:15.142 Df kernel[0:857] (AppleIntelCFLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] hwSetPanelPower (state=2)
+2027-01-01 06:51:15.142 Df kernel[0:857] (AppleIntelCFLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] hwSetPanelPowerConfig (value=1)
+2027-01-01 06:51:17.531 Df kernel[0:857] (AppleIntelCFLGraphicsFramebuffer) [IGFB][ERROR  ] hwSetPanelPower : Timeout powering ON the panel!!
+2027-01-01 06:51:17.531 Df kernel[0:857] (AppleIntelCFLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] hwSetPanelPower (state=2)
+2027-01-01 06:51:17.531 Df kernel[0:857] (AppleIntelCFLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] hwSetPanelPowerConfig (value=1)
+2027-01-01 06:51:17.627 Df powerd[117:38b] [com.apple.powerd:sleepWake] Wake from Deep Idle [CDNVA] : due to LID/Lid Open
+--- Actual DarkWake transitions count in last 3 days (powerd) ---
+DarkWake transitions count: 0
+Timestamp               Ty Process[PID:TID]
+=== end of snapshot ===
