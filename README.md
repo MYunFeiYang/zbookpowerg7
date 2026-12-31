@@ -29,10 +29,10 @@
 
 ## 引导参数（boot-args）
 
-`EFI/oc/config.plist` 的 `NVRAM → Add → 7C436110-AB2A-4BBB-A880-FE41995C9F82 → boot-args` 当前共 28 项（2026-12-29：移除了诊断项 `-s0ixpcidump`，加入实验项 `-s0ixrpd3` 与 `-s0ixhdaearly`；下次重启由 OpenCore 注入生效），逐字为：
+`EFI/oc/config.plist` 的 `NVRAM → Add → 7C436110-AB2A-4BBB-A880-FE41995C9F82 → boot-args` 当前共 30 项（2026-12-29：移除了诊断项 `-s0ixpcidump`，加入实验项 `-s0ixrpd3` 与 `-s0ixhdaearly`；2026-12-31：参照 RumiDaNeko 的 EliteBook 840 G7 EFI 加入 `-itlwmlidwake`、`-itlawdlunassoc`；下次重启由 OpenCore 注入生效），逐字为：
 
 ```text
--igfxblr -igfxblt -igfxhdmidivs igfxonlnfbs=0 igfxrpsc=1 -amfipassbeta -lilubetaall revpatch=sbvmm rtcfx_exclude=0E-FF keepsyms=1 -vi2c-force-polling -btlfxallowanyaddr -tgldmiclilu -btleadv -s0ixdebug cstates=0x1ff -s0ixlanpm -s0ixlans0ix -s0ixlanphyreach -s0ixhdapm s0ixhdapg=0 -s0ixwifipm -s0ixd3 -s0ixlpssd3 -s0ixl12 -s0ixclkpm -s0ixrpd3 -s0ixhdaearly
+-igfxblr -igfxblt -igfxhdmidivs igfxonlnfbs=0 igfxrpsc=1 -amfipassbeta -lilubetaall revpatch=sbvmm rtcfx_exclude=0E-FF keepsyms=1 -vi2c-force-polling -btlfxallowanyaddr -tgldmiclilu -btleadv -s0ixdebug cstates=0x1ff -s0ixlanpm -s0ixlans0ix -s0ixlanphyreach -s0ixhdapm s0ixhdapg=0 -s0ixwifipm -s0ixd3 -s0ixlpssd3 -s0ixl12 -s0ixclkpm -s0ixrpd3 -s0ixhdaearly -itlwmlidwake -itlawdlunassoc
 ```
 
 - **`igfxonlnfbs=0`**：只针对匹配的内建 framebuffer 生效，不吞掉外接屏的真实检测。当前配置**没有** `igfxonln=1`；不要把旧记录里的 `igfxonln=1` 加回来，它曾与外接输出冲突并诱发泛红。
@@ -51,6 +51,8 @@
 - **`-s0ixhdaearly`（本机自加，2026-12-29 14:46 部署、15:03 重启后生效；两个自然样本后未获证实）**：boot-arg（默认关，需配合 `-s0ixhdapm`），把 PGCTL `0x44` / CGCTL `0x48` 的写入从 `IOPlatformSleepAction`（此时 `00:1f.3` 已进 D3hot）提前到开机 D0 阶段的 `setupHdaPM()`，睡眠动作不再写、唤醒也不还原；用于验证维护者在 issue #22 的「门控写入时序」假设。实测：12-29 21:23:59→12-30 08:58:05（41646 s）过夜样本 `Last SLP_S0 blockers at halt` 无 `HDA_PGD0/PGD3`；但 12-30 12:03:19→12:42:47（2368 s）第二个样本在睡眠动作时 `PGCTL 0x00000000`、`CGCTL 0x007b09ff`（PMCSR D3 `0x000b`）却重新出现 `HDA_PGD0/PGD3`（gating word `6ced97060000701c`，前次 `6cff97060000701c`）；且本次开机 `setupHdaPM()` 的写入是空操作（读到的已是 0 / 0x7b09ff）。⇒ 预写这两个值不足以让 HDA 门控，假设未获证实（1 正 1 反）；不再加变量，只继续攒自然样本。收益上限仅 `HDA_PGD0/PGD3`，不改变 PC3。回滚：删该参数（或换回 `S0ixStandby.kext.bak-20261229-1445`）。
 - **`-s0ixpcidump`（已移除，2026-12-29）**：12-28 为抓 at-sleep PCI 快照临时加入的只读诊断项；上游维护者在 issue #22 怀疑其 `hdaSleep()` 之后对 `00:1f.3` 的配置空间读取会干扰 HDA 门控（先例 #14 ThinkPad E16）。删除后 13:52 自动 Idle Sleep 仍出现 `HDA_PGD0/PGD3` ⇒ 读取干扰不是唯一原因，属门控时序依赖（见 [PCIDUMP 移除记录](docs/s0ix-pcidump-removed-2026-12-29.md)）。
 - **`cstates=0x1ff`**：核心空闲状态控制。改后实测核心进入 C7（CC7 100%、`core_mw=0`），整机实测收益见下；它不控制包级是否进入 PC10。
+- **`-itlwmlidwake`（2026-12-31 加入，未重启验证）**：ForbiddenItlwm 0.8.0-alpha.2 自带的可选开关（Tahoe/Sequoia 构建）：合盖 Deep Idle 后开盖时，驱动在 macOS 上电之前就启动 Wi‑Fi 并等固件就绪最多 1 s，随后仍由 macOS 选网并加入。上游报告称开盖后自动重连从 256 s 降到约 10 s；需要 LID 信息（本机 `SSDT-LID-G7` 提供）。本机加入前的开盖唤醒日志（`pmset` 记 `Wake from Deep Idle ... PWRB/Lid Open`）Wi‑Fi 重连时间未单独量过，效果待下次自然开盖唤醒后用 `ItlwmLidWakeState` / `log show` 核对。
+- **`-itlawdlunassoc`（2026-12-31 加入，未重启验证）**：ForbiddenItlwm 0.8.0-alpha.2 自带的可选开关（Tahoe/Sequoia，`AIRPORT_WCL` 非 MLD 卡；本机 AX201 属于此类）：允许 AWDL 监听在 Wi‑Fi 开着但未关联 AP 时工作，从而**没有连 Wi‑Fi 也能隔空投送**；5 GHz 信道仍需附近信标或 `itlwm_cc` 提供监管信息。加入前本机只在已连 Wi‑Fi 时验证过 AWDL/隔空投送可用。
 
 ## 睡眠、功耗与使用策略
 
