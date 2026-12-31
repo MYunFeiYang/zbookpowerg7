@@ -9,9 +9,6 @@
 #   ./oc-setup.sh install-all          # 推荐：pmset + 耳麦切换
 #   ./oc-setup.sh status               # 查看已安装项
 #   ./oc-setup.sh pmset                # 仅收紧 pmset
-#   ./oc-setup.sh mic install
-#   ./oc-setup.sh lid install
-#   ./oc-setup.sh tb lite             # 雷电实验档（无 force-power）
 #   ./oc-setup.sh esp install          # 开机挂载 ESP（需 sudo）
 
 set -euo pipefail
@@ -44,12 +41,14 @@ Commands:
   pmset                    收紧睡眠 pmset（需 sudo，系统更新后可重跑）
   status                   显示各组件安装/配置状态
 
-  mic install|uninstall    耳麦输入自动切换（MicFix + MicInputSwitch）
-  tb off|on|lite|status  雷电档位（改 config.plist，需同步 ESP 并重启）
   lid install|uninstall    合盖延迟关机（install 支持 --skip-pmset）
   esp install|uninstall    开机自动挂载 ESP（需 sudo）
 
 子命令会调用同目录下的具体脚本，也可单独运行那些脚本。
+
+已退役子命令（明确报错，避免误用破坏当前配置）：
+  mic                     旧耳麦方案（MicFix + MicInputSwitch），已由 TGLDmic 0.6.4 取代
+  tb                      旧雷电档位切换，当前雷电固定屏蔽（SSDT-thunderbolt-nhi-disable）
 
 示例:
   $0 install-all
@@ -90,19 +89,17 @@ cmd_status() {
   pmset -g custom 2>/dev/null | grep -E 'powernap|womp|standby|tcpkeepalive' | sed 's/^/  /' || true
   echo ""
 
-  echo "[mic] MicFix + MicInputSwitch"
+  echo "[mic] 内建数字麦（当前方案）"
+  echo "  合并版 TGLDmic 0.6.4 + Lilu + -tgldmiclilu；旧 MicFix/MicInputSwitch 已退役"
   for label in com.WingLim.MicFix com.oc.micinputswitch; do
     if agent_running "$label"; then
-      echo "  $label  running"
-    else
-      echo "  $label  not installed"
+      echo "  警告：遗留 LaunchAgent $label 仍在运行"
     fi
   done
   echo ""
 
-  echo "[tb] 雷电档位"
-  bash "${SCRIPT_DIR}/tb-thunderbolt-profile.sh" status | sed 's/^/  /'
-  echo "  切换: $0 tb off|on|lite（改后同步 ESP 并重启）"
+  echo "[tb] 雷电（固定屏蔽）"
+  echo "  SSDT-thunderbolt-nhi-disable.aml + 双 block；旧 tb 档位切换已退役"
   echo ""
 
   echo "[lid] 合盖关机"
@@ -129,19 +126,17 @@ cmd_install_all() {
     echo "  请直接运行: $0 install-all" >&2
     exit 1
   fi
-  echo "==> install-all: pmset + mic"
+  echo "==> install-all: pmset（耳麦已由 TGLDmic 0.6.4 提供，不再安装旧 MicFix）"
   echo ""
   bash "${SCRIPT_DIR}/pmset-reduce-wake.sh"
   echo ""
-  bash "${SCRIPT_DIR}/install-mic-auto-switch.sh"
   echo ""
   echo "==> install-all 完成。查看状态: $0 status"
 }
 
 cmd_uninstall_all() {
   need_macos
-  echo "==> uninstall-all: mic（pmset 保持当前值）"
-  bash "${SCRIPT_DIR}/uninstall-mic-auto-switch.sh" || true
+  echo "==> uninstall-all: 无操作（旧 MicFix 已退役，pmset 保持当前值）"
   echo ""
   echo "pmset 未自动还原。若需恢复默认睡眠策略请自行调整 pmset。"
 }
@@ -168,15 +163,16 @@ main() {
       exec bash "${SCRIPT_DIR}/pmset-reduce-wake.sh" "$@"
       ;;
     mic)
-      need_macos
-      case "${1:-}" in
-        install)  shift; exec bash "${SCRIPT_DIR}/install-mic-auto-switch.sh" "$@" ;;
-        uninstall) exec bash "${SCRIPT_DIR}/uninstall-mic-auto-switch.sh" "$@" ;;
-        *) echo "Usage: $0 mic install|uninstall" >&2; exit 1 ;;
-      esac
+      echo "ERROR: mic 子命令已退役（旧 MicFix/MicInputSwitch 方案）。" >&2
+      echo "  当前内建数字麦由合并版 TGLDmic 0.6.4 + Lilu + -tgldmiclilu 提供，" >&2
+      echo "  无需安装额外 LaunchAgent；不要再运行 install-mic-auto-switch.sh。" >&2
+      exit 1
       ;;
     tb)
-      exec bash "${SCRIPT_DIR}/tb-thunderbolt-profile.sh" "$@"
+      echo "ERROR: tb 子命令已退役（旧雷电档位切换会引用已移除的 SSDT）。" >&2
+      echo "  当前雷电固定屏蔽：SSDT-thunderbolt-nhi-disable.aml + 双 block；" >&2
+      echo "  不要再运行 tb-thunderbolt-profile.sh 修改 config.plist。" >&2
+      exit 1
       ;;
     lid)
       need_macos
