@@ -144,11 +144,11 @@
 			</dict>
 			<dict>
 				<key>Comment</key>
-				<string>PRW0 on \_SB.LID -&gt; EC GPE 0x6e (macOS arms it for S0 wake); pair with -s0ixecfilter + s0ixecignore</string>
+				<string>_PRW on \_SB.LID -&gt; EC GPE 0x6e (lid has none; Darwin 0x03, other 0); pair with -s0ixecfilter + s0ixecignore</string>
 				<key>Enabled</key>
 				<true/>
 				<key>Path</key>
-				<string>SSDT-LID-PRW0.aml</string>
+				<string>SSDT-LIDWAKE.aml</string>
 			</dict>
 		</array>
 		<key>Delete</key>
