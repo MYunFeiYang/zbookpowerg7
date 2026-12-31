@@ -1,0 +1,21 @@
+﻿{
+    "original":  {
+                     "vdb":  0,
+                     "sac":  0,
+                     "hvci":  0
+                 },
+    "note":  "bit31 cleared 2026-12-29 18:43; PMC bit-level capture skipped after 18:36 bugcheck; SleepStudy battery34m saved.",
+    "rw":  "D:\\workplace\\zbookpowerg7\\tools\\windows-pmc-kit\\Rw.exe",
+    "pre":  {
+                "SLP_S0_DBG0":  "0x0000003E",
+                "SLP_S0_DBG1":  "0x00000ACB",
+                "SLP_S0_DBG2":  "0x0000128A",
+                "SLP_S0_RES":  "0x00000000",
+                "PPRSR0":  "0x00681E03",
+                "PPRSR1":  "0xE38FB700",
+                "PPFEAR0":  "0xFF97E1FC",
+                "PPFEAR1":  "0xFC7448FF",
+                "SLP_S0_DBG0_ARMED":  true
+            },
+    "phase":  "pre"
+}

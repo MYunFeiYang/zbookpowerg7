@@ -1,0 +1,27 @@
+﻿{
+    "sleepstudy":  "C:\\Users\\27283\\Desktop\\zbook-power-check\\sleepstudy-pmc.xml",
+    "pre":  {
+                "SLP_S0_DBG0":  "0x00000036",
+                "SLP_S0_DBG1":  "0x00000BCB",
+                "SLP_S0_DBG2":  "0x0000128A",
+                "SLP_S0_RES":  "0x00000000",
+                "PPRSR0":  "0x00681E83",
+                "PPRSR1":  "0xE38FB700",
+                "SLP_S0_DBG0_ARMED":  true
+            },
+    "res_delta":  "0x00000000",
+    "phase":  "done",
+    "original":  {
+                     "vdb":  0,
+                     "sac":  0,
+                     "hvci":  0
+                 },
+    "post":  {
+                 "SLP_S0_DBG0":  "0x8000003F",
+                 "SLP_S0_DBG1":  "0x00001BDF",
+                 "SLP_S0_DBG2":  "0x000032AA",
+                 "SLP_S0_RES":  "0x00000000",
+                 "PPRSR0":  "0x00685E83",
+                 "PPRSR1":  "0xE38FB700"
+             }
+}

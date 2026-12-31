@@ -2,7 +2,7 @@
 
 面向 **HP ZBook Power G7**（Intel Comet Lake、10 代移动平台）的 OpenCore Hackintosh 配置。
 
-最后更新：**2026-12-28**。当前实测系统为 **macOS 26.7.5（25G450）**。本文记录仓库内 `EFI/oc/` 的当前配置与已核实行为；**实际生效的配置以 `EFI/oc/config.plist` 为准**，系统升级或改配置后需重新核对。
+最后更新：**2026-12-31**。当前实测系统为 **macOS 26.7.5（25G450）**。本文记录仓库内 `EFI/oc/` 的当前配置与已核实行为；**实际生效的配置以 `EFI/oc/config.plist` 为准**，系统升级或改配置后需重新核对。
 
 ## 当前配置概览
 
@@ -47,8 +47,8 @@
 - **`-btleadv`**：`BTLEAdvFixup 0.9.15` 所需；与 Intel 蓝牙固件加载是不同组件。
 - **`-s0ixdebug`**：S0ixSleep 的诊断/旁路参数，与 PMCDump、TBTSleep 同属睡眠诊断/研究工具。只确认字面量保留；相关运行时调试设置重启即失效，不代表已写入持久寄存器或已实现包级省电。
 - **`-s0ixlanpm -s0ixlans0ix -s0ixlanphyreach -s0ixhdapm s0ixhdapg=0 -s0ixwifipm -s0ixd3 -s0ixlpssd3 -s0ixl12 -s0ixclkpm`**：S0ixStandby 的睡眠门控组（0.10.23 上定稿 2026-12-25，0.12.0 沿用）。`s0ixhdapg=0` 让 HDA 在 Deep Idle halt 时 PGCTL 0x1b→0（醒后恢复 0x1b），halt blocker 少 `HDA_PGD0/HDA_PGD3`，见 [HDA 门控实测](docs/sleep-hdapg-result-2026-12-25.md)。`-s0ixlanulp`（仅 ADP+ I219 gen2）、`-s0ixishpm`（本机无 ISH）、SATA 三参数（本机无 SATA）与 `-s0ixtpmidle`（本机 dTPM）不适用，未开。
-- **`-s0ixrpd3`（实验，2026-12-29）**：本机在 0.12.0 源码上自加的 boot-arg（默认关），只对「次级总线上每个功能都已在 D3hot」的 PCH PCIe 根端口生效：Deep Idle halt 时把该根端口自己写进 D3hot，wake 动作最先恢复 D0（若 header 被复位则还原）。已实测 `00:1b.0`（SPE 组 → NVMe `01:00.0`）整晚 D3hot + L1.2 armed、唤醒干净恢复 D0；13:52 自动 Idle Sleep 时 `00:1c.0`（SPA 组 → Thunderbolt 链）6/6 下游全 D3hot 时也生效并干净恢复。但两种情况下 SPA/SPE 仍未门控、包级仍 PC3 100 / PC10 0，证伪「根端口留 D0 阻断 SPA/SPE」。见 [SPA/SPE 静态功课](docs/s0ix-spa-spe-static-2026-12-29.md) 与 [PCIDUMP 移除记录](docs/s0ix-pcidump-removed-2026-12-29.md)。
-- **`-s0ixhdaearly`（实验，2026-12-29 14:46 部署，未重启）**：本机自加的 boot-arg（默认关，需配合 `-s0ixhdapm`）。把 PGCTL `0x44` / CGCTL `0x48` 的写入从 `IOPlatformSleepAction`（此时 `00:1f.3` 已进 D3hot）提前到开机与唤醒后的 D0 阶段（`setupHdaPM()`），睡眠动作不再写；用于验证维护者在 issue #22 的「门控写入时序」假设。回滚：删掉该参数即恢复原行为（也可换回 `S0ixStandby.kext.bak-20261229-1445`）。收益上限仅 `HDA_PGD0/PGD3` 两个 blocker，不会改变 PC3。
+- **`-s0ixrpd3`（本机自加，2026-12-29 起长期保留）**：本机在 0.12.0 源码上自加的 boot-arg（默认关），只对「次级总线上每个功能都已在 D3hot」的 PCH PCIe 根端口生效：Deep Idle halt 时把该根端口自己写进 D3hot，wake 动作最先恢复 D0（若 header 被复位则还原）。已实测 `00:1b.0`（SPE 组 → NVMe `01:00.0`）整晚 D3hot + L1.2 armed、唤醒干净恢复 D0；13:52 自动 Idle Sleep 时 `00:1c.0`（SPA 组 → Thunderbolt 链）6/6 下游全 D3hot 时也生效并干净恢复。但两种情况下 SPA/SPE 仍未门控、包级仍 PC3 100 / PC10 0，证伪「根端口留 D0 阻断 SPA/SPE」。见 [SPA/SPE 静态功课](docs/s0ix-spa-spe-static-2026-12-29.md) 与 [PCIDUMP 移除记录](docs/s0ix-pcidump-removed-2026-12-29.md)。
+- **`-s0ixhdaearly`（本机自加，2026-12-29 14:46 部署、15:03 重启后生效；两个自然样本后未获证实）**：boot-arg（默认关，需配合 `-s0ixhdapm`），把 PGCTL `0x44` / CGCTL `0x48` 的写入从 `IOPlatformSleepAction`（此时 `00:1f.3` 已进 D3hot）提前到开机 D0 阶段的 `setupHdaPM()`，睡眠动作不再写、唤醒也不还原；用于验证维护者在 issue #22 的「门控写入时序」假设。实测：12-29 21:23:59→12-30 08:58:05（41646 s）过夜样本 `Last SLP_S0 blockers at halt` 无 `HDA_PGD0/PGD3`；但 12-30 12:03:19→12:42:47（2368 s）第二个样本在睡眠动作时 `PGCTL 0x00000000`、`CGCTL 0x007b09ff`（PMCSR D3 `0x000b`）却重新出现 `HDA_PGD0/PGD3`（gating word `6ced97060000701c`，前次 `6cff97060000701c`）；且本次开机 `setupHdaPM()` 的写入是空操作（读到的已是 0 / 0x7b09ff）。⇒ 预写这两个值不足以让 HDA 门控，假设未获证实（1 正 1 反）；不再加变量，只继续攒自然样本。收益上限仅 `HDA_PGD0/PGD3`，不改变 PC3。回滚：删该参数（或换回 `S0ixStandby.kext.bak-20261229-1445`）。
 - **`-s0ixpcidump`（已移除，2026-12-29）**：12-28 为抓 at-sleep PCI 快照临时加入的只读诊断项；上游维护者在 issue #22 怀疑其 `hdaSleep()` 之后对 `00:1f.3` 的配置空间读取会干扰 HDA 门控（先例 #14 ThinkPad E16）。删除后 13:52 自动 Idle Sleep 仍出现 `HDA_PGD0/PGD3` ⇒ 读取干扰不是唯一原因，属门控时序依赖（见 [PCIDUMP 移除记录](docs/s0ix-pcidump-removed-2026-12-29.md)）。
 - **`cstates=0x1ff`**：核心空闲状态控制。改后实测核心进入 C7（CC7 100%、`core_mw=0`），整机实测收益见下；它不控制包级是否进入 PC10。
 
@@ -61,6 +61,7 @@
 - **未解决的包级限制**：12-21 夜间采样中封装仍为 PC3，未观察到 PC6–PC10，SLP_S0 断言计数为 0。Deep Idle 的可用不等于包级进入 PC10，也不要把理论值当作已获得收益。
 - **平台能力已由 Windows 实测证实（2026-12-24，优先级高于上面旧结论）**：同机同 BIOS 在 Windows 下合盖睡眠 20 分 26 秒，HW DRIPS **98.47%**、平均 **0.646 W**、仅开盖唤醒（[结果](docs/windows-sleep-test-result-2026-12-24.md)）。⇒ 平台/BIOS/EC **支持深 S0ix，不是硬件问题**；包级停在 PC3 是 macOS 侧（驱动/IP 没让 PCH 的 IOSF fabric 完成 block）。注意该次 Windows 是 ACS 默认的「待机网络静默」模式（Wi-Fi 开着，睡着时系统静默网络，唤醒立即可用）。
 - 以上整机功率是拔电过夜对照，不是墙插待机功耗，也不是“每小时掉电百分之几”。如需重新计量，分别记录拔电睡眠前后的电池容量与时长，同口径对比，避免与 AC 睡眠或 CPU 包功率混算。
+- **S0ix 现状（2026-12-30 收口）**：上游维护者在 issue #22 确认根因是 CSME 的 D0i3 握手（本机 `00:16.0 8086:6e0` 已由 `AppleIntelMEIDriver` 匹配，但 macOS 不走 Linux 式 `mei_stop` → HBM PGI/`H_D0I3C`），S0ixStandby 无法从外部驱动；`Last SLP_S0 blockers at halt` 始终是 `SPA/GBE/SPE/CSE/CNVI`（± `HDA_PGD0/PGD3`），PC3 100% / PC10 0、SLP_S0 计数 0。macOS 侧已无已知参数/kext 手段，详见 [S0ix 现状汇总](docs/s0ix-status-2026-12-30.md)。
 
 ## 雷电与脚本状态
 
