@@ -8,7 +8,7 @@
 |---|---|---|
 | `SSDT-dGPU-PowerOff-Darwin.aml` 启用；P620 在 macOS 下不工作（README.md:13/93） | 无 NVIDIA `IOPCIDevice` 枚举；00:01.0 PEG0 无下游设备；`Last SLP_S0 blockers at halt` 无 PEG/NVIDIA；12-28 后无新 panic | 配置一致。但系统卷 `/Library/Extensions/` 留有 4 个 10.13 NVIDIA Web Driver v10.3.3 残留 kext（`NVDAGM100HalWeb`、`NVDAGP100HalWeb`、`NVDAResmanWeb`、`NVDAStartupWeb`），12-31 每次启动被 `kernelmanagerd` 报 `invalid codeful kernel extension in the restricted lookup table` 4 条；未加载、不在 EFI 内 |
 
-处理：阶段 B 已备份 15 MB 到 `docs/backups/nvda-weblegacy-20261231/`（EFI 外、gitignore），并从 `/Library/Extensions/` 删除这 4 个 kext；仅消除启动日志噪声，与 EFI、睡眠功耗无关。下次自然启动可复核报错消失。
+处理：阶段 B 已从 `/Library/Extensions/` 删除这 4 个 kext（用户明确不需要备份）；仅消除启动日志噪声，与 EFI、睡眠功耗无关。下次自然启动可复核报错消失。
 
 ## 2. 雷电屏蔽
 
