@@ -233,3 +233,6 @@ NVIDIA (1cb6) IOPCIDevice present: no
 2027-01-01 06:30:29.302 Df kernel[0:84d] (AppleIntelCFLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] hwSetPanelPowerConfig (value=1)
 2027-01-01 06:30:29.380 Df powerd[117:9b8e] [com.apple.powerd:sleepWake] Wake from Deep Idle [CDNVA] : due to LID/Lid Open
 --- Actual DarkWake transitions count in last 3 days (powerd) ---
+DarkWake transitions count: 0
+Timestamp               Ty Process[PID:TID]
+=== end of snapshot ===
