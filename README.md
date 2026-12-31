@@ -9,7 +9,7 @@
 | 项目 | 当前情况 |
 |------|----------|
 | 机型 / SMBIOS | HP ZBook Power G7；`MacBookPro16,4` |
-| 处理器 / 核显 | Intel Core i7-10750H（6 核 12 线程）；Intel UHD 630，仅使用核显。当前 `EFI/oc/Kexts` 与 `config.plist` 为这份 EFI 自带的版本，`config.plist` 中 `Kernel → Add` 启用 **32 项**（28 个独立 kext + 4 个子插件） |
+| 处理器 / 核显 | Intel Core i7-10750H（6 核 12 线程）；Intel UHD 630，仅使用核显。当前 `EFI/oc/Kexts` 与 `config.plist` 为这份 EFI 自带的版本，`config.plist` 中 `Kernel → Add` 启用 **33 项**（29 个独立 kext + 4 个子插件；2026-12-31 新增 DeepIdleInputWake.kext） |
 | 独显 | NVIDIA Quadro P620（Pascal）。现代 macOS 不支持该 GPU，配置不依赖它提供显示或计算；已核实现运行态 ioreg 不枚举 NVIDIA 设备。ACPI 中保留 `SSDT-dGPU-PowerOff-Darwin.aml` |
 | 引导器 | OpenCore **1.0.9(Mod)**，第三方构建；未使用 OCLP。`SecureBootModel=Disabled`、`Vault=Optional`、`AuthRestart=False`、`ScanPolicy=0`，`csr-active-config=ff0f0000`（即 `0x0FFF`，SIP 全关） |
 | 有线网络 | Intel I219-LM → `IntelMausi.kext 1.0.9` |
@@ -25,14 +25,14 @@
 | 存储 | 仓库历史记录为 WD Blue SN570；`NVMeFix 1.1.4` 保留。更换硬盘或升级系统后请重新回归测试 |
 | HDMI 外接输出 | 当前 `config.plist` 为 HDMI 直出（`framebuffer-con1-type=00080000`、`enable-hdmi20=01000000` 等），并非靠 `preferred-lspcon-mode=0` 键切换。`hdmi-recolor` 是可选的重训兜底工具，本机当前已安装并常驻；详见 [HDMI 说明](hdmi-recolor/README.md) |
 
- `EFI/oc/Kexts` 自带的其余关键组件：Lilu 1.7.3、VirtualSMC / SMCProcessor / SMCSuperIO / SMCBatteryManager 1.3.9、WhateverGreen 1.7.2、S0ixStandby 0.12.0（2026-12-28 由 0.10.23 升级，2026-12-24 起启用，S0ixSleep 0.1.8 保留但已禁用；2026-12-29 起 kext 为本地实验构建：上游 0.12.0 源码 + `-s0ixrpd3` 与 `-s0ixhdaearly` 补丁，md5 `7feba5107ca506a649f2a52b93ea808b`，原版备份 `S0ixStandby.kext.bak-20261229-1145`，前一实验版备份 `S0ixStandby.kext.bak-20261229-1445`）、RTCMemoryFixup 1.0.8、ECEnabler 1.0.6、AMFIPass 1.4.1、CpuTscSync 1.1.3、RestrictEvents 1.1.7、PMCDump 1.6.3、TBTSleep 0.1.0、BrightnessKeys（`Info.plist` 未提供短版本号，不在此猜版本）。以上为从当前 EFI 核实的随附版本；部分 acidanthera 组件版本高于其公开 release 标签，属于后续开发/修改构建，不据此推断上游“最新版本”或升级收益。SimpleHDA 与 ForbiddenItlwm 的 `MaxKernel` 为 `25.99.99`，升级到下一代 Darwin 大版本前应等上游适配，而不是只改 `MaxKernel`。
+ `EFI/oc/Kexts` 自带的其余关键组件：Lilu 1.7.3、VirtualSMC / SMCProcessor / SMCSuperIO / SMCBatteryManager 1.3.9、WhateverGreen 1.7.2、S0ixStandby 0.12.0（2026-12-28 由 0.10.23 升级，2026-12-24 起启用，S0ixSleep 0.1.8 保留但已禁用；2026-12-29 起 kext 为本地实验构建：上游 0.12.0 源码 + `-s0ixrpd3` 与 `-s0ixhdaearly` 补丁，md5 `7feba5107ca506a649f2a52b93ea808b`，原版备份 `S0ixStandby.kext.bak-20261229-1145`，前一实验版备份 `S0ixStandby.kext.bak-20261229-1445`）、RTCMemoryFixup 1.0.8、ECEnabler 1.0.6、AMFIPass 1.4.1、CpuTscSync 1.1.3、RestrictEvents 1.1.7、PMCDump 1.6.3、TBTSleep 0.1.0、BrightnessKeys（`Info.plist` 未提供短版本号，不在此猜版本）。以上为从当前 EFI 核实的随附版本；部分 acidanthera 组件版本高于其公开 release 标签，属于后续开发/修改构建，不据此推断上游“最新版本”或升级收益。SimpleHDA 与 ForbiddenItlwm 的 `MaxKernel` 为 `25.99.99`，升级到下一代 Darwin 大版本前应等上游适配，而不是只改 `MaxKernel`。另有 **DeepIdleInputWake 1.1.1**（2026-12-31 加入，上游 Release 资产，Lilu 插件，bundle id `com.agostino64.DeepIdleInputWake`，md5 `61553c4dcadfa1af3853979677644166`）：让 PS/2 键盘能从 Deep Idle 唤醒，待下次重启验证。
 
 ## 引导参数（boot-args）
 
-`EFI/oc/config.plist` 的 `NVRAM → Add → 7C436110-AB2A-4BBB-A880-FE41995C9F82 → boot-args` 当前共 30 项（2026-12-29：移除了诊断项 `-s0ixpcidump`，加入实验项 `-s0ixrpd3` 与 `-s0ixhdaearly`；2026-12-31：参照 RumiDaNeko 的 EliteBook 840 G7 EFI 加入 `-itlwmlidwake`、`-itlawdlunassoc`；下次重启由 OpenCore 注入生效），逐字为：
+`EFI/oc/config.plist` 的 `NVRAM → Add → 7C436110-AB2A-4BBB-A880-FE41995C9F82 → boot-args` 当前共 31 项（2026-12-29：移除了诊断项 `-s0ixpcidump`，加入实验项 `-s0ixrpd3` 与 `-s0ixhdaearly`；2026-12-31：参照 RumiDaNeko 的 EliteBook 840 G7 EFI 加入 `-itlwmlidwake`、`-itlawdlunassoc`；2026-12-31 晚些：加入 `s0ixhaltgpe=0x6e`，EC GPE 只在 Deep Idle halt 期间 armed；下次重启由 OpenCore 注入生效），逐字为：
 
 ```text
--igfxblr -igfxblt -igfxhdmidivs igfxonlnfbs=0 igfxrpsc=1 -amfipassbeta -lilubetaall revpatch=sbvmm rtcfx_exclude=0E-FF keepsyms=1 -vi2c-force-polling -btlfxallowanyaddr -tgldmiclilu -btleadv -s0ixdebug cstates=0x1ff -s0ixlanpm -s0ixlans0ix -s0ixlanphyreach -s0ixhdapm s0ixhdapg=0 -s0ixwifipm -s0ixd3 -s0ixlpssd3 -s0ixl12 -s0ixclkpm -s0ixrpd3 -s0ixhdaearly -itlwmlidwake -itlawdlunassoc
+-igfxblr -igfxblt -igfxhdmidivs igfxonlnfbs=0 igfxrpsc=1 -amfipassbeta -lilubetaall revpatch=sbvmm rtcfx_exclude=0E-FF keepsyms=1 -vi2c-force-polling -btlfxallowanyaddr -tgldmiclilu -btleadv -s0ixdebug cstates=0x1ff -s0ixlanpm -s0ixlans0ix -s0ixlanphyreach -s0ixhdapm s0ixhdapg=0 -s0ixwifipm -s0ixd3 -s0ixlpssd3 -s0ixl12 -s0ixclkpm -s0ixrpd3 -s0ixhdaearly -itlwmlidwake -itlawdlunassoc s0ixhaltgpe=0x6e
 ```
 
 - **`igfxonlnfbs=0`**：只针对匹配的内建 framebuffer 生效，不吞掉外接屏的真实检测。当前配置**没有** `igfxonln=1`；不要把旧记录里的 `igfxonln=1` 加回来，它曾与外接输出冲突并诱发泛红。
@@ -54,8 +54,11 @@
 - **`-itlwmlidwake`（2026-12-31 加入，未重启验证）**：ForbiddenItlwm 0.8.0-alpha.2 自带的可选开关（Tahoe/Sequoia 构建）：合盖 Deep Idle 后开盖时，驱动在 macOS 上电之前就启动 Wi‑Fi 并等固件就绪最多 1 s，随后仍由 macOS 选网并加入。上游报告称开盖后自动重连从 256 s 降到约 10 s；需要 LID 信息（本机 `SSDT-LID-G7` 提供）。本机加入前的开盖唤醒日志（`pmset` 记 `Wake from Deep Idle ... PWRB/Lid Open`）Wi‑Fi 重连时间未单独量过，效果待下次自然开盖唤醒后用 `ItlwmLidWakeState` / `log show` 核对。
 - **`-itlawdlunassoc`（2026-12-31 加入，未重启验证）**：ForbiddenItlwm 0.8.0-alpha.2 自带的可选开关（Tahoe/Sequoia，`AIRPORT_WCL` 非 MLD 卡；本机 AX201 属于此类）：允许 AWDL 监听在 Wi‑Fi 开着但未关联 AP 时工作，从而**没有连 Wi‑Fi 也能隔空投送**；5 GHz 信道仍需附近信标或 `itlwm_cc` 提供监管信息。加入前本机只在已连 Wi‑Fi 时验证过 AWDL/隔空投送可用。
 
+- **`s0ixhaltgpe=0x6e`（2026-12-31 加入，未重启验证）**：S0ixStandby 0.11.4+ 的实验项。在 Deep Idle halt 前最后一刻把 GPE0 的 0x6e 使能位置 1（本机 EC0 的 `_GPE` = 0x6e，`EC wake` 属性给出 enable 在 I/O 0x187d bit 6），唤醒后恢复原值、状态位留给 macOS 的 GPE 处理。本机 lid 设备 `\_SB.LID` 没有 `_PRW`，macOS 因此没把 EC GPE 算作唤醒源（`Wake GPEs armed during halt` 只有 0x69）；开盖是 EC `_Q0A` → `Notify(LID)`，GPE armed 后应能唤醒。副作用：任何 EC 事件（电池、AC、充电、温度）都可能唤醒，可能带来 dark wake；上游建议配合 `-s0ixecfilter` + `s0ixecignore`（先看 `EC filter log` 确定要忽略的 `_Qxx`）。验证：重启后 `ioreg -c S0ixStandby | grep "Halt GPEs"` 应见 `GPE 0x6e armed by s0ixhaltgpe`；一次合盖睡眠后开盖，看 `Last wake source` 是否含 `GPE 0x6e (EC)` 和 `Halt GPEs last sleep`。
+
 ## 睡眠、功耗与使用策略
 
+- **唤醒来源（2026-12-31 核实）**：现在实际只有电源键能唤醒（`pmset` 记 `PWRB/Lid Open` 或 `PWRB/User`，`Last wake source = PWRBTN, GPE 0x24, GPE 0x6e (EC)`，但开盖不醒；`Wake GPEs armed during halt` 只有 GPE 0x69）。已加入 `s0ixhaltgpe=0x6e`（开盖唤醒）与 `DeepIdleInputWake.kext 1.1.1`（PS/2 键盘按键唤醒，Lilu 插件，上游 Release 资产 md5 `61553c4dcadfa1af3853979677644166`，Kernel → Add 第 34 项、S0ixStandby 之后；触控板是 polling 模式，不能唤醒）。两者都待下次重启验证。
 - 本机只走 **Deep Idle**：S4 休眠与 HBFX 已放弃，S3 被禁用，`hibernatemode=0`。请保持 `SSDT-DeepIdle.aml`、`SSDT-PCI0.LPCB-Wake-AOAC.aml` 等 AOAC/Wake 相关项启用；去掉 Deep Idle 相关配置后合盖只会关屏，没有可用的系统睡眠路径。
 - **建议策略：接电过夜合盖睡眠；拔电过夜直接关机。** 短时间离开仍可合盖睡眠，但电池睡眠确实持续掉电，不是关机。`pmset-reduce-wake.sh` 设置 `womp=0 powernap=0 tcpkeepalive=0 proximitywake=0 standby=0 autopoweroff=0 hibernatemode=0 disksleep=0 disablesleep=0 networkoversleep=0`，电池模式 `lowpowermode=1 powernap=0`。旧功耗数字不再适用。
 - **整机同口径实测**（拔电合盖，整机电池容量法，功率为夜均）：2026-12-10→11 为 **2.483 W / 12.6 小时**；2026-12-21→22 开启 `cstates=0x1ff` 后为 **2.244 W / 11.37 小时**。单段单样本，不能当长期平均值或保证值。按电压统一／库仑效率／各自端点折算，改善约 **0.14–0.24 W（约 6–10%）**；电压归一为 2.482→2.340 W（−0.142 W），库仑效率为 215.8→203.4 mAh/h（−5.8%）。这些是整机实际改善范围。
