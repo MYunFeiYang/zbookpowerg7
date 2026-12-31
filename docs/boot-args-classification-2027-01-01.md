@@ -1,37 +1,45 @@
-# 当前 30 项 boot-args 三分类（2027-01-01，Phase B 第 1 项：仅提交分类结论，不删参数）
+# boot-args 分类（2027-01-01，阶段 B 第 3 项：只提交分类结论，不删参数）
 
-背景：H1（`-s0ixhdaearly`）已通过 5+5 轮受控 A/B 证明无收益并**单独**从配置移除（当前 30 项已在 NVRAM、仓库 `config.plist`、ESP 三处生效）。以下为剩余 **30 项**的分类，本轮**不改动任何其他参数**。
+依据：`config.plist` 实机生效基线（A 组基线含 `-s0ixhdaearly` 时为 31 项，约 497 B；当前为 B 组 A/B 暂存的 30 项，不含 `-s0ixhdaearly`）。
+以下分类按“基线 31 项”口径列出全部参数，标明当前是否在位。
 
-## 一、长期保留（25 项）
-| 参数 | 分类理由（实测/源码依据） |
-| --- | --- |
-| `-igfxblr` `-igfxblt` `-igfxhdmidivs` `igfxonlnfbs=0` `igfxrpsc=1`（5） | WhateverGreen 核显/HDMI/面板参数，26.7.4/26.7.5 下 HDMI 与内屏已验证正常（外接屏 12-29 复核无泛红），与睡眠门控无冲突，保留不动。 |
-| `-amfipassbeta` `-lilubetaall` `revpatch=sbvmm`（3） | macOS 26 上 Lilu/AMFIPass/RestrictEvents 加载与补丁兼容所必需，去掉会破坏 kext 加载或系统组件补丁。 |
-| `rtcfx_exclude=0E-FF`（1） | RTCMemoryFixup 排除 `0x0E–0xFF` CMOS 范围，防止清 RTC 补丁写坏 HP 固件使用的 CMOS 字节；长期保留。 |
-| `keepsyms` 除外——`-vi2c-force-polling`（1） | VoodooI2C 强制轮询模式，触控板稳定工作依赖；睡眠态不跑轮询，不影响 S0ix halt。 |
-| `-btlfxallowanyaddr` `-btleadv`（2） | BTLEAdvFixup 蓝牙广播/地址兼容参数（AWDL/AirDrop 与蓝牙工作依赖），保留。 |
-| `-tgldmiclilu`（1） | TGLDmic 内建数字麦经 Lilu 补丁使能开关，去掉即失去内建麦；保留。 |
-| `-itlawdlfakeranging`（1） | 参考 840 G7 EFI 加的 ForbiddenItlwm 测距兼容参数（本机二进制含此开关），无害，保留。 |
-| `cstates=0x1ff`（1） | XCPM CPU C-state 使能掩码（CC7 在 halt 时已达 100%），CPU 包级 C-state 进入的前提，保留。 |
-| `-s0ixlans0ix` `-s0ixlanphyreach`（2） | I219 GbE 走 S0ix flow（`LAN PCI power state` 实测睡眠/唤醒 S0ix entry done / exit done、halt 中 D3）；`SPA`/`GBE` 不门控另由 H2 追查，不因此删已工作的网卡 S0ix 流程。 |
-| `-s0ixhdapm` `s0ixhdapg=0`（2） | HDA PM 使能 + `PGCTL` 门控掩码（上游 #22 推荐），10 轮 A/B 中约 20% 睡眠 HDA 确实完成门控（无 HDA_PGD*），保留基础 PM。 |
-| `-s0ixwifipm`（1） | Wi-Fi（00:14.3）睡眠进 D3 电源管理（`Wi-Fi PCI power state` 实测 sleep action D3），保留。 |
-| `-s0ixd3`（1） | 无驱动 PCI 端点（00:04.0、00:12.0 等信号处理控制器）睡眠进 D3hot，`D3 devices` 确认生效，保留。 |
-| `-s0ixlpssd3`（1） | LPSS I2C/SPI 控制器电源管理支持（halt 时 LPSS 位已门控，不在 `Last SLP_S0 blockers at halt` 中），保留。 |
-| `-s0ixl12` `-s0ixclkpm`（2） | PCIe L1.2 及端点 CLKREQ# 支持：`PCI-PM L1.2 last sleep` 实测 `00:1b.0 → NVMe (15b7:501a)` 在 halt 进入 L1.2（1 link armed），保留。 |
-| `-s0ixecfilter` `s0ixecignore=…`（2） | EC GPE 唤醒过滤器：B 组 5 轮 `EC filter totals` 均为 `5 sleeps, 0 ignored wakes, 0 queries ignored`、dark wake 为 0，开盖唤醒正常；保留（若后续 -itlwmlidwake 等变量移除对照，可一并复核）。 |
+| # | 参数 | 分类 | 去留理由（仅结论，未据此删改） |
+|---|---|---|---|
+| 1 | `-igfxblr` | 长期保留 | WhateverGreen 背光修复，显示/亮度正常前提 |
+| 2 | `-igfxblt` | 长期保留 | WhateverGreen 背光时序修复，防背光异常 |
+| 3 | `-igfxhdmidivs` | 长期保留 | WhateverGreen HDMI 信号参数，HDMI 外接显示配置一部分 |
+| 4 | `igfxonlnfbs=0` | 长期保留 | 避免 3 个 framebuffer 全在线冲突，与当前 `IGPU` 注入配套 |
+| 5 | `igfxrpsc=1` | 长期保留 | IGPU 电源状态控制修复，避免唤醒后显存/功耗异常 |
+| 6 | `-amfipassbeta` | 长期保留 | AppleMCCSControl/自定义驱动 AMFI 豁免依赖 |
+| 7 | `-lilubetaall` | 长期保留 | Lilu 系插件（WhateverGreen/AppleALC 替代 SimpleHDA/TGLDmic/VoodooI2C 等）跨 macOS 26 加载需要 |
+| 8 | `revpatch=sbvmm` | 长期保留 | RestrictEvents 关闭 VMM 判定/匹配平台，SMBIOS `MacBookPro16,4` 服务兼容性依赖 |
+| 9 | `rtcfx_exclude=0E-FF` | 长期保留 | RTCMemoryFixup 只动低位并避开 0x0E-0xFF CMOS（BIOS 设置区），防 CMOS 误写（保留当前限制范围，不再扩大） |
+| 10 | `keepsyms=1` | 纯调试（建议保留） | panic 符号化必需；成本为零，历次 IOReport panic 定位靠它 |
+| 11 | `-vi2c-force-polling` | 长期保留 | VoodooI2C 触控板使用轮询规避中断风暴/唤醒卡死（实测组合一部分） |
+| 12 | `-btlfxallowanyaddr` | 长期保留 | BluetoothLegacyFixup 允许任意蓝牙地址加载（macOS 26 蓝牙栈兼容） |
+| 13 | `-tgldmiclilu` | 长期保留 | TGLDmic 0.6.4 内建数字麦 Lilu 钩子开关，README 内建麦前提 |
+| 14 | `-btleadv` | 长期保留 | BTLEAdvFixup 广播修复开关，AirDrop/Continuity 需要 |
+| 15 | `cstates=0x1ff` | 长期保留 | 声明 C3–C10 可用（0x1ff），XCPM 深 C 状态进入前提 |
+| 16 | `-s0ixlans0ix` | 长期保留（收益有限） | IntelMausi 进入 LAN S0ix（睡眠中 GBE_NO_LINK 已为 Yes），无副作用证据 |
+| 17 | `-s0ixlanphyreach` | 实验待证 | LAN PHY reachability 配合参数，未单独做过 A/B 功耗收益测量 |
+| 18 | `-s0ixhdapm` | 长期保留 | HDA 睡眠电源管理主开关，配 `s0ixhdapg=0` 允许 HDA 在睡眠关电源门控（HDA 睡眠态多数轮 PPFEAR HDA_PGD 仍 0，属 macOS HDA 时序固有限制） |
+| 19 | `s0ixhdapg=0` | 长期保留 | 允许 HDA PGCTL 门控（`0` 代表允许，与上游 README 一致），已显式传入避免默认值歧义 |
+| 20 | `-s0ixwifipm` | 长期保留（收益有限） | Wi-Fi PCI PM 尝试，CNVW `CNVI` 位在 halt 仍未门控（受 CNVi 固件/射频限制），但无副作用 |
+| 21 | `-s0ixd3` | 长期保留 | 通用 PCI D3 支持基础开关 |
+| 22 | `-s0ixlpssd3` | 长期保留 | LPSS（I2C/SPI/UART）D3 处理；halt 时 `LPIO_D3` debug 位仍为 No，但 LPSS 电源域状态可保持 |
+| 23 | `-s0ixl12` | 实验待证（保留） | PCIe L1.2 尝试；本机 00:1c.0 无 L1 PM substates，00:1b.0 已 armed L1.2，LTR 聚合仍偏紧，单独收益未分离 |
+| 24 | `-s0ixclkpm` | 实验待证（保留） | 端点 CLKREQ# 启用；`PCIE_CLKREQS_IDLE` 在 halt 已为 Yes，但 SPA / `PCIE_LOW_POWER` 未随之改善 |
+| 25 | `-s0ixrpd3` | 实验待证（建议长期保留或再验证） | 本机自加补丁：已实测 00:1b.0 与 00:1c.0 根端口睡眠均写入 PMCSR 0x0003、唤醒恢复 0x0000，6/6 雷电下游桥与 NVMe 均 D3hot，无副作用；对 SPA 门控无收益（H2 根端口 D0 假设被证伪），对功耗/安全边界无害 |
+| 26 | `-itlwmlidwake` | 实验待证 | ForbiddenItlwm 合盖唤醒链路参数，与开盖唤醒 2.5–5.4 s 正常完成相关，未单独拆出对比 |
+| 27 | `-itlawdlunassoc` | 实验待证 | ForbiddenItlwm AWDL 未关联模式参数，AWDL 当前正常，对 SLP_S0 无已知贡献 |
+| 28 | `-s0ixecfilter` | 长期保留 | EC GPE 过滤（配 `SSDT-LIDWAKE`），开盖唤醒稳定走 `GPE 0x24 / GPE 0x6e (EC)`、Lid Open、Dark Wake 0 次 |
+| 29 | `s0ixecignore=01,02,03,05,06,07,08,09,0a,0b,0c,0d,0e,10,12,13,14,15,16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40`（以 config.plist 实值为准） | 长期保留 | 精确屏蔽非唤醒 EC query 源、只放行 EC 事件，本机合盖期间 DarkWake=0 的关键配置（注意：极长字符串由 config.plist 原值保存） |
+| 30 | `-itlawdlfakeranging` | 实验待证 | 其他 EFI（840 G7）学习加入，二进制字符串存在，未观测到独立收益或副作用，保留观察 |
 
-## 二、实验待证（4 项，暂不删）
-| 参数 | 现状与验证计划 |
-| --- | --- |
-| `-s0ixrpd3` | 本机自加补丁：B 组睡眠期间 `00:1b.0` 与 `00:1c.0` **两个根端口本身都进了 D3hot**（PMCSR `0x0003`，下游分别 1/1、6/6 D3hot，唤醒 PMCSR 完整恢复 `0x0000`），证明机制工作正常；但 **halt 时 `SPA` 仍未门控、`PC10` 仍为 0**，没有可观测的功耗收益。建议在 H2 根端口/上游对照完成后单独做一次「保留 vs 移除」验证再决定去留。 |
-| `-itlwmlidwake` | 12-31 参考 EliteBook 840 G7 EFI 加入（ForbiddenItlwm 合盖 lid wake 相关）：加后 `SPE` 开始门控但同批有其他变更，因果未分离 → 实验待证，计划在 H2 中单独 A/B（对合盖→开盖循环、dark wake、Wi-Fi/AW 唤醒记录）。 |
-| `-itlawdlunassoc` | 12-31 同批加入（ForbiddenItlwm AWDL unassociated 模式）：与 AWDL 关联态有关，无单独 S0ix 收益证据 → 实验待证，可在 Wi-Fi/睡眠对照中与 `-itlwmlidwake` **分开逐个** A/B（遵守「禁止一次堆叠多个猜测补丁」）。 |
+## 基线之外、当前被 B 组 A/B 暂存移除的参数
 
-## 三、纯调试（1 项，暂不删）
-| 参数 | 说明与建议 |
-| --- | --- |
-| `keepsyms=1` | 内核 panic backtrace 保留符号名（纯调试属性，不增加运行期功耗/唤醒源）；2027-01-01 01:01 的 `pmset` `IOReportFamily` panic 能精确定位到 `OSCollectionIterator::initWithCollection` 正依赖它。当前 H2/H3 排错期**建议暂留**，全部实验收尾时可一键去掉（需重启生效）。 |
+- `-s0ixhdaearly`：本地自编译 `S0ixStandby` 的实验选项（H1 验证对象）。H1 5+5 轮 A/B 结论为**无稳定收益**，详见 `evidence/h1-ab-conclusion-2027-01-01.md`。当前 `config.plist` 暂存态即不含该项（30 项），NVRAM `boot-args` 同步为 30 项；A 组基线备份在 `docs/backups/config-pre-h1-bgroup-20270101.plist`。
 
-## 计数核对
-25（长期保留）+ 4（实验待证）+ 1（纯调试）= **30 项**，与 `config.plist`、ESP、NVRAM 当前生效值一致。
+## 已移除且不再使用的调试参数（背景记录）
+
+- `-s0ixdebug`、`-s0ixpcidump` 已于 2026-12-31 清理移除：前者无活动代码读取，后者会引入 PCI 配置读取副作用（上游亦警告部分配置读取卡住 PC3）。
