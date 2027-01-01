@@ -43,6 +43,8 @@
 - **没有 PC 状态层面的突破**：halt 时 blocker 仍是那 7 项 `(SPI/eSPI, SPA, GBE, HDA_PGD0, HDA_PGD3, CSE, CNVI)`，`Last gating status at halt` 仍为 `68edb7060000701c`，SLP_S0 驻留仍为 0、PC10 仍为 0。也就是说 2.5 W 是 Deep Idle（PCH 未进 SLP_S0）在电池上的现实上限区间，而非进入更深 C/PC 状态的结果。
 - **实用预期**：拔电合盖一晚（按 8 h 折算）掉电约 **31%**（约 1.7 Ah）。同机 Windows Modern Standby（DRIPS 98.47%，实测 ~0.65 W）一晚只掉约 5–6%，差距仍来自 PC10/CSME D0i3 未达成。
 
+> **补充更正（同日详细溯源见 `evidence/ec-0809-storm-source-2027-01-01.md`）**：`S0ixEcFilter.cpp:350` 日志字符串里 `"%u ignored wakes"` 填的是 `gLoops`（MWAIT C10 循环被 EC GPE 打断后过滤回睡的次数），不是单个事件的计数；`EC filter totals` 显示本次共打断 MWAIT C10 1583 次、忽略查询 1583 个（1:1），最后由非忽略查询（`_Q0A` LID，`0x0A` 不在 `s0ixecignore` 中）退出循环完成正常开盖唤醒。源头是 HP EC 固件在电池放电模式下的周期电池状态（`_Q09`）与容量信息（`_Q08`）SCI 上报。
+
 ## 4. 新发现：电池模式下 EC 每 ~14 秒触发一次唤醒事件，被 `-s0ixecfilter` 拦下
 
 本次 `S0ixStandby` 的 `EC filter log` 为：
