@@ -183,3 +183,17 @@ system_profiler SPThunderboltDataType                                        # m
 | 2026-09-14 20:43 | 用户二次确认：下拉**只有 SL1–SL4，无 SL0** → 当时判定"BIOS 变量排除，雷电封板" | ❌ **已被下一行修正** |
 | 2026-09-14 20:5x | **社区查证后修正**：① tonymacx86 有"**no driver loaded**"同症状案例，解法=**Windows warm up**（Windows 侧授权一次写入控制器 NVM）② HP EliteBook 850 G5（同代）在 Big Sur 下 TB3 坞站可用且未设 No Security ③ elitemacx86 确认 SL0 无 HP 别名。→ **"无 SL0 = 无解"不成立**，存在 Windows warm up 路径 | ✅ 现行 |
 | 2026-09-14 20:47 | **终局**：用户确认**手头无真实雷电设备** → warm up 硬前提不成立 → 连同「BIOS 无 SL0 / NVM onboard 焊死 / panic 风险」，**四路全封 → 雷电一线正式封板**。同日另发现 **USB-C 双通道拓扑**（USB2 走主板 `XHC` 的 `HS05`、USB3 走雷电 `TXHC` 的 `SS01`）→ 推论 off 档仍保 USB2 | ✅ **现行（最终）** |
+| 2027-01-01 18:00 | H4 实测（TBTSleep 切雷电供电轨 5 轮）：`SPA` 仍不门控、PC10 0 → 不是雷电拓扑拖累；**SL1–SL4 档位、USB-C USB3/DP-Alt 均未专项回归** → 「SL3 最佳平衡」无本轮证据，记「不确定」 | ⚠️ 待测 |
+
+---
+
+## 2027-01-01 H4 实测补记（SL1–SL4 档位未测）
+
+**结论：不确定 + 缺 SL1–SL4 逐档实测证据。** 本轮没有做 SL1–SL4 各档的 SPA/SPE、halt blocker、USB-C 的 USB3 与 DP-Alt 实测，因此不能写「SL3 为最佳平衡」；DP-Alt 在正常唤醒后是否持续枚举**未专项回归**。
+
+本轮实际做的是 H4 的「雷电拓扑是否拖累 SPA」实验（[evidence/h4-tb-rail-cut-20270101.md](evidence/h4-tb-rail-cut-20270101.md)）：
+
+- 方法：TBTSleep 0.1.0 由 `/Library/LaunchDaemons/com.thinkway.tbtsleep-arm.plist` 开机武装（sysctl `debug.tbtsleep.armed=1`）；2027-01-01 17:46–17:56 五轮 AC 合盖 → Deep Idle（type 7）→ 开盖，每轮约 2–4 分钟。
+- 证据：ioreg `TBTSleepDiag` 每轮 `lastSleep="OFF SGOV(pin=50462732,level=0xfffffffe)=0x0"`、`lastWake="ON SGOV(pin=50462732,level=0x1)=0x0"` → 睡眠时雷电供电轨确实被切、唤醒恢复。
+- 结果：五轮 `Last SLP_S0 blockers at halt` 均为 `("SPA","GBE","CSE","CNVI")`，halt 门控字 `6cffb7060000701c` 不变，PC3 82.48–90.28%、PC10 0；`00:1c.0` 根端口 D3hot 4/5 轮生效（6/6 下游）。**切掉雷电供电轨后 SPA 仍不门控 ⇒ 不是雷电拓扑拖累 SPA。**
+- 未测：SL1–SL4 各档位下的 SPA/SPE、blocker；USB-C 的 USB3 与 DP-Alt 外设；当前 BIOS 档位本轮无实机读数。缺这些证据前，本文件原有的 SL 档建议（保持默认 SL1、不要选 SL3）**不作为本轮结论**，也不提议改 BIOS。
