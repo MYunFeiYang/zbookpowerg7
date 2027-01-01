@@ -1,0 +1,8 @@
+{"event": "sampler_start", "ts": 1798762642.65636, "iso": "2027-01-01T08:17:22.657463", "pid": 4993}
+{"ts": 1798762644.681885, "iso": "2027-01-01 08:17:24", "mono_s": 0.553, "ac": true, "charging": false, "mah": 5664, "max_mah": 5664, "mv": 12762, "amperage": 0, "sleep_count": 0, "last_sleep_type": null, "last_wake_source": null}
+{"ts": 1798762680.433316, "iso": "2027-01-01 08:18:00", "mono_s": 37.831, "ac": true, "charging": false, "mah": 5664, "max_mah": 5664, "mv": 12763, "amperage": 0, "sleep_count": 0, "last_sleep_type": null, "last_wake_source": null}
+{"ts": 1798762740.45948, "iso": "2027-01-01 08:19:00", "mono_s": 97.858, "ac": true, "charging": false, "mah": 5664, "max_mah": 5664, "mv": 12764, "amperage": 0, "sleep_count": 0, "last_sleep_type": null, "last_wake_source": null}
+{"ts": 1798785564.833159, "iso": "2027-01-01 14:39:24", "mono_s": 22912.586, "ac": false, "charging": false, "mah": 4258, "max_mah": 5664, "mv": 11898, "amperage": 0, "sleep_count": 1, "last_sleep_type": 7, "last_wake_source": "GPE 0x24, GPE 0x6e (EC)"}
+{"ts": 1798785565.6902678, "iso": "2027-01-01 14:39:25", "mono_s": 22913.443, "ac": false, "charging": false, "mah": 4258, "max_mah": 5664, "mv": 11898, "amperage": 0, "sleep_count": 1, "last_sleep_type": 7, "last_wake_source": "GPE 0x24, GPE 0x6e (EC)"}
+{"ts": 1798785623.672948, "iso": "2027-01-01 14:40:23", "mono_s": 22970.447, "ac": false, "charging": false, "mah": 4231, "max_mah": 5664, "mv": 11111, "amperage": 0, "sleep_count": 1, "last_sleep_type": 7, "last_wake_source": "GPE 0x24, GPE 0x6e (EC)"}
+{"event": "sampler_stop", "ts": 1798785655.811105, "iso": "2027-01-01T14:40:55.811120"}
