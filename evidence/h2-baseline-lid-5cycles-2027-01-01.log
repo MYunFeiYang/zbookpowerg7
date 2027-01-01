@@ -1,0 +1,7 @@
+base collector started, last_sc=1, have=0
+[base] round 1/5 OK: sc=2 blockers=("SPA","GBE","CSE","CNVI") wt=None pc={'PC2': 0.12, 'PC3': 87.8, 'PC8': 0.0, 'PC10': 0.0} clkoff=True xosc=False pclelp=False
+[base] round 2/5 OK: sc=3 blockers=("SPA","GBE","CSE","CNVI") wt=None pc={'PC2': 1.02, 'PC3': 89.39, 'PC8': 0.0, 'PC10': 0.0} clkoff=True xosc=False pclelp=False
+[base] round 3/5 OK: sc=4 blockers=("SPA","GBE","CSE","CNVI") wt=None pc={'PC2': 0.31, 'PC3': 91.82, 'PC8': 0.0, 'PC10': 0.0} clkoff=True xosc=False pclelp=False
+[base] round 4/5 OK: sc=5 blockers=("SPA","GBE","CSE","CNVI") wt=None pc={'PC2': 0.31, 'PC3': 93.43, 'PC8': 0.0, 'PC10': 0.0} clkoff=True xosc=False pclelp=False
+[base] round 5/5 OK: sc=6 blockers=("SPA","GBE","CSE","CNVI") wt=None pc={'PC2': 0.43, 'PC3': 93.55, 'PC8': 0.0, 'PC10': 0.0} clkoff=True xosc=False pclelp=False
+base collector finished, total=5
