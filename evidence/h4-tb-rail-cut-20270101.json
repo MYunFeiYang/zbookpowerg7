@@ -1,0 +1,191 @@
+[
+  {
+    "round": 1,
+    "arm": "h4",
+    "detected_at": "2027-01-01 17:46:56",
+    "sleep_count": 1,
+    "sleep_type": "7",
+    "last_wake_source": "\"GPE 0x24, GPE 0x6e (EC)\"",
+    "blockers_halt": "(\"SPA\",\"GBE\",\"CSE\",\"CNVI\")",
+    "gating_halt_hex": "\"6cffb7060000701c\"",
+    "hda_pm": "\"00:1f.3 8086:06c8: PMCSR D3(0x000b)/D3(0x000b), PGCTL 0x0000001b->0x00000000, CGCTL 0x00000000->0x007b09ff\"",
+    "rpd3": "\"00:1b.0 8086:06c0: before sleep 0x0000, after 0x0003, at wake before restore 0x0003, after restore 0x0000, 1/1 behind in D3hot, ctl1 after 0x00002805; 00:1c.0 8086:06b8: before sleep 0x0000, after 0xffff, at wake before restore 0xffff, after restore 0x0000, 2/6 behind in D3hot, ctl1 after 0x00000000, not applied\"",
+    "pmc": {
+      "dbg0": "0x80000032",
+      "dbg1": "0x8c9",
+      "dbg2": "0x229a",
+      "CLKREQS_OFF": true,
+      "LPC_GATED": true,
+      "XOSC_OFF": false,
+      "MAIN_PLL_OFF": false,
+      "USB2_PLL_OFF": false,
+      "PCIE_LP": false,
+      "PMSYNC_IDLE": false,
+      "MPHY_CORE_PG": false,
+      "pprsr0": "0x480093",
+      "pprsr1": "0xe38fb700"
+    },
+    "pc_residency": {
+      "PC2": 0.04,
+      "PC3": 88.65,
+      "PC8": 0.0,
+      "PC10": 0.0
+    },
+    "powerd_wake_lines": [
+      "2027-01-01 17:46:47.964 Df powerd[117:962f] [com.apple.powerd:sleepWake] Wake from Deep Idle [CDNVA] : due to LID/Lid Open"
+    ],
+    "waketime_sec": null
+  },
+  {
+    "round": 2,
+    "arm": "h4",
+    "detected_at": "2027-01-01 17:49:20",
+    "sleep_count": 2,
+    "sleep_type": "7",
+    "last_wake_source": "\"GPE 0x24, GPE 0x6e (EC)\"",
+    "blockers_halt": "(\"SPA\",\"GBE\",\"CSE\",\"CNVI\")",
+    "gating_halt_hex": "\"6cffb7060000701c\"",
+    "hda_pm": "\"00:1f.3 8086:06c8: PMCSR D3(0x000b)/D3(0x000b), PGCTL 0x0000001b->0x00000000, CGCTL 0x00000000->0x007b09ff\"",
+    "rpd3": "\"00:1b.0 8086:06c0: before sleep 0x0000, after 0x0003, at wake before restore 0x0003, after restore 0x0000, 1/1 behind in D3hot, ctl1 after 0x00002805; 00:1c.0 8086:06b8: before sleep 0x0000, after 0x0003, at wake before restore 0x0003, after restore 0x0000, 6/6 behind in D3hot, ctl1 after 0x00000000, header restored\"",
+    "pmc": {
+      "dbg0": "0x80000032",
+      "dbg1": "0x8c9",
+      "dbg2": "0x29a",
+      "CLKREQS_OFF": true,
+      "LPC_GATED": true,
+      "XOSC_OFF": false,
+      "MAIN_PLL_OFF": false,
+      "USB2_PLL_OFF": false,
+      "PCIE_LP": false,
+      "PMSYNC_IDLE": false,
+      "MPHY_CORE_PG": false,
+      "pprsr0": "0x480083",
+      "pprsr1": "0xe38fb700"
+    },
+    "pc_residency": {
+      "PC2": 0.05,
+      "PC3": 90.28,
+      "PC8": 0.0,
+      "PC10": 0.0
+    },
+    "powerd_wake_lines": [
+      "2027-01-01 17:46:47.964 Df powerd[117:962f] [com.apple.powerd:sleepWake] Wake from Deep Idle [CDNVA] : due to LID/Lid Open",
+      "2027-01-01 17:49:12.525 Df powerd[117:962f] [com.apple.powerd:sleepWake] Wake from Deep Idle [CDNVA] : due to LID/Lid Open"
+    ],
+    "waketime_sec": null
+  },
+  {
+    "round": 3,
+    "arm": "h4",
+    "detected_at": "2027-01-01 17:51:41",
+    "sleep_count": 3,
+    "sleep_type": "7",
+    "last_wake_source": "\"GPE 0x24, GPE 0x6e (EC)\"",
+    "blockers_halt": "(\"SPA\",\"GBE\",\"CSE\",\"CNVI\")",
+    "gating_halt_hex": "\"6cffb7060000701c\"",
+    "hda_pm": "\"00:1f.3 8086:06c8: PMCSR D3(0x000b)/D3(0x000b), PGCTL 0x0000001b->0x00000000, CGCTL 0x00000000->0x007b09ff\"",
+    "rpd3": "\"00:1b.0 8086:06c0: before sleep 0x0000, after 0x0003, at wake before restore 0x0003, after restore 0x0000, 1/1 behind in D3hot, ctl1 after 0x00002805; 00:1c.0 8086:06b8: before sleep 0x0000, after 0x0003, at wake before restore 0x0003, after restore 0x0000, 6/6 behind in D3hot, ctl1 after 0x00000000, header restored\"",
+    "pmc": {
+      "dbg0": "0x80000032",
+      "dbg1": "0x8c9",
+      "dbg2": "0x29a",
+      "CLKREQS_OFF": true,
+      "LPC_GATED": true,
+      "XOSC_OFF": false,
+      "MAIN_PLL_OFF": false,
+      "USB2_PLL_OFF": false,
+      "PCIE_LP": false,
+      "PMSYNC_IDLE": false,
+      "MPHY_CORE_PG": false,
+      "pprsr0": "0x480093",
+      "pprsr1": "0xe38fb700"
+    },
+    "pc_residency": {
+      "PC2": 0.04,
+      "PC3": 85.27,
+      "PC8": 0.0,
+      "PC10": 0.0
+    },
+    "powerd_wake_lines": [
+      "2027-01-01 17:49:12.525 Df powerd[117:962f] [com.apple.powerd:sleepWake] Wake from Deep Idle [CDNVA] : due to LID/Lid Open",
+      "2027-01-01 17:51:30.503 Df powerd[117:b0d4] [com.apple.powerd:sleepWake] Wake from Deep Idle [CDNVA] : due to LID/Lid Open"
+    ],
+    "waketime_sec": null
+  },
+  {
+    "round": 4,
+    "arm": "h4",
+    "detected_at": "2027-01-01 17:53:41",
+    "sleep_count": 4,
+    "sleep_type": "7",
+    "last_wake_source": "\"GPE 0x24, GPE 0x6e (EC)\"",
+    "blockers_halt": "(\"SPA\",\"GBE\",\"CSE\",\"CNVI\")",
+    "gating_halt_hex": "\"6cffb7060000701c\"",
+    "hda_pm": "\"00:1f.3 8086:06c8: PMCSR D3(0x000b)/D3(0x000b), PGCTL 0x0000001b->0x00000000, CGCTL 0x00000000->0x007b09ff\"",
+    "rpd3": "\"00:1b.0 8086:06c0: before sleep 0x0000, after 0x0003, at wake before restore 0x0003, after restore 0x0000, 1/1 behind in D3hot, ctl1 after 0x00002805; 00:1c.0 8086:06b8: before sleep 0x0000, after 0x0003, at wake before restore 0x0003, after restore 0x0000, 6/6 behind in D3hot, ctl1 after 0x00000000, header restored\"",
+    "pmc": {
+      "dbg0": "0x80000032",
+      "dbg1": "0x8c9",
+      "dbg2": "0x29a",
+      "CLKREQS_OFF": true,
+      "LPC_GATED": true,
+      "XOSC_OFF": false,
+      "MAIN_PLL_OFF": false,
+      "USB2_PLL_OFF": false,
+      "PCIE_LP": false,
+      "PMSYNC_IDLE": false,
+      "MPHY_CORE_PG": false,
+      "pprsr0": "0x480083",
+      "pprsr1": "0xe38fb700"
+    },
+    "pc_residency": {
+      "PC2": 0.04,
+      "PC3": 82.48,
+      "PC8": 0.0,
+      "PC10": 0.0
+    },
+    "powerd_wake_lines": [
+      "2027-01-01 17:51:30.503 Df powerd[117:b0d4] [com.apple.powerd:sleepWake] Wake from Deep Idle [CDNVA] : due to LID/Lid Open",
+      "2027-01-01 17:53:30.563 Df powerd[117:bcda] [com.apple.powerd:sleepWake] Wake from Deep Idle [CDNVA] : due to LID/Lid Open"
+    ],
+    "waketime_sec": null
+  },
+  {
+    "round": 5,
+    "arm": "h4",
+    "detected_at": "2027-01-01 17:56:06",
+    "sleep_count": 5,
+    "sleep_type": "7",
+    "last_wake_source": "\"GPE 0x24, GPE 0x6e (EC)\"",
+    "blockers_halt": "(\"SPA\",\"GBE\",\"CSE\",\"CNVI\")",
+    "gating_halt_hex": "\"6cffb7060000701c\"",
+    "hda_pm": "\"00:1f.3 8086:06c8: PMCSR D3(0x000b)/D3(0x000b), PGCTL 0x0000001b->0x00000000, CGCTL 0x00000000->0x007b09ff\"",
+    "rpd3": "\"00:1b.0 8086:06c0: before sleep 0x0000, after 0x0003, at wake before restore 0x0003, after restore 0x0000, 1/1 behind in D3hot, ctl1 after 0x00002805; 00:1c.0 8086:06b8: before sleep 0x0000, after 0x0003, at wake before restore 0x0003, after restore 0x0000, 6/6 behind in D3hot, ctl1 after 0x00000000, header restored\"",
+    "pmc": {
+      "dbg0": "0x80000032",
+      "dbg1": "0x8c9",
+      "dbg2": "0x29a",
+      "CLKREQS_OFF": true,
+      "LPC_GATED": true,
+      "XOSC_OFF": false,
+      "MAIN_PLL_OFF": false,
+      "USB2_PLL_OFF": false,
+      "PCIE_LP": false,
+      "PMSYNC_IDLE": false,
+      "MPHY_CORE_PG": false,
+      "pprsr0": "0x480093",
+      "pprsr1": "0xe38fb700"
+    },
+    "pc_residency": {
+      "PC2": 0.04,
+      "PC3": 86.41,
+      "PC8": 0.0,
+      "PC10": 0.0
+    },
+    "powerd_wake_lines": [
+      "2027-01-01 17:53:30.563 Df powerd[117:bcda] [com.apple.powerd:sleepWake] Wake from Deep Idle [CDNVA] : due to LID/Lid Open",
+      "2027-01-01 17:55:55.574 Df powerd[117:c246] [com.apple.powerd:sleepWake] Wake from Deep Idle [CDNVA] : due to LID/Lid Open"
+    ],
+    "waketime_sec": null
+  }
+]

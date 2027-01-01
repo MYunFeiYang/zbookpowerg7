@@ -67,7 +67,7 @@
 - **未解决的包级限制**：12-21 夜间采样中封装仍为 PC3，未观察到 PC6–PC10，SLP_S0 断言计数为 0。Deep Idle 的可用不等于包级进入 PC10，也不要把理论值当作已获得收益。
 - **平台能力已由 Windows 实测证实（2026-12-24，优先级高于上面旧结论）**：同机同 BIOS 在 Windows 下合盖睡眠 20 分 26 秒，HW DRIPS **98.47%**、平均 **0.646 W**、仅开盖唤醒（[结果](docs/windows-sleep-test-result-2026-12-24.md)）。⇒ 平台/BIOS/EC **支持深 S0ix，不是硬件问题**；包级停在 PC3 是 macOS 侧（驱动/IP 没让 PCH 的 IOSF fabric 完成 block）。注意该次 Windows 是 ACS 默认的「待机网络静默」模式（Wi-Fi 开着，睡着时系统静默网络，唤醒立即可用）。
 - 以上整机功率是拔电过夜对照，不是墙插待机功耗，也不是“每小时掉电百分之几”。如需重新计量，分别记录拔电睡眠前后的电池容量与时长，同口径对比，避免与 AC 睡眠或 CPU 包功率混算。
-- **S0ix 现状（2026-12-30 收口）**：上游维护者在 issue #22 确认根因是 CSME 的 D0i3 握手（本机 `00:16.0 8086:6e0` 已由 `AppleIntelMEIDriver` 匹配，但 macOS 不走 Linux 式 `mei_stop` → HBM PGI/`H_D0I3C`），S0ixStandby 无法从外部驱动；`Last SLP_S0 blockers at halt` 始终是 `SPA/GBE/SPE/CSE/CNVI`（± `HDA_PGD0/PGD3`），PC3 100% / PC10 0、SLP_S0 计数 0。macOS 侧已无已知参数/kext 手段，详见 [S0ix 现状汇总](docs/s0ix-status-2026-12-30.md)。
+- **S0ix 现状（2026-12-30 收口）**：上游维护者在 issue #22 确认根因是 CSME 的 D0i3 握手（本机 `00:16.0 8086:6e0` 已由 `AppleIntelMEIDriver` 匹配，但 macOS 不走 Linux 式 `mei_stop` → HBM PGI/`H_D0I3C`），S0ixStandby 无法从外部驱动；`Last SLP_S0 blockers at halt` 始终是 `SPA/GBE/SPE/CSE/CNVI`（± `HDA_PGD0/PGD3`），PC3 100% / PC10 0、SLP_S0 计数 0。macOS 侧已无已知参数/kext 手段，详见 [S0ix 现状汇总](docs/s0ix-status-2026-12-30.md)。2027-01-01 H4 证伪：TBTSleep 在睡眠时切雷电供电轨（`SGOV(pin=50462732, level=~1)` 返回 0x0，ioreg `lastSleep`/`lastWake` 证实），5 轮 `SPA` 仍不门控、halt 门控字 `6cffb7060000701c` 不变、`PC10` 仍 0 ⇒ 不是雷电拓扑的问题（[H4 证据](evidence/h4-tb-rail-cut-20270101.md)）。
 
 ## 雷电与脚本状态
 
