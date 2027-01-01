@@ -1,0 +1,14 @@
+=== H2-LTR cycle 3 (2027-01-01, AC power) ===
+2027-01-01 07:58:08
+LTR_IGNORE at wake readback: 0; after 2s: 0
+Sleep count: 7 -> 8
+Last sleep type: 7
+Last wake source: "GPE 0x24, GPE 0x6e (EC)"
+Last SLP_S0 blockers at halt: ("SPI/eSPI","SPA","GBE","HDA_PGD0","HDA_PGD3","CSE","CNVI")
+EC filter log: ("#1 22:51:15 UTC EC event that wakes, 0 ignored wakes, queries: [0A]","#2 22:56:18 UTC EC event that wakes, 0 ignored wakes, queries: [0A]","#3 23:01:33 UTC EC event that wakes, 0 ignored wakes, queries: [0A]","#4 23:06:18 UTC EC event that wakes, 0 ignored wakes, queries: [0A]","#5 23:11:43 UTC EC event that wakes, 0 ignored wakes, queries: [0A]","#6 23:45:33 UTC EC event that wakes, 0 ignored wakes, queries: [0A]","#7 23:49:52 UTC EC event that wakes, 0 ignored wakes, queries: [0A]","#8 23:58:05 UTC EC event that wakes, 0 ignored wakes, queries: [0A]")
+Last residency us (SLP_S0 this sleep): 0
+Total residency us: 0 -> 0
+PMC SLP_S0 res 0x193C: 0 -> 0
+PMCDump slps0-dbg0: 18446744071562068018
+PMCDump slps0-dbg1: 2249
+PMCDump slps0-dbg2: 666
