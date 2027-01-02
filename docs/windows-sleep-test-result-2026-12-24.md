@@ -69,7 +69,7 @@ TopBlockers 的 ActiveTime 单位是 100 ns：Low Power Phase 5.38 s、Ethernet 
 
 ## 五、对 macOS 工作的意义
 
-- macOS 侧此前实测：S0ix 睡眠整机 **3.63–3.77 W**，封装 2.06 W，包级停在 PC3，PCH IOSF_NOT_BLOCKED。对照 Windows **0.646 W** ⇒ 差距 5.6 倍，**全部来自包级没离开 PC3**，不是"平台本来就费电"。
+- macOS 侧当时（11 月）实测：拔电 S0ix 睡眠整机 **3.61–3.70 W**，封装 2.06 W，包级停在 PC3，PCH IOSF_NOT_BLOCKED。对照 Windows 接电 **0.646 W** ⇒ 差距约 5.6 倍，**全部来自包级没离开 PC3**，不是"平台本来就费电"。（口径补充：3.6 W 是拔电电池法、0.646 W 是接电；12-21 后 macOS 拔电已降至约 2.24–2.52 W，相对 Windows 仍约 3.5–3.9 倍，PC10 仍为 0。）
 - H6 作废；H4（逐 IP 消去，让 PCH IOSF 完成 block）仍是主线。
 - 建议补一个对照（可选，代价一次重启）：Windows 下把待机网络改成「保持连接」（`EnergySaverInStandby` 关掉），再睡 ≥10 分钟。若仍能深 S0ix ⇒ Wi-Fi 常连不是本平台的天花板，macOS 上 itlwm 的处理只是 OS 侧驱动问题；若明显退化 ⇒ 为 macOS 睡眠时断开 Wi-Fi 提供先例。**此项未做之前，不要把「Wi-Fi 保持连接时也能深睡」当作已证事实。**
 - TPM 17 事件出现在唤醒瞬间；与 S0ixStandby 仓库的 Comet Lake TPM/CSME 线索只是时间上相关，本机（CML-H，非 CML-U）尚无证据表明相关，仅记录。

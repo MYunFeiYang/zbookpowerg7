@@ -31,7 +31,7 @@
 | config | `EFI/OC/config.plist` sha `851f0d98…`，repo 与 `/Volumes/ESP` **双侧一致** |
 | DeepIdle 配置哈希 | `0206720a`（known-good 对齐态） |
 | 睡眠形态 | S0ix / Modern Standby，全 AC 与电池均卡包级 C3 |
-| 实测功耗 | 3.63–3.77 W（powerlog `PLBatteryAgent_EventBackward_Battery` mAh 端点法，20 min 样本 ±0.1 W；四组 3.700/3.683/3.669/3.612 W） |
+| 实测功耗 | 3.61–3.70 W（**拔电**过夜 11–14 h 样本，电池容量法 `ΔmAh/h × 起止均压`；四组 3.700/3.683/3.669/3.612 W，原始数据 `docs/backups/sleep-power-samples/points.jsonl`）。AC 睡眠不能用该法测瓦数；此后 12-21→22 降至约 2.24 W |
 | `hibernatemode` | 0（S4 关闭） |
 | `rtcfx_exclude` | `0E-FF`（=0x80–0xAB 休眠变量区被屏蔽） |
 | HBFX | 未安装（11-18 已删） |

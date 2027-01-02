@@ -118,4 +118,4 @@ H4–H6 全阴性 → 结论：本机 OS 侧无法完成 IOSF block；剩余只�
 - 限定：Windows 自己断网（Adaptive Connected Standby → Disconnected；EnergySaverInStandby=True）。所以只证明「网络关掉时平台能深 S0ix」。
 - 前 13.9 秒短睡眠 = 电量 ≥90% 时 High 区 Hibernate Budget 0% 的策略行为，非硬件。
 - 结论修正：平台/固件/EC 支持深 S0ix，macOS 卡在包级 PC3 是 **OS 侧（macOS 驱动/IP）没让 PCH IOSF 完成 block**。主线仍是 H4 逐 IP 消去；H5 降为信息性。
-- macOS 3.63–3.77 W（PC3）vs Windows 0.646 W（深 S0ix），差 5.6 倍，全部来自包级没离开 PC3。
+- macOS 11 月拔电基线 3.61–3.70 W（PC3）vs Windows 接电 0.646 W（深 S0ix），差约 5.6 倍，全部来自包级没离开 PC3；12-21 后 macOS 拔电约 2.24–2.52 W，差距仍约 3.5–3.9 倍（口径不同，仅作量级对照）。
